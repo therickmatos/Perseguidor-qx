@@ -1,11 +1,15 @@
 # Projeto EasyEDA Pro (`.epro`)
 
-Ainda sem o arquivo: o `.epro` entra aqui depois de revisado no EasyEDA.
+| Arquivo | O que é |
+|---|---|
+| `ProPrj_Galileia3_2026-12-01_potencia.epro` | **usar este**: trilhas de potência refeitas depois do TRIF, plano de GND recolocado ([o que mudou](../README.md#potência-revisão-de-01122026-depois-do-trif)) |
+| `ProPrj_Galil_ia3_2026-12-01.epro` | como veio em 01/12, sem o plano de GND (tirado para ver as trilhas); é a entrada do `ferramentas/potencia_galileia3.py` |
 
-Versão corrigida em 17/11/2026 (entregue fora do repositório): `ProPrj_Galileia3_2026-11-17_rotulos.epro`.
-O que mudou em relação ao `ProPrj_Galil_ia3_2026-11-17.epro` está em [`../README.md`](../README.md#correções-no-esquemático-17112026).
+O revisado foi gerado por script, sem abrir o EasyEDA. Antes de exportar o Gerber:
+1. Abrir o `_potencia.epro` no EasyEDA Pro.
+2. **Reconstruir todas as áreas de cobre** (Shift+B): o plano de GND vai sem o preenchimento calculado. Ele usa a regra de folga `Plano_GND_caseiro` (0,6 mm).
+3. Rodar o DRC. Avisos esperados, que já existiam: folgas de 0,47–0,6 mm entre trilhas de sinal perto do U5 e da SuperMini; cobre a 0,5 mm da borda no pad do jumper do 3V3 (e263).
+4. Conferir o C3 na placa: girou 180°, e o + agora fica embaixo, do lado da SW1 (a serigrafia do footprint mostra a polaridade).
+5. Exportar o Gerber para [`../fabricacao/`](../fabricacao/README.md) e o PDF do esquemático para `../esquematico.pdf`.
 
-Antes de colocar aqui:
-1. Abrir no EasyEDA Pro e conferir o esquemático (posição dos rótulos).
-2. Design → Update PCB from Schematic: não deve aparecer nenhuma mudança de rede (a netlist já bate com o PCB).
-3. Exportar o PDF do esquemático para `../esquematico.pdf`.
+A versão de 17/11 com rótulos no lugar dos netports (`ProPrj_Galileia3_2026-11-17_rotulos.epro`, entregue fora do repositório) não foi usada no arquivo de 01/12, que ainda tem os netports. Do que ela corrigia, só o `BAT` → `VBAT` do XT60 foi refeito no `_potencia.epro`.

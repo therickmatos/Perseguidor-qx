@@ -15,7 +15,7 @@ Robô perseguidor de linha com sucção por EDF (QX-Motor 30 mm), placa **Galil�
 | Para… | Abra |
 |---|---|
 | ver o mapa de pinos, as redes e ajustar o Mini360 | [`eletronica/README.md`](eletronica/README.md) |
-| o projeto do EasyEDA e o Gerber | [`eletronica/easyeda/`](eletronica/easyeda/README.md) e [`eletronica/fabricacao/`](eletronica/fabricacao/README.md) (ainda vazios) |
+| o projeto do EasyEDA e o Gerber | [`eletronica/easyeda/`](eletronica/easyeda/README.md) e [`eletronica/fabricacao/`](eletronica/fabricacao/README.md) (Gerber ainda falta) |
 | imprimir as peças (anel da EDF, braços da barra) | [`mecanica/stl/`](mecanica/stl/) e [`mecanica/README.md`](mecanica/README.md#o-que-imprimir) |
 | parafusos e ordem de montagem | [`mecanica/README.md`](mecanica/README.md#ferragens) |
 | gravar o firmware (SW1 e SW2 desligadas) | [`firmware/README.md`](firmware/README.md#gravar) |
@@ -28,6 +28,7 @@ Robô perseguidor de linha com sucção por EDF (QX-Motor 30 mm), placa **Galil�
 ## Estado (17/11/2026)
 - [x] Esquemático no EasyEDA Pro, corrigido em 17/11 (rótulos de rede no lugar dos netports; `BAT` → `VBAT` no XT60). O `.epro` entra no repositório depois de revisado
 - [ ] Gerber e `esquematico.pdf`
+- [x] Trilhas de potência refeitas depois do TRIF (01/12/2026), quando a trilha do + do ESC estourou: pads do ESC colados ao XT60, VBAT do TB com 2,5 mm, plano de GND de volta e nenhum jumper novo ([`eletronica/README.md`, "Potência"](eletronica/README.md#potência-revisão-de-01122026-depois-do-trif)). Falta abrir no EasyEDA, reconstruir o plano e rodar o DRC
 - [x] Anel da EDF e braços da barra: scripts e STL (`mecanica/`). O robô não usa patins
 - [x] Teste da barra de sensores, validado na bancada (`firmware/teste_barra/`)
 - [x] Firmware de competição (`firmware/principal/`): passa no simulador e no teste do IR; **ainda não rodou no robô**
@@ -36,7 +37,7 @@ Robô perseguidor de linha com sucção por EDF (QX-Motor 30 mm), placa **Galil�
 
 ## Pendente
 Depende de acesso ao EasyEDA ou da montagem:
-- [ ] `.epro` revisado → [`eletronica/easyeda/`](eletronica/easyeda/README.md)
+- [ ] abrir o `_potencia.epro` no EasyEDA: reconstruir o plano de GND (Shift+B) e rodar o DRC → [`eletronica/easyeda/`](eletronica/easyeda/README.md)
 - [ ] Gerber `.zip` → [`eletronica/fabricacao/`](eletronica/fabricacao/README.md)
 - [ ] `esquematico.pdf` → [`eletronica/`](eletronica/README.md)
 - [ ] lista de componentes definitiva, com motores, bateria e ESC → [`docs/BOM.md`](docs/BOM.md)

@@ -1,6 +1,7 @@
 # Fabricação
 
 Ainda sem o Gerber. Entra aqui o `.zip` exportado do EasyEDA Pro (o que vai para fabricar ou corroer), com a data no nome.
+Exportar do `../easyeda/ProPrj_Galileia3_2026-12-01_potencia.epro` **depois de reconstruir o plano de GND** (Shift+B): o arquivo vai sem o preenchimento calculado, e sem isso o Gerber sai sem o GND.
 
 Furos que a mecânica exige na placa (DXF em [`../../mecanica/stl/anel_turbina_placa.dxf`](../../mecanica/stl/anel_turbina_placa.dxf), gerado por `mecanica/scripts/gerar_anel.py`):
 - Ø38,0 para a turbina (EDF QX-Motor 30 mm);
