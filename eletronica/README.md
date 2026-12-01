@@ -4,7 +4,7 @@ Placa base do Perseguidor-qx, desenhada no EasyEDA Pro (projeto `Galiléia3`). F
 
 | Pasta | Conteúdo |
 |---|---|
-| [`easyeda/`](easyeda/README.md) | projeto `.epro` (fonte editável): `ProPrj_Galileia3_2026-12-01_potencia.epro`, com a potência refeita depois do TRIF |
+| [`easyeda/`](easyeda/README.md) | projeto `.epro` (fonte editável): `ProPrj_Galileia3_2026-12-01_esc.epro`, com a potência refeita depois do TRIF e os pads do ESC reforçados |
 | [`fabricacao/`](fabricacao/README.md) | Gerber `.zip` para fabricar ou corroer. **Ainda vazia** |
 | [`ferramentas/`](ferramentas/) | scripts que leem o `.epro`: netlist, conferência esquemático × PCB, folgas para placa caseira e as alterações feitas por script |
 | `esquematico.pdf` | **falta**: exportar do EasyEDA depois de abrir o `.epro` corrigido |
@@ -26,7 +26,7 @@ Placa base do Perseguidor-qx, desenhada no EasyEDA Pro (projeto `Galiléia3`). F
 | R4 | 10 kΩ 1206 | pull-down do ESC_SIG (ESC sem sinal flutuando) |
 | C2 | 100 nF | desacoplamento do 3V3 |
 | C3 | 470 µF / 25 V (10 × 12,5) | reservatório do VBAT, perto do VM do TB6612. Desde 01/12 o **+ fica embaixo** (lado da SW1) |
-| ESC+ / ESC− | pads livres de Ø5,5 mm (furo 3,5) | fios de potência do ESC, colados ao XT60 (ver "Potência") |
+| ESC+ / ESC− | pads livres de Ø5,5 mm (furo 2,2) | fios de potência do ESC, colados ao XT60 (ver "Potência" e "Pads do ESC") |
 
 ## Mapa de pinos do ESP32-C3 SuperMini
 Conferido na netlist do `.epro` (`ferramentas/netlist_epro.py`). É o mesmo do `firmware/principal/config.h`.
@@ -73,14 +73,18 @@ Conector da barra (U5): 1 = 3V3, 2 = GND, 3 = `P6` (sem ligação), 4 = SIG, 5 =
 ## Chaves e cuidados
 - **SW1** liga só a lógica (Mini360 → 3V3). O VM do TB6612 e o C3 ficam no VBAT, antes da chave: com a bateria ligada eles estão sempre energizados. Com a SW1 desligada o 3V3 cai, as entradas do TB6612 vão a 0 (pull-down interno) e os motores param. Para guardar o robô, tirar a bateria.
 - **SW2** liga o sinal do ESC. Desligada, o R4 segura o ESC_SIG em 0 e a EDF não arma. O BEC do ESC fica sem ligação.
-- **Os fios de potência do ESC vão só nos pads ESC+ e ESC−**, ao lado do XT60. Nunca no C3, na SW1 ou no TB: essas trilhas não aguentam a corrente da EDF (foi o que queimou no TRIF, ver "Potência").
+- **Os fios de potência do ESC vão só nos pads ESC+ e ESC−**, ao lado do XT60. Nunca no C3, na SW1 ou no TB: essas trilhas não aguentam a corrente da EDF (ver "Potência").
 - **Gravar e usar o console pela USB: SW1 e SW2 desligadas.**
   - SW1: com ela ligada, o 3V3 viria do Mini360 e do regulador da SuperMini (pela USB) ao mesmo tempo. Desligada, a USB alimenta a lógica sozinha; com a bateria conectada os motores e o ESC continuam funcionando, o que serve para testar na bancada pelo console.
   - SW2: o GPIO8 é pino de strapping e o modo de gravação precisa dele em 1. Com a SW2 ligada, o R4 (10 kΩ) puxa o GPIO8 para 0. Depois de gravar, a SW2 pode ser ligada para testar a EDF pelo console (`edf`).
 - Não segurar o botão da placa (GPIO21) ao ligar: no boot a ROM escreve no TX da UART0, que é esse pino.
 
 ## Potência (revisão de 01/12/2026, depois do TRIF)
-No TRIF 2026 a trilha do + do ESC estourou. No `.epro` de 01/12 o VBAT ia do XT60 ao C3 e ao TB por uma trilha de 1,5 mm passando por cima do Mini360 (~33 mm até o C3). Com o ESC ligado no C3, isso dá ~11 mΩ: a 15 A são ~2,4 W numa trilha fina, e a 30 A (o limite do ESC), ~10 W. O retorno também dependia só do plano de GND.
+No TRIF 2026, na placa montada:
+- **estourou a trilha do VBAT que alimenta o VM do TB6612**. No `.epro` de 01/12 ela ia do XT60 ao C3 e ao TB com 1,5 mm, passando por cima do Mini360 (~33 mm até o C3);
+- **faltou cobre para soldar o + do ESC**: o pad tinha anel de 1,0 mm em volta de um furo de 3,5. O cobre entre ele e o XT60 se desgastou logo.
+
+Os motores, pelo TB6612 (até ~3,2 A de pico por canal), não estouram uma trilha de 1,5 mm (~4 A contínuos com 20 °C de aquecimento). Para ela abrir, passou por ali uma corrente bem maior: a da EDF, se o + do ESC acabou soldado nessa trilha ou no C3 (com o ESC no C3 são ~11 mΩ: ~2,4 W a 15 A e ~10 W a 30 A, o limite do ESC), ou um curto no TB6612 ou nos motores. **Antes de reaproveitar o TB6612 do TRIF, medir a resistência entre VM e GND no módulo** e ver se ele ainda aciona os dois motores. O retorno também dependia só do plano de GND.
 
 O `easyeda/ProPrj_Galileia3_2026-12-01_potencia.epro` (gerado por `ferramentas/potencia_galileia3.py`) muda só a potência:
 
@@ -106,6 +110,26 @@ Na corrosão e na montagem:
 - **Estanhar bem** as ilhas do ESC e a trilha de 2,5 mm: a solda praticamente dobra a seção de cobre de 35 µm.
 - Furo dos pads do ESC e do XT60 sem folga a mais: o anel do XT60 é de 0,5 mm (a ilha de cobre em volta compensa, mas a broca maior come o anel).
 - Fios do ESC de 14 AWG (ou 16 AWG), curtos, soldados por baixo nos pads ESC+/ESC−.
+
+### Pads do ESC (`_esc.epro`)
+`easyeda/ProPrj_Galileia3_2026-12-01_esc.epro` é o `_potencia.epro` com mais cobre nos pads do ESC (gerado por `ferramentas/pads_esc_galileia3.py`; o resto da placa é igual):
+
+| | `_potencia` | `_esc` |
+|---|---|---|
+| furo do ESC+ e do ESC− | 3,5 mm (anel de 1,0 mm) | **2,2 mm** (anel de 1,65 mm): fio de 16 ou 14 AWG justo no furo |
+| cobre do ESC+ | pad de Ø5,5 + ligação de 5,5 mm até o XT60 | o mesmo + **2,54 mm de cobre de 5,5 mm à esquerda do pad**, para a solda espalhar e o fio deitar |
+| ESC− → GND do TB (e613) | 2,5 mm | **4,5 mm** no primeiro trecho |
+
+- Folgas e plano de GND iguais aos do `_potencia` (`folgas_pcb.py`). O cobre novo do ESC+ fica a 0,98 mm do pad do jumper do 3V3 (e250) e a 0,90 mm da trilha do 3V3 de cima (e620). `confere_pcb.py`: 70 pads, 0 diferenças.
+- Se os fios do ESC forem de 12 AWG, abrir o furo para 2,5 mm na hora de furar.
+- **Prender os fios do ESC na placa** (abraçadeira ou cola quente, perto dos pads): no fenolite o cobre descola fácil, e um fio grosso balançando arranca a ilha. É o que desgastou o cobre do + no TRIF.
+
+![Pads do ESC antes e depois](../docs/imagens/galileia3_pads_esc_antes_depois.png)
+
+### Avaliado e deixado de fora (01/12/2026)
+- **Capacitor de 10–22 µF no 3V3, perto da SuperMini:** não é necessário de saída. A SuperMini já tem capacitores no 3V3 (o regulador dela precisa de um na saída; o fabricante não publica o esquemático, então os valores não são conhecidos), o Mini360 tem os dele e o C2 (100 nF) fica perto da barra. A Espressif recomenda ≥ 10 µF na entrada de alimentação do ESP32-C3, e aqui o 3V3 chega por ~10 cm de trilha e um jumper. **Se aparecer reset por brownout** no console (`Brownout detector was triggered`) ou o Bluetooth cair quando os motores ou a EDF partem: soldar um capacitor cerâmico de 10 µF (X5R/X7R, ≥ 6,3 V, 0805 ou 1206) no lado do cobre, entre os pinos 3V3 e GND da SuperMini (U1.14 e U1.15, um ao lado do outro). Não precisa mudar a placa.
+- **Fusível PTC (ex.: MF-R400, 4 A) no VBAT do TB e da SW1:** não é necessário. A causa provável da trilha queimada (corrente da EDF passando por ela) saiu com os pads do ESC colados ao XT60, e a trilha de 2,5 mm aguenta ~6 A contínuos, mais do que o TB6612 entrega (1,2 A médios e 3,2 A de pico por canal). O PTC só protegeria contra um curto no TB ou nos motores, e devagar: o MF-R400 segura 4 A, só garante abrir a partir de 8 A e, mesmo com 20 A, leva alguns segundos. Ainda ocuparia espaço perto do XT60 e, se abrisse numa corrida, pararia o robô por alguns segundos. Se a ideia for proteger a bateria contra curto, o lugar é um fusível no fio da bateria, que cobre também o ESC.
+- **KY-022 girado 180° (receptor virado para a SuperMini):** ficou como está. Com o conector girado, o START e o 3V3 trocam de lado e as trilhas se cruzam. Sem jumper novo, todo caminho deixava o GND da SuperMini (U1.15) ou o do KY-022 dependendo de uma ilha do plano. Se o receptor precisar olhar para a SuperMini, ligar o KY-022 por um cabo de 3 vias e prender o módulo virado.
 
 ## Mini360
 O MP2307 aceita 4,75–23 V na entrada e regula de 1 a 17 V na saída. **A saída tem de estar em 3,3 V antes de encostar no 3V3 da placa:** o módulo costuma vir regulado em outro valor, e mais de 3,6 V queima a SuperMini, a barra e o KY-022.
@@ -151,4 +175,10 @@ python3 -I eletronica/ferramentas/folgas_pcb.py pasta --min 0.8 --png placa.png
 
 ```bash
 python3 -I eletronica/ferramentas/potencia_galileia3.py pasta
+```
+
+`pads_esc_galileia3.py` gerou o `_esc.epro` a partir do `_potencia.epro` extraído (altera só o `.epcb` e também recusa rodar duas vezes):
+
+```bash
+python3 -I eletronica/ferramentas/pads_esc_galileia3.py pasta
 ```
