@@ -4,7 +4,7 @@ Placa base do Perseguidor-qx, desenhada no EasyEDA Pro (projeto `Galiléia3`). F
 
 | Pasta | Conteúdo |
 |---|---|
-| [`easyeda/`](easyeda/README.md) | projeto `.epro` (fonte editável): `ProPrj_Scooby_2026-12-03_plano1mm.epro`, a placa Scooby (Galiléia3 com a potência redesenhada) com folgas para transferência térmica: plano de GND a 1,0 mm e ≥ 0,8 mm entre redes |
+| [`easyeda/`](easyeda/README.md) | projeto `.epro` (fonte editável): `ProPrj_Scooby_2026-12-03_plano1mm.epro`, a placa Scooby (Galiléia3 com a potência redesenhada) com folgas para transferência térmica: plano de GND a 1,0 mm, trilhas de 0,8 mm no mínimo e ≥ 0,75 mm entre redes |
 | [`fabricacao/`](fabricacao/README.md) | Gerber `.zip` para fabricar ou corroer. **Ainda vazia** |
 | [`ferramentas/`](ferramentas/) | scripts que leem o `.epro`: netlist, conferência esquemático × PCB, folgas para placa caseira e as alterações feitas por script |
 | `esquematico.pdf` | **falta**: exportar do EasyEDA depois de abrir o `.epro` corrigido |
@@ -158,10 +158,11 @@ Na Scooby como veio, a VBAT de 5 mm ficava a **0,29 mm** do SW1.1 (VSW) e a **0,
 | VBAT do XT60 até o C3, cobre do XT60 aos pads do ESC | 5 mm / 6 mm | igual |
 | VSW (SW1 → Mini360) | 1,5 mm | 1,0 mm; o trecho da direita foi 0,25 mm para fora (0,56 → 1,06 mm do U3.3) |
 | GND de 5 mm até o U2.9 | chegava a 0,62 mm do U2.10 (3V3) | termina 0,5 mm antes e continua sobre o pad; o U2.10 fica a 0,84 mm do GND, o vão até o U2.9 |
-| GND e 3V3 em cima da barra (U5) | 0,8 mm, 0,47 mm entre eles | 0,6 mm, reespaçados (0,90 mm); o GND passa a 1,18 mm do pad do jumper e129 (era 0,54) |
-| sinais da barra e do TB (S0..S3, SIG, AIN1/2, BIN1/2) e GND da SuperMini até a barra | 0,85 mm e 0,8 mm, 0,55–0,68 mm entre si | 0,6 mm, mesmo traçado (0,80–0,93 mm) |
+| GND e 3V3 em cima da barra (U5) | 0,47 mm entre eles | reespaçados entre os pads do U5 e a borda (0,75 mm); o GND passa a 1,08 mm do pad do jumper e129 (era 0,54) |
+| sinais da barra e do TB (S0..S3, SIG, AIN1/2, BIN1/2) | 0,85 mm, 0,55–0,68 mm entre si | 0,8 mm. As 11 trilhas que correm paralelas em cima do furo da turbina (AIN2 até o GND da barra) ficam com passo igual, e as quinas andam sobre as diagonais (a forma não muda): 0,75–0,85 mm entre si. A AIN2 fica a 1,68 mm do furo da turbina (era 1,91) |
+| largura das trilhas | 0,8–0,85 mm nos sinais e no 3V3/GND finos | **nenhuma abaixo de 0,8 mm**; onde cabe com ≥ 0,8 mm das outras redes, 1,0 mm (53 trechos alargados, a maioria perto dos pads) |
 
-A menor folga entre redes diferentes ficou **0,80 mm** (antes 0,29 mm), e nenhum cobre fica a menos de 0,6 mm da borda. Com o plano simulado em 1,0 mm, todo o GND fica ligado com filete de pelo menos 0,8 mm. Os pinos de GND do TB (3) e do Mini360 (IN−) ficam fora do plano, como antes, e se ligam por dentro do módulo. `confere_pcb.py`: 70 pads, 0 diferenças.
+A menor folga entre redes diferentes ficou **0,75 mm** (antes 0,29 mm), só entre trilhas de sinal paralelas e no GND/3V3 em cima da barra. Nenhum cobre fica a menos de 0,6 mm da borda. Com o plano simulado em 1,0 mm, todo o GND fica ligado com filete de pelo menos 0,8 mm. Os pinos de GND do TB (3) e do Mini360 (IN−) ficam fora do plano, como antes, e se ligam por dentro do módulo. `confere_pcb.py`: 70 pads, 0 diferenças.
 
 **As larguras aguentam a corrente** (IPC-2221, cobre de 35 µm, aquecimento de 20 °C):
 
@@ -173,12 +174,13 @@ A menor folga entre redes diferentes ficou **0,80 mm** (antes 0,29 mm), e nenhum
 | GND XT60 → Mini360 e C3 | 1,5 mm | < 0,5 A | ~4,4 A |
 | VSW (SW1 → Mini360) | 1,0 mm | ~0,3 A | ~3,2 A |
 | motores (TB6612 → conectores) | 1,0 mm | 1,2 A médios, 3,2 A de pico por canal | ~3,2 A |
-| 3V3 | 0,8–1,0 mm (0,6 mm do Mini360 até a barra) | < 0,5 A | 2,2–3,2 A |
-| sinais | 0,6 mm | mA | — |
+| 3V3 | 0,8–1,0 mm | < 0,5 A | 2,8–3,2 A |
+| sinais | 0,8–1,0 mm | mA | — |
 
 - A EDF continua indo da bateria ao ESC só pelo cobre entre o XT60 e os pads do ESC. **O ESC não pode ser soldado no C3 nem na trilha de VBAT do TB** (foi a causa provável da trilha queimada no TRIF). Estanhar esse cobre entre os pads ajuda.
 - As trilhas dos motores do lado esquerdo têm ~12 cm. São ~57 mΩ por trilha, ~0,14 V de queda no motor com 1,2 A. Não precisa alargar.
-- 0,6 mm de trilha e 0,8 mm de folga saem bem na transferência térmica. Depois de corroer, conferir com lupa (ou multímetro) os vãos entre os sinais da barra e do TB, que são os menores.
+- Trilha de 0,8 mm e folga de 0,75 mm saem bem na transferência térmica. Depois de corroer, conferir com lupa (ou multímetro) os vãos entre os sinais paralelos em cima do furo da turbina, que são os menores.
+- **Bateria 3S (até 12,6 V):** as trilhas e as folgas não sentem a tensão; o ponto fraco é o TB6612 (funciona até 13,5 V no VM e queima acima de 15 V). Picos ao ligar a bateria, na inversão dos motores (bipe, ré curta) e na freada do ESC podem passar disso. O TB6612 queimado costuma ficar em curto, e aí a bateria abre qualquer trilha que caiba na placa (a de 3,5 mm abre com ~35 A em 1 s). O C3 (470 µF / 25 V) perto do VM segura boa parte dos picos. Proteção de verdade: fusível rápido de 5 A em série com o VM do TB (ainda não está na placa). Conferir também se o ESC e a EDF são para 3S e se os motores são de 12 V.
 - No arquivo da Scooby, a regra **Copper Region** mudou: um valor que era 0,6 mm virou 0,254 mm. Ela não foi mexida. Depois de reconstruir o plano, olhar os pads de GND. Se estiverem ligados ao plano por raios finos (alívio térmico), trocar a ligação dos pads para direta nessa regra ou engrossar os raios para ≥ 0,5 mm: raios de 0,25 mm costumam sumir na corrosão.
 
 ![Potência da Scooby: antes e depois](../docs/imagens/scooby_potencia_antes_depois.png)
