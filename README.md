@@ -28,7 +28,7 @@ Robô perseguidor de linha com sucção por EDF (QX-Motor 30 mm), placa **Galil�
 ## Estado (17/11/2026)
 - [x] Esquemático no EasyEDA Pro, corrigido em 17/11 (rótulos de rede no lugar dos netports; `BAT` → `VBAT` no XT60). O `.epro` entra no repositório depois de revisado
 - [ ] Gerber e `esquematico.pdf`
-- [x] Trilhas de potência refeitas depois do TRIF (01/12/2026), quando estourou a trilha do VBAT que alimenta o VM do TB: pads do ESC colados ao XT60, VBAT do TB com 2,5 mm, plano de GND de volta e nenhum jumper novo ([`eletronica/README.md`, "Potência"](eletronica/README.md#potência-revisão-de-01122026-depois-do-trif)). Os pads do ESC ganharam furo de 2,2 mm e mais cobre para soldar (`_esc.epro`), e o jumper do 3V3 perto da SuperMini saiu: fica um jumper só, perto do ESC (`_1jumper.epro`, 03/12). Falta abrir no EasyEDA, reconstruir o plano e rodar o DRC
+- [x] Trilhas de potência refeitas depois do TRIF (01/12/2026), quando estourou a trilha do VBAT que alimenta o VM do TB: pads do ESC colados ao XT60, VBAT do TB com 2,5 mm, plano de GND de volta e nenhum jumper novo ([`eletronica/README.md`, "Potência"](eletronica/README.md#potência-revisão-de-01122026-depois-do-trif)). Os pads do ESC ganharam furo de 2,2 mm e mais cobre para soldar (`_esc.epro`), e o jumper do 3V3 perto da SuperMini saiu: fica um jumper só, perto do ESC (`_1jumper.epro`, 03/12). Na Scooby (a mesma placa com a potência redesenhada, 03/12), as folgas foram ajustadas para transferência térmica: plano de GND a 1,0 mm e ≥ 0,8 mm entre redes (`_plano1mm.epro`). Falta abrir no EasyEDA, reconstruir o plano e rodar o DRC
 - [x] Anel da EDF e braços da barra: scripts e STL (`mecanica/`). O robô não usa patins
 - [x] Braços para a QRE-8D, com a extensão dos de 12 cm (`mecanica/stl/bracos_qre8d_M2.5_M2.stl`). Duas medidas da QRE-8D ainda são estimadas ([`mecanica/README.md`](mecanica/README.md#braços-para-a-qre-8d))
 - [x] Teste da barra de sensores, validado na bancada (`firmware/teste_barra/`)
@@ -38,7 +38,7 @@ Robô perseguidor de linha com sucção por EDF (QX-Motor 30 mm), placa **Galil�
 
 ## Pendente
 Depende de acesso ao EasyEDA ou da montagem:
-- [ ] abrir o `_1jumper.epro` no EasyEDA: reconstruir o plano de GND (Shift+B) e rodar o DRC → [`eletronica/easyeda/`](eletronica/easyeda/README.md)
+- [ ] abrir o `_plano1mm.epro` no EasyEDA: reconstruir o plano de GND (Shift+B) e rodar o DRC → [`eletronica/easyeda/`](eletronica/easyeda/README.md)
 - [ ] medir na QRE-8D, com paquímetro, a distância entre os furos e da linha dos furos à dos sensores antes de imprimir os braços → [`mecanica/README.md`](mecanica/README.md#braços-para-a-qre-8d)
 - [ ] Gerber `.zip` → [`eletronica/fabricacao/`](eletronica/fabricacao/README.md)
 - [ ] `esquematico.pdf` → [`eletronica/`](eletronica/README.md)

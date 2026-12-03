@@ -4,7 +4,7 @@ Placa base do Perseguidor-qx, desenhada no EasyEDA Pro (projeto `Galiléia3`). F
 
 | Pasta | Conteúdo |
 |---|---|
-| [`easyeda/`](easyeda/README.md) | projeto `.epro` (fonte editável): `ProPrj_Galileia3_2026-12-01_1jumper.epro`, com a potência refeita depois do TRIF, os pads do ESC reforçados e um jumper só |
+| [`easyeda/`](easyeda/README.md) | projeto `.epro` (fonte editável): `ProPrj_Scooby_2026-12-03_plano1mm.epro`, a placa Scooby (Galiléia3 com a potência redesenhada) com folgas para transferência térmica: plano de GND a 1,0 mm e ≥ 0,8 mm entre redes |
 | [`fabricacao/`](fabricacao/README.md) | Gerber `.zip` para fabricar ou corroer. **Ainda vazia** |
 | [`ferramentas/`](ferramentas/) | scripts que leem o `.epro`: netlist, conferência esquemático × PCB, folgas para placa caseira e as alterações feitas por script |
 | `esquematico.pdf` | **falta**: exportar do EasyEDA depois de abrir o `.epro` corrigido |
@@ -146,6 +146,45 @@ O jumper saiu porque o 3V3 da barra cruzava ali a trilha de GND que vai da barra
 
 ![Jumper perto da SuperMini: antes e depois](../docs/imagens/galileia3_jumper2_antes_depois.png)
 
+### Scooby: folgas para transferência térmica (`_plano1mm.epro`, 03/12/2026)
+`easyeda/ProPrj_Scooby_2026-12-03.epro` é o `_1jumper` editado no EasyEDA: VBAT com 5 mm, pads do ESC mais perto do XT60, C3, SW1 e Mini360 mudados de lugar. O resto da placa é igual. `easyeda/ProPrj_Scooby_2026-12-03_plano1mm.epro` é ele com as folgas ajustadas para fazer a placa por transferência térmica de toner. Foi gerado por `ferramentas/plano_1mm_scooby.py`.
+
+Na Scooby como veio, a VBAT de 5 mm ficava a **0,29 mm** do SW1.1 (VSW) e a **0,48 mm** do U2.2 (3V3 do TB6612). Uma ponte de toner nesse ponto liga a bateria direto no 3V3 e queima a SuperMini, a barra e o KY-022.
+
+| | Scooby | `_plano1mm` |
+|---|---|---|
+| plano de GND (regra `Plano_GND_caseiro`) | folga de 0,6 mm | folga de **1,0 mm**, com três trilhas de GND novas (e901 a e910) onde o plano ficaria fino: R4.2/U7.3 (SW2), U8.4 (START) e o canto esquerdo |
+| VBAT do C3 até o TB6612 e a SW1 | 5 mm | 3,5 mm: o SW1.1 vai de 0,29 para 0,98 mm do VBAT, e o U2.2 de 0,48 para 0,93 mm (as duas agora são o vão entre pinos vizinhos) |
+| VBAT do XT60 até o C3, cobre do XT60 aos pads do ESC | 5 mm / 6 mm | igual |
+| VSW (SW1 → Mini360) | 1,5 mm | 1,0 mm; o trecho da direita foi 0,25 mm para fora (0,56 → 1,06 mm do U3.3) |
+| GND de 5 mm até o U2.9 | chegava a 0,62 mm do U2.10 (3V3) | termina 0,5 mm antes e continua sobre o pad; o U2.10 fica a 0,84 mm do GND, o vão até o U2.9 |
+| GND e 3V3 em cima da barra (U5) | 0,8 mm, 0,47 mm entre eles | 0,6 mm, reespaçados (0,90 mm); o GND passa a 1,18 mm do pad do jumper e129 (era 0,54) |
+| sinais da barra e do TB (S0..S3, SIG, AIN1/2, BIN1/2) e GND da SuperMini até a barra | 0,85 mm e 0,8 mm, 0,55–0,68 mm entre si | 0,6 mm, mesmo traçado (0,80–0,93 mm) |
+
+A menor folga entre redes diferentes ficou **0,80 mm** (antes 0,29 mm), e nenhum cobre fica a menos de 0,6 mm da borda. Com o plano simulado em 1,0 mm, todo o GND fica ligado com filete de pelo menos 0,8 mm. Os pinos de GND do TB (3) e do Mini360 (IN−) ficam fora do plano, como antes, e se ligam por dentro do módulo. `confere_pcb.py`: 70 pads, 0 diferenças.
+
+**As larguras aguentam a corrente** (IPC-2221, cobre de 35 µm, aquecimento de 20 °C):
+
+| Trecho | Largura | Corrente | Aguenta |
+|---|---|---|---|
+| XT60 → pads do ESC (+ e −) | 6 mm, ~2,4 mm de comprimento entre os pads | EDF: 15–30 A | curto e entre dois pads grandes: ~0,2 mΩ, ~0,2 W a 30 A |
+| VBAT XT60 → C3 / GND XT60 → U2.9 | 5 mm | TB6612 + Mini360: ~2,7 A médios, 6,4 A de pico | ~10 A |
+| VBAT C3 → TB6612 e SW1 | 3,5 mm | o mesmo | ~8 A |
+| GND XT60 → Mini360 e C3 | 1,5 mm | < 0,5 A | ~4,4 A |
+| VSW (SW1 → Mini360) | 1,0 mm | ~0,3 A | ~3,2 A |
+| motores (TB6612 → conectores) | 1,0 mm | 1,2 A médios, 3,2 A de pico por canal | ~3,2 A |
+| 3V3 | 0,8–1,0 mm (0,6 mm do Mini360 até a barra) | < 0,5 A | 2,2–3,2 A |
+| sinais | 0,6 mm | mA | — |
+
+- A EDF continua indo da bateria ao ESC só pelo cobre entre o XT60 e os pads do ESC. **O ESC não pode ser soldado no C3 nem na trilha de VBAT do TB** (foi a causa provável da trilha queimada no TRIF). Estanhar esse cobre entre os pads ajuda.
+- As trilhas dos motores do lado esquerdo têm ~12 cm. São ~57 mΩ por trilha, ~0,14 V de queda no motor com 1,2 A. Não precisa alargar.
+- 0,6 mm de trilha e 0,8 mm de folga saem bem na transferência térmica. Depois de corroer, conferir com lupa (ou multímetro) os vãos entre os sinais da barra e do TB, que são os menores.
+- No arquivo da Scooby, a regra **Copper Region** mudou: um valor que era 0,6 mm virou 0,254 mm. Ela não foi mexida. Depois de reconstruir o plano, olhar os pads de GND. Se estiverem ligados ao plano por raios finos (alívio térmico), trocar a ligação dos pads para direta nessa regra ou engrossar os raios para ≥ 0,5 mm: raios de 0,25 mm costumam sumir na corrosão.
+
+![Potência da Scooby: antes e depois](../docs/imagens/scooby_potencia_antes_depois.png)
+
+![Scooby: face inferior com o plano de 1,0 mm](../docs/imagens/scooby_plano1mm_face_inferior.png)
+
 ### Avaliado e deixado de fora (01/12/2026)
 - **Capacitor de 10–22 µF no 3V3, perto da SuperMini:** não é necessário de saída. A SuperMini já tem capacitores no 3V3 (o regulador dela precisa de um na saída; o fabricante não publica o esquemático, então os valores não são conhecidos), o Mini360 tem os dele e o C2 (100 nF) fica perto da barra. A Espressif recomenda ≥ 10 µF na entrada de alimentação do ESP32-C3, e aqui o 3V3 chega por ~15 cm de trilha e um jumper. **Se aparecer reset por brownout** no console (`Brownout detector was triggered`) ou o Bluetooth cair quando os motores ou a EDF partem: soldar um capacitor cerâmico de 10 µF (X5R/X7R, ≥ 6,3 V, 0805 ou 1206) no lado do cobre, entre os pinos 3V3 e GND da SuperMini (U1.14 e U1.15, um ao lado do outro). Não precisa mudar a placa.
 - **Fusível PTC (ex.: MF-R400, 4 A) no VBAT do TB e da SW1:** não é necessário. A causa provável da trilha queimada (corrente da EDF passando por ela) saiu com os pads do ESC colados ao XT60, e a trilha de 2,5 mm aguenta ~6 A contínuos, mais do que o TB6612 entrega (1,2 A médios e 3,2 A de pico por canal). O PTC só protegeria contra um curto no TB ou nos motores, e devagar: o MF-R400 segura 4 A, só garante abrir a partir de 8 A e, mesmo com 20 A, leva alguns segundos. Ainda ocuparia espaço perto do XT60 e, se abrisse numa corrida, pararia o robô por alguns segundos. Se a ideia for proteger a bateria contra curto, o lugar é um fusível no fio da bateria, que cobre também o ESC.
@@ -207,4 +246,10 @@ python3 -I eletronica/ferramentas/pads_esc_galileia3.py pasta
 
 ```bash
 python3 -I eletronica/ferramentas/sem_jumper2_galileia3.py pasta
+```
+
+`plano_1mm_scooby.py` gerou o `_plano1mm.epro` a partir do `ProPrj_Scooby_2026-12-03.epro` extraído (altera só o `.epcb` e recusa rodar duas vezes). O `folgas_pcb.py` lê a folga do plano na regra `Plano_GND_caseiro` do arquivo:
+
+```bash
+python3 -I eletronica/ferramentas/plano_1mm_scooby.py pasta
 ```

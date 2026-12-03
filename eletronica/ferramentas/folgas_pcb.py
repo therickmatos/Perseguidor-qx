@@ -7,7 +7,7 @@ Uso:
   só das redes de --redes se for dado;
 - cobre a menos de 0,6 mm da borda ou de furos sem metalização (turbina, parafusos);
 - como cada rede se liga só pelas trilhas, e o GND com o plano simulado
-  (folga 0,6 mm da regra Plano_GND_caseiro; tira filetes de cobre mais finos que 0,3 mm);
+  (folga da regra Plano_GND_caseiro, lida do arquivo; tira filetes de cobre mais finos que 0,3 mm);
 - --png desenha a placa com o plano simulado; com --antes, o antes e o depois da área de potência.
 Precisa de shapely (pip install shapely) e, para o --png, matplotlib.
 """
@@ -44,6 +44,8 @@ class Placa:
         for r in self.rows:
             if r[0] == 'ATTR' and r[3]: attrs[r[3]][r[7]] = r[8]
         padnet = {(r[1], r[2]): r[3] for r in self.rows if r[0] == 'PAD_NET'}
+        regra = [r for r in self.rows if r[0] == 'RULE' and r[2] == 'Plano_GND_caseiro']
+        self.folga_plano = round(max(max(l) for l in regra[0][4][1]) * MIL, 3) if regra else 0.6
         self.cobre = []      # (rede, geometria, nome) na face inferior
         self.jumpers = []    # trilhas da face de cima (jumpers de fio)
         self.furos_pads = [] # só para o desenho
@@ -92,7 +94,9 @@ class Placa:
                 if d < minimo: out.append((d, n, o, 'furo ' + fid))
         return sorted(out)
 
-    def plano(self, folga=0.6, borda=0.6, filete=0.3):
+    def plano(self, folga=None, borda=None, filete=0.3):
+        folga = folga or self.folga_plano
+        borda = borda or folga
         obst = [g.buffer(folga / MIL) for n, g, o in self.cobre if n != 'GND']
         obst += [h.buffer(folga / MIL) for _, h in self.furos]
         p = self.contorno.buffer(-borda / MIL).difference(unary_union(obst))
@@ -158,7 +162,7 @@ if __name__ == '__main__':
         gs = placa.ilhas(n)
         if len(gs) > 1: print(f'  {n}: {gs}')
     gs = placa.ilhas('GND', placa.plano())
-    print('GND com o plano simulado:', 'tudo ligado' if len(gs) == 1 else gs)
+    print(f'GND com o plano simulado (folga {placa.folga_plano} mm):', 'tudo ligado' if len(gs) == 1 else gs)
     if a.png:
         import matplotlib; matplotlib.use('Agg')
         import matplotlib.pyplot as plt
