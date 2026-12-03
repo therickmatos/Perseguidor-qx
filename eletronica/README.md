@@ -4,7 +4,7 @@ Placa base do Perseguidor-qx, desenhada no EasyEDA Pro (projeto `Galiléia3`). F
 
 | Pasta | Conteúdo |
 |---|---|
-| [`easyeda/`](easyeda/README.md) | projeto `.epro` (fonte editável): `ProPrj_Galileia3_2026-12-01_esc.epro`, com a potência refeita depois do TRIF e os pads do ESC reforçados |
+| [`easyeda/`](easyeda/README.md) | projeto `.epro` (fonte editável): `ProPrj_Galileia3_2026-12-01_1jumper.epro`, com a potência refeita depois do TRIF, os pads do ESC reforçados e um jumper só |
 | [`fabricacao/`](fabricacao/README.md) | Gerber `.zip` para fabricar ou corroer. **Ainda vazia** |
 | [`ferramentas/`](ferramentas/) | scripts que leem o `.epro`: netlist, conferência esquemático × PCB, folgas para placa caseira e as alterações feitas por script |
 | `esquematico.pdf` | **falta**: exportar do EasyEDA depois de abrir o `.epro` corrigido |
@@ -98,7 +98,7 @@ O `easyeda/ProPrj_Galileia3_2026-12-01_potencia.epro` (gerado por `ferramentas/p
 | Plano de GND | tirado do arquivo | face inferior inteira, folga de **0,6 mm** (regra `Plano_GND_caseiro`) |
 
 - **Folga:** toda trilha nova de potência fica a ≥ 0,9 mm de outra rede. O vão entre os pinos do XT60 (1,7 mm) é do conector. As folgas menores da placa (0,47–0,6 mm) são de trilhas de sinal perto do U5 e da SuperMini, que não mudaram.
-- **Jumpers:** nenhum novo. Os dois que já existiam são de 3V3 (corrente baixa).
+- **Jumpers:** nenhum novo. Os dois que já existiam são de 3V3 (corrente baixa). O de perto da SuperMini saiu depois, no `_1jumper.epro` (ver "Um jumper só").
 - **C3 girou 180° e foi 1,5 mm para a esquerda:** o + agora fica embaixo. Assim o GND dele fica do lado do XT60 e do Mini360, sem o VBAT no meio.
 - **3V3 do Mini360:** sai do OUT+ para cima e vai pela borda de cima até a diagonal do 3V3 que desce do conector da barra. Antes descia ao lado do C3 e fechava a passagem do GND.
 - **Esquemático:** o fio do pino 1 do XT60 ainda se chamava `BAT`; agora é `VBAT`, como no PCB (`confere_pcb.py`: 70 pads, 0 diferenças).
@@ -126,8 +126,28 @@ Na corrosão e na montagem:
 
 ![Pads do ESC antes e depois](../docs/imagens/galileia3_pads_esc_antes_depois.png)
 
+### Um jumper só (`_1jumper.epro`, 03/12/2026)
+`easyeda/ProPrj_Galileia3_2026-12-01_1jumper.epro` é o `_esc.epro` sem o jumper do 3V3 que ficava perto da SuperMini e do KY-022 (pads e262/e263). Foi gerado por `ferramentas/sem_jumper2_galileia3.py`, e a potência e os pads do ESC ficam iguais. **Continua o jumper do 3V3 perto do ESC** (pads e250/e251).
+
+O jumper saiu porque o 3V3 da barra cruzava ali a trilha de GND que vai da barra até a SuperMini e o KY-022. Não dava para tirar só mudando aquela trilha: o GND da SuperMini, do KY-022 e do C2 fica dentro de um "U" de 3V3 (KY-022 → por baixo da SuperMini → U1.14 → R3 → C2), aberto para cima, e o 3V3 da barra chegava por cima.
+
+| | `_esc` | `_1jumper` |
+|---|---|---|
+| 3V3 da SuperMini, do KY-022, do C2 e do R3 | vem da barra (U5.1) pela borda de cima e passa pelo jumper e262/e263 | vem do lado do TB6612: trilha nova de 0,8 mm que sai do 3V3 do U2.10, passa entre as trilhas da barra e as do TB e chega embaixo do U1.14 |
+| 3V3 da barra | do Mini360 pela borda de cima | igual |
+| GND da barra até a SuperMini e o KY-022 | trilha e282 por baixo do jumper | a mesma trilha, e o plano em volta dela fica mais largo (saiu o 3V3 que corria ao lado) |
+| trechos horizontais das trilhas do TB (BIN1, BIN2, AIN1, AIN2) | — | 1,14 mm mais para baixo; a AIN2 fica a 1,91 mm do furo da turbina (antes 3,05) |
+| trechos horizontais das trilhas da barra (S0..S3, SIG) e do GND e282 | — | 0,64 mm mais para cima |
+
+- **O jumper que ficou agora alimenta também a SuperMini, o KY-022 e o C2.** Antes ele levava só o 3V3 do TB6612. Se ele estiver solto ou mal soldado, a barra continua acesa e o resto da lógica fica sem 3V3. Na primeira energização, medir 3,3 V no U1.14 (SuperMini) e no U2.10 (TB), não só na barra.
+- O 3V3 chega à SuperMini por ~15 cm de trilha e o jumper (antes ~12 cm): ~84 mΩ em vez de ~67 mΩ. A diferença dá ~6 mV com o ESP32-C3 puxando 350 mA. A recomendação do capacitor de 10 µF (em "Avaliado e deixado de fora") continua a mesma.
+- Conferido com `folgas_pcb.py`. A trilha nova fica a ≥ 0,83 mm das outras redes. Nenhuma folga ficou menor que no `_esc`, e a de 0,67 mm entre S0 e BIN1 subiu para 0,83. Com o plano simulado, todo o GND fica ligado, como antes. Some o aviso de cobre a 0,51 mm da borda (era o pad e263). `confere_pcb.py`: 70 pads, 0 diferenças.
+- O pedaço de plano entre as trilhas da barra e as do TB, perto da SuperMini, continua sem ligação ao GND, como já era (o EasyEDA pode removê-lo ao reconstruir o plano, se a opção de tirar ilhas estiver ligada).
+
+![Jumper perto da SuperMini: antes e depois](../docs/imagens/galileia3_jumper2_antes_depois.png)
+
 ### Avaliado e deixado de fora (01/12/2026)
-- **Capacitor de 10–22 µF no 3V3, perto da SuperMini:** não é necessário de saída. A SuperMini já tem capacitores no 3V3 (o regulador dela precisa de um na saída; o fabricante não publica o esquemático, então os valores não são conhecidos), o Mini360 tem os dele e o C2 (100 nF) fica perto da barra. A Espressif recomenda ≥ 10 µF na entrada de alimentação do ESP32-C3, e aqui o 3V3 chega por ~10 cm de trilha e um jumper. **Se aparecer reset por brownout** no console (`Brownout detector was triggered`) ou o Bluetooth cair quando os motores ou a EDF partem: soldar um capacitor cerâmico de 10 µF (X5R/X7R, ≥ 6,3 V, 0805 ou 1206) no lado do cobre, entre os pinos 3V3 e GND da SuperMini (U1.14 e U1.15, um ao lado do outro). Não precisa mudar a placa.
+- **Capacitor de 10–22 µF no 3V3, perto da SuperMini:** não é necessário de saída. A SuperMini já tem capacitores no 3V3 (o regulador dela precisa de um na saída; o fabricante não publica o esquemático, então os valores não são conhecidos), o Mini360 tem os dele e o C2 (100 nF) fica perto da barra. A Espressif recomenda ≥ 10 µF na entrada de alimentação do ESP32-C3, e aqui o 3V3 chega por ~15 cm de trilha e um jumper. **Se aparecer reset por brownout** no console (`Brownout detector was triggered`) ou o Bluetooth cair quando os motores ou a EDF partem: soldar um capacitor cerâmico de 10 µF (X5R/X7R, ≥ 6,3 V, 0805 ou 1206) no lado do cobre, entre os pinos 3V3 e GND da SuperMini (U1.14 e U1.15, um ao lado do outro). Não precisa mudar a placa.
 - **Fusível PTC (ex.: MF-R400, 4 A) no VBAT do TB e da SW1:** não é necessário. A causa provável da trilha queimada (corrente da EDF passando por ela) saiu com os pads do ESC colados ao XT60, e a trilha de 2,5 mm aguenta ~6 A contínuos, mais do que o TB6612 entrega (1,2 A médios e 3,2 A de pico por canal). O PTC só protegeria contra um curto no TB ou nos motores, e devagar: o MF-R400 segura 4 A, só garante abrir a partir de 8 A e, mesmo com 20 A, leva alguns segundos. Ainda ocuparia espaço perto do XT60 e, se abrisse numa corrida, pararia o robô por alguns segundos. Se a ideia for proteger a bateria contra curto, o lugar é um fusível no fio da bateria, que cobre também o ESC.
 - **KY-022 girado 180° (receptor virado para a SuperMini):** ficou como está. Com o conector girado, o START e o 3V3 trocam de lado e as trilhas se cruzam. Sem jumper novo, todo caminho deixava o GND da SuperMini (U1.15) ou o do KY-022 dependendo de uma ilha do plano. Se o receptor precisar olhar para a SuperMini, ligar o KY-022 por um cabo de 3 vias e prender o módulo virado.
 
@@ -181,4 +201,10 @@ python3 -I eletronica/ferramentas/potencia_galileia3.py pasta
 
 ```bash
 python3 -I eletronica/ferramentas/pads_esc_galileia3.py pasta
+```
+
+`sem_jumper2_galileia3.py` gerou o `_1jumper.epro` a partir do `_esc.epro` extraído (altera só o `.epcb` e recusa rodar duas vezes):
+
+```bash
+python3 -I eletronica/ferramentas/sem_jumper2_galileia3.py pasta
 ```
