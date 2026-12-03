@@ -11,7 +11,7 @@
 
 O revisado foi gerado por script, sem abrir o EasyEDA. Antes de exportar o Gerber:
 1. Abrir o `_plano1mm.epro` no EasyEDA Pro.
-2. **Reconstruir todas as áreas de cobre** (Shift+B): o plano de GND vai sem o preenchimento calculado. Ele usa a regra de folga `Plano_GND_caseiro` (1,0 mm). Para mudar a folga, é só trocar o valor nessa regra e reconstruir de novo.
+2. **Reconstruir todas as áreas de cobre** (Shift+B): o plano de GND vai sem o preenchimento calculado. A folga é de 1,0 mm, na regra `Plano_GND_caseiro` e na regra Copper Region (Network Spacing e Distance To Border, em cinza no painel do plano). Para mudar a folga, trocar nas duas e reconstruir de novo.
 3. Olhar os pads de GND: se o plano chegar neles por raios finos, ver a nota da regra Copper Region em ["Scooby"](../README.md#scooby-folgas-para-transferência-térmica-_plano1mmepro-03122026).
 4. Rodar o DRC. A menor folga entre redes da placa é 0,75 mm (sinais paralelos em cima do furo da turbina), e a trilha mais fina tem 0,8 mm.
 5. Conferir a polaridade do C3 pela serigrafia: o + (C3.1) fica do lado da trilha larga de VBAT, à direita.

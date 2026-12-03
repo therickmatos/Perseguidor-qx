@@ -7,7 +7,8 @@ Coordenadas em mil, como no .epcb (1 mil = 0,0254 mm).
 
 O que muda:
 - nenhuma trilha fica abaixo de 0,8 mm. Onde cabe (>= 0,8 mm das outras redes), 1,0 mm.
-- plano de GND: folga de 0,6 para 1,0 mm (regra Plano_GND_caseiro). Com 1,0 mm o plano deixa de passar
+- plano de GND: folga de 0,6 para 1,0 mm (regra Plano_GND_caseiro) e, na regra Copper Region, Network
+  Spacing e Distance To Border de 0,254 para 1,0 mm. Com 1,0 mm o plano deixa de passar
   em três gargalos; três trilhas de GND novas (e901 a e910) ligam o R4.2/U7.3 (SW2), o U8.4 (START) e
   o canto esquerdo pelo meio do plano, com filete de pelo menos 0,8 mm.
 - VBAT do C3 até o TB6612 e a chave: 5,0 para 3,5 mm. Com 5 mm ela ficava a 0,29 mm do SW1.1 (VSW) e
@@ -48,6 +49,11 @@ for r in rows:
     if r[0] == 'RULE' and r[2] == 'Plano_GND_caseiro':
         assert all(v == 23.622 for l in r[4][1] for v in l), r
         r[4][1] = [[39.3701] * len(l) for l in r[4][1]]
+# a regra do plano (Copper Region) também tem folga própria: "Network Spacing" (outras redes) e
+# "Distance To Border" (borda), que no painel do plano aparecem com 0,254 mm. Vão para 1,0 mm também.
+cr = [r for r in rows if r[0] == 'RULE' and r[1] == '7' and r[2] == 'copperRegion']
+assert len(cr) == 1 and cr[0][4][:3] == ['mm', 10, 10], cr
+cr[0][4][1:3] = [39.3701, 39.3701]
 
 # VBAT do C3 até o TB e a chave: 3,5 mm
 for i in ('e324', 'e325', 'e327', 'e328', 'e326'):

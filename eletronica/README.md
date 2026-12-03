@@ -153,7 +153,7 @@ Na Scooby como veio, a VBAT de 5 mm ficava a **0,29 mm** do SW1.1 (VSW) e a **0,
 
 | | Scooby | `_plano1mm` |
 |---|---|---|
-| plano de GND (regra `Plano_GND_caseiro`) | folga de 0,6 mm | folga de **1,0 mm**, com três trilhas de GND novas (e901 a e910) onde o plano ficaria fino: R4.2/U7.3 (SW2), U8.4 (START) e o canto esquerdo |
+| plano de GND (regras `Plano_GND_caseiro` e Copper Region) | folga de 0,6 mm (e 0,254 mm na Copper Region) | folga de **1,0 mm**, com três trilhas de GND novas (e901 a e910) onde o plano ficaria fino: R4.2/U7.3 (SW2), U8.4 (START) e o canto esquerdo |
 | VBAT do C3 até o TB6612 e a SW1 | 5 mm | 3,5 mm: o SW1.1 vai de 0,29 para 0,98 mm do VBAT, e o U2.2 de 0,48 para 0,93 mm (as duas agora são o vão entre pinos vizinhos) |
 | VBAT do XT60 até o C3, cobre do XT60 aos pads do ESC | 5 mm / 6 mm | igual |
 | VSW (SW1 → Mini360) | 1,5 mm | 1,0 mm; o trecho da direita foi 0,25 mm para fora (0,56 → 1,06 mm do U3.3) |
@@ -181,7 +181,8 @@ A menor folga entre redes diferentes ficou **0,75 mm** (antes 0,29 mm), só entr
 - As trilhas dos motores do lado esquerdo têm ~12 cm. São ~57 mΩ por trilha, ~0,14 V de queda no motor com 1,2 A. Não precisa alargar.
 - Trilha de 0,8 mm e folga de 0,75 mm saem bem na transferência térmica. Depois de corroer, conferir com lupa (ou multímetro) os vãos entre os sinais paralelos em cima do furo da turbina, que são os menores.
 - **Bateria 3S (até 12,6 V):** as trilhas e as folgas não sentem a tensão; o ponto fraco é o TB6612 (funciona até 13,5 V no VM e queima acima de 15 V). Picos ao ligar a bateria, na inversão dos motores (bipe, ré curta) e na freada do ESC podem passar disso. O TB6612 queimado costuma ficar em curto, e aí a bateria abre qualquer trilha que caiba na placa (a de 3,5 mm abre com ~35 A em 1 s). O C3 (470 µF / 25 V) perto do VM segura boa parte dos picos. Proteção de verdade: fusível rápido de 5 A em série com o VM do TB (ainda não está na placa). Conferir também se o ESC e a EDF são para 3S e se os motores são de 12 V.
-- No arquivo da Scooby, a regra **Copper Region** mudou: um valor que era 0,6 mm virou 0,254 mm. Ela não foi mexida. Depois de reconstruir o plano, olhar os pads de GND. Se estiverem ligados ao plano por raios finos (alívio térmico), trocar a ligação dos pads para direta nessa regra ou engrossar os raios para ≥ 0,5 mm: raios de 0,25 mm costumam sumir na corrosão.
+- **A folga do plano está em dois lugares, e os dois estão em 1,0 mm:** na regra de espaçamento `Plano_GND_caseiro` (painel do plano → Rule Setting → Custom Spacing, engrenagem ao lado) e na regra **Copper Region** (Network Spacing e Distance To Border, que aparecem em cinza no painel do plano). Na Scooby como veio, a Copper Region estava com 0,254 mm nas duas, e era isso que o painel mostrava. Para mudar a folga, trocar nas duas e reconstruir o plano (Shift+B).
+- Depois de reconstruir, olhar os pads de GND. Se estiverem ligados ao plano por raios finos (alívio térmico), trocar a ligação dos pads para direta na regra Copper Region ou engrossar os raios para ≥ 0,5 mm: raios de 0,25 mm costumam sumir na corrosão.
 
 ![Potência da Scooby: antes e depois](../docs/imagens/scooby_potencia_antes_depois.png)
 
