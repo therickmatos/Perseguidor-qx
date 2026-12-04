@@ -4,7 +4,7 @@ Placa base do Perseguidor-qx, desenhada no EasyEDA Pro (projeto `Galiléia3`). F
 
 | Pasta | Conteúdo |
 |---|---|
-| [`easyeda/`](easyeda/README.md) | projeto `.epro` (fonte editável): `ProPrj_procopio3_2026-12-03_preenchido.epro`, a placa Scooby (Galiléia3 com a potência redesenhada) com folgas para transferência térmica: plano de GND a 1,0 mm das trilhas e 0,5 mm do contorno, trilhas de 0,8 mm no mínimo, ≥ 0,75 mm entre redes e as ilhas do plano trocadas por preenchimentos |
+| [`easyeda/`](easyeda/README.md) | projeto `.epro` (fonte editável): `ProPrj_procopio3_2026-12-03.epro`, a placa Scooby (Galiléia3 com a potência redesenhada) com folgas para transferência térmica: plano de GND a 1,0 mm das trilhas e 0,5 mm do contorno, com ilhas; trilhas de 0,8 mm no mínimo e ≥ 0,75 mm entre redes |
 | [`fabricacao/`](fabricacao/README.md) | Gerber `.zip` para fabricar ou corroer. **Ainda vazia** |
 | [`ferramentas/`](ferramentas/) | scripts que leem o `.epro`: netlist, conferência esquemático × PCB, folgas para placa caseira e as alterações feitas por script |
 | `esquematico.pdf` | **falta**: exportar do EasyEDA depois de abrir o `.epro` corrigido |
@@ -188,22 +188,17 @@ A menor folga entre redes diferentes ficou **0,75 mm** (antes 0,29 mm), só entr
 
 ![Scooby: face inferior com o plano de 1,0 mm](../docs/imagens/scooby_plano1mm_face_inferior.png)
 
-### procopio3: ilhas do plano viram preenchimentos (`_preenchido.epro`, 03/12/2026)
-`easyeda/ProPrj_procopio3_2026-12-03.epro` é o `_plano1mm` editado no EasyEDA: o plano chega a 0,5 mm do contorno (linha Board Outline da regra `Plano_GND_caseiro`), o Keep Island está ligado e o canto de cima da trilha de GND da esquerda foi chanfrado. `easyeda/ProPrj_procopio3_2026-12-03_preenchido.epro` é ele com as ilhas trocadas por preenchimentos. Foi gerado por `ferramentas/ilhas_procopio3.py`.
+### procopio3: plano até 0,5 mm do contorno, com ilhas (03/12/2026)
+`easyeda/ProPrj_procopio3_2026-12-03.epro` é o `_plano1mm` editado no EasyEDA. O plano chega a 0,5 mm do contorno (linha Board Outline da regra `Plano_GND_caseiro`) e continua a 1,0 mm das trilhas. O Keep Island está ligado, e o canto de cima da trilha de GND da esquerda foi chanfrado. Os 70 pads continuam com as mesmas redes do esquemático (`confere_pcb.py`).
 
-Com o Keep Island, o plano preenche as áreas cercadas por trilhas, mas cada área vira uma ilha sem ligação com o GND. O DRC acusava 17 "free copper region": 14,5 cm², um terço do plano. A maior é o anel em volta da turbina (11,5 cm²). Além disso, o U2.3 e o U3.3 ficavam cada um num pedaço de plano separado, e o DRC acusava 3 pads de GND desligados.
+**O DRC acusa 21 itens, e todos podem ficar:**
+- **17 "free copper region":** o Keep Island preenche as áreas cercadas por trilhas, e cada uma vira uma ilha de cobre sem ligação com o GND. Elas somam 14,5 cm²; a maior é o anel em volta da turbina (11,5 cm²). Ficam porque deixam menos cobre para corroer. Cobre solto não faz nada no circuito. Algumas ilhas são lascas finas (menos de 0,8 mm de largura) que podem sair falhadas na corrosão, e isso não faz diferença.
+- **3 pads de GND desligados:** o GND da placa fica em três pedaços, o principal, o U2.3 (GND do TB6612) e o U3.3 (IN− do Mini360). Os dois estão cercados por trilhas de outras redes, e na face de baixo não dá para chegar neles. Dentro dos módulos esses pinos são o mesmo GND: o TB6612 chega no GND da placa pelo U2.9, e o Mini360 pelo U3.1 (OUT−).
+- **1 erro de netlist** ("PCB and schematic netlist does not match"), sem explicação. O `confere_pcb.py` acha os mesmos 14 componentes e as mesmas redes nos 70 pads, e a única diferença do esquemático para a Scooby é o quadro A4. Antes de aplicar o "Import Changes", ver a lista do que o EasyEDA quer mudar e cancelar se ela mexer em trilhas, no plano ou nas redes dos pads soltos (bateria, motores, 3V3).
 
-| | procopio3 | `_preenchido` |
-|---|---|---|
-| ilhas do plano | 17 ilhas do plano, sem ligação com o GND | 11 preenchimentos (Fill Region) sem rede, com a forma das ilhas (14,2 cm²). Saíram as partes mais finas que 0,8 mm e os pedaços menores que 1 mm² |
-| U2.3 (GND do TB6612) e U3.3 (IN− do Mini360) | cada um num pedaço de plano separado | trilha de GND na face de cima, do U2.3 até o U2.9 e do U3.3 até o U3.1. Os módulos já ligam esses pinos por dentro, então **não se solda fio nenhum**: a trilha só mostra ao DRC uma ligação que já existe |
+Uma versão com as ilhas trocadas por preenchimentos fixos sem rede, e o U2.3/U3.3 ligados por trilhas na face de cima, zerava esses 20 avisos de ligação. Ela foi feita e descartada, porque as ilhas do plano se ajustam sozinhas quando a placa muda (commit `4e14c2b`).
 
-- No EasyEDA, o plano tem de ficar com **Keep Island = No**. Agora quem ocupa as áreas das ilhas são os preenchimentos. Com o Keep Island ligado, as lascas que saíram voltam como ilhas e o DRC volta a acusar.
-- Os preenchimentos ficam a ≥ 1,1 mm de qualquer cobre, a 0,6 mm da linha do contorno e a 1,1 mm dos furos. Eles não acompanham mudanças na placa: se uma trilha mudar de lugar perto de um deles, o DRC acusa, e o preenchimento tem de ser redesenhado ou apagado.
-- Preenchimento sem rede é cobre solto, como eram as ilhas: não faz nada no circuito, só deixa menos cobre para corroer.
-- O erro de netlist ("PCB and schematic netlist does not match") continua sem explicação. O `confere_pcb.py` acha os mesmos 14 componentes e as mesmas redes nos 70 pads, e a única diferença do esquemático para a Scooby é o quadro A4. Antes de aplicar o "Import Changes", ver a lista do que o EasyEDA quer mudar.
-
-![procopio3 com preenchimentos](../docs/imagens/procopio3_preenchimentos.png)
+![procopio3: o que o DRC acusa](../docs/imagens/procopio3_ilhas_drc.png)
 
 ### Avaliado e deixado de fora (01/12/2026)
 - **Capacitor de 10–22 µF no 3V3, perto da SuperMini:** não é necessário de saída. A SuperMini já tem capacitores no 3V3 (o regulador dela precisa de um na saída; o fabricante não publica o esquemático, então os valores não são conhecidos), o Mini360 tem os dele e o C2 (100 nF) fica perto da barra. A Espressif recomenda ≥ 10 µF na entrada de alimentação do ESP32-C3, e aqui o 3V3 chega por ~15 cm de trilha e um jumper. **Se aparecer reset por brownout** no console (`Brownout detector was triggered`) ou o Bluetooth cair quando os motores ou a EDF partem: soldar um capacitor cerâmico de 10 µF (X5R/X7R, ≥ 6,3 V, 0805 ou 1206) no lado do cobre, entre os pinos 3V3 e GND da SuperMini (U1.14 e U1.15, um ao lado do outro). Não precisa mudar a placa.
@@ -272,10 +267,4 @@ python3 -I eletronica/ferramentas/sem_jumper2_galileia3.py pasta
 
 ```bash
 python3 -I eletronica/ferramentas/plano_1mm_scooby.py pasta
-```
-
-`ilhas_procopio3.py` gerou o `_preenchido.epro` a partir do `ProPrj_procopio3_2026-12-03.epro` extraído (altera só o `.epcb` e recusa rodar duas vezes). Ele lê as ilhas no plano que o EasyEDA já calculou, então o arquivo de entrada precisa ter o plano reconstruído com Keep Island ligado:
-
-```bash
-python3 -I eletronica/ferramentas/ilhas_procopio3.py pasta
 ```
