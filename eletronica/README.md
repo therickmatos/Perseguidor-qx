@@ -73,6 +73,7 @@ Conector da barra (U5): 1 = 3V3, 2 = GND, 3 = `P6` (sem ligação), 4 = SIG, 5 =
 ## Chaves e cuidados
 - **SW1** liga só a lógica (Mini360 → 3V3). O VM do TB6612 e o C3 ficam no VBAT, antes da chave: com a bateria ligada eles estão sempre energizados. Com a SW1 desligada o 3V3 cai, as entradas do TB6612 vão a 0 (pull-down interno) e os motores param. Para guardar o robô, tirar a bateria.
 - **SW2** liga o sinal do ESC. Desligada, o R4 segura o ESC_SIG em 0 e a EDF não arma. O BEC do ESC fica sem ligação.
+- **SW1 e SW2 são SS12D00G3**, chaves deslizantes pequenas. Chaves dessa família são especificadas para ~0,3–0,5 A. Por isso a SW1 corta só a entrada do Mini360 (~0,2 A) e a SW2 corta só o sinal do ESC. A placa El Barto passa a turbina por uma chave igual a essas (13–14,5 A em 2S): funciona em corridas curtas, mas a chave trabalha muito acima do especificado. Para desligar tudo com uma chave só, a opção é uma chave anti-faísca de aeromodelo no cabo da bateria.
 - **Os fios de potência do ESC vão só nos pads ESC+ e ESC−**, ao lado do XT60. Nunca no C3, na SW1 ou no TB: essas trilhas não aguentam a corrente da EDF (ver "Potência").
 - **Gravar e usar o console pela USB: SW1 e SW2 desligadas.**
   - SW1: com ela ligada, o 3V3 viria do Mini360 e do regulador da SuperMini (pela USB) ao mesmo tempo. Desligada, a USB alimenta a lógica sozinha; com a bateria conectada os motores e o ESC continuam funcionando, o que serve para testar na bancada pelo console.
@@ -168,7 +169,7 @@ A menor folga entre redes diferentes ficou **0,75 mm** (antes 0,29 mm), só entr
 
 | Trecho | Largura | Corrente | Aguenta |
 |---|---|---|---|
-| XT60 → pads do ESC (+ e −) | 6 mm, ~2,4 mm de comprimento entre os pads | EDF: 15–30 A | curto e entre dois pads grandes: ~0,2 mΩ, ~0,2 W a 30 A |
+| XT60 → pads do ESC (+ e −) | 6 mm, ~2,4 mm de comprimento entre os pads | EDF de 7000 KV: 11,2 A em 11,1 V (~14 A com a bateria cheia); 30 A é o limite do ESC | curto e entre dois pads grandes: ~0,2 mΩ, ~0,2 W a 30 A |
 | VBAT XT60 → C3 / GND XT60 → U2.9 | 5 mm | TB6612 + Mini360: ~2,7 A médios, 6,4 A de pico | ~10 A |
 | VBAT C3 → TB6612 e SW1 | 3,5 mm | o mesmo | ~8 A |
 | GND XT60 → Mini360 e C3 | 1,5 mm | < 0,5 A | ~4,4 A |

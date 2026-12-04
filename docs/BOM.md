@@ -25,11 +25,11 @@
 | 1 | barra de sensores V1 (12× QRE1113 + 74HC4067) | a mesma do Saturn/Dreamcast; Gerber em `therickmatos/Seguidor-de-linha`, `hardware/barra_v1/` |
 | 1 | cabo 8 vias para a barra | a barra tem passo de 2,0 mm e a placa 2,54 mm (cabo misto) |
 | 1 | receptor IR KY-022 + controle NEC do kit | módulo de início |
-| 1 | EDF QX-Motor 30 mm | corpo do duto Ø34,0, boca Ø37,5 |
+| 1 | EDF QX-Motor 30 mm, 6 pás, motor QF1611 7000 KV (a versão para 3S) | corpo do duto Ø34,0, boca Ø37,5. Tabela do fabricante, em 11,1 V e acelerador a 100%: 11,2 A, 124 W, 220 g de empuxo. Máximo de 20 A por 10 s; ESC recomendado de 20 A |
 | 1 | ESC para a EDF | sinal e GND pela placa; potência direto da bateria; BEC sem ligação |
 | 2 | motores com redução | modelo a definir nesta lista |
 | 2 | rodas Ø22 mm | a altura da placa nos scripts parte desse diâmetro |
-| 1 | bateria LiPo com XT60 | tensão a definir nesta lista: o TB6612 aceita até 13,5 V no VM e o Mini360 até 23 V |
+| 1 | bateria LiPo 3S (11,1 V) com XT60 | a EDF de 7000 KV é feita para 3S. O TB6612 aceita até 13,5 V no VM (a 3S cheia tem 12,6 V) e o Mini360 até 23 V |
 
 ## Peças impressas e ferragens
 Ver [`mecanica/README.md`](../mecanica/README.md#o-que-imprimir) (anel da EDF e braços da barra) e [ferragens](../mecanica/README.md#ferragens): 3× M3×8 + 3 parlock M3, 1× M3×12 + porca M3, 2× M2,5×8 + porca, 2× M2 + porca.
