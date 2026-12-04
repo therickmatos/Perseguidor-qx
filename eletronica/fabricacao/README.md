@@ -1,7 +1,7 @@
 # Fabricação
 
 Ainda sem o Gerber. Entra aqui o `.zip` exportado do EasyEDA Pro (o que vai para fabricar ou corroer), com a data no nome.
-Exportar do `../easyeda/ProPrj_Scooby_2026-12-03_plano1mm.epro` **depois de reconstruir o plano de GND** (Shift+B): o arquivo vai sem o preenchimento calculado, e sem isso o Gerber sai sem o GND.
+Exportar do `../easyeda/ProPrj_procopio3_2026-12-03_preenchido.epro` **depois de reconstruir o plano de GND** (Keep Island = No, Shift+B). O arquivo saiu do script sem o plano recalculado. As trilhas de GND da face de cima (U2.3–U2.9 e U3.3–U3.1) não são jumpers: não se solda fio nelas.
 
 Furos que a mecânica exige na placa (DXF em [`../../mecanica/stl/anel_turbina_placa.dxf`](../../mecanica/stl/anel_turbina_placa.dxf), gerado por `mecanica/scripts/gerar_anel.py`):
 - Ø38,0 para a turbina (EDF QX-Motor 30 mm);

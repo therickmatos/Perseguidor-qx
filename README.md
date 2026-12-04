@@ -38,7 +38,7 @@ Robô perseguidor de linha com sucção por EDF (QX-Motor 30 mm), placa **Galil�
 
 ## Pendente
 Depende de acesso ao EasyEDA ou da montagem:
-- [ ] abrir o `_plano1mm.epro` no EasyEDA: reconstruir o plano de GND (Shift+B) e rodar o DRC → [`eletronica/easyeda/`](eletronica/easyeda/README.md)
+- [ ] abrir o `_preenchido.epro` no EasyEDA: Keep Island = No, reconstruir o plano de GND (Shift+B) e rodar o DRC → [`eletronica/easyeda/`](eletronica/easyeda/README.md)
 - [ ] medir na QRE-8D, com paquímetro, a distância entre os furos e da linha dos furos à dos sensores antes de imprimir os braços → [`mecanica/README.md`](mecanica/README.md#braços-para-a-qre-8d)
 - [ ] Gerber `.zip` → [`eletronica/fabricacao/`](eletronica/fabricacao/README.md)
 - [ ] `esquematico.pdf` → [`eletronica/`](eletronica/README.md)
