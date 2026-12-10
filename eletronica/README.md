@@ -1,32 +1,46 @@
-# Eletrônica — placa Galiléia3
+# Eletrônica — placa base (Galiléia3 → Scooby → procopio3)
 
-Placa base do Perseguidor-qx, desenhada no EasyEDA Pro (projeto `Galiléia3`). Fenolite de 1,5 mm, componentes PTH e módulos prontos.
+Placa base do Perseguidor-qx, desenhada no EasyEDA Pro. Fenolite de 1,5 mm, face simples, componentes PTH e módulos prontos, feita em casa (a partir da Scooby, com folgas pensadas para transferência térmica de toner). O circuito é o mesmo desde a Galiléia3 (17/11/2026); o que mudou de uma versão para outra foi o desenho do cobre e, na última, a chave geral.
 
 | Pasta | Conteúdo |
 |---|---|
-| [`easyeda/`](easyeda/README.md) | projeto `.epro` (fonte editável): `ProPrj_procopio3_2026-12-03.epro`, a placa Scooby (Galiléia3 com a potência redesenhada) com folgas para transferência térmica: plano de GND a 1,0 mm das trilhas e 0,5 mm do contorno, com ilhas; trilhas de 0,8 mm no mínimo e ≥ 0,75 mm entre redes |
+| [`easyeda/`](easyeda/README.md) | projetos `.epro` (fonte editável): as duas versões atuais da procopio3 no topo e as anteriores em `historico/` |
 | [`fabricacao/`](fabricacao/README.md) | Gerber `.zip` para fabricar ou corroer. **Ainda vazia** |
-| [`ferramentas/`](ferramentas/) | scripts que leem o `.epro`: netlist, conferência esquemático × PCB, folgas para placa caseira e as alterações feitas por script |
-| `esquematico.pdf` | **falta**: exportar do EasyEDA depois de abrir o `.epro` corrigido |
+| [`ferramentas/`](ferramentas/) | scripts que leem o `.epro`: netlist, conferência esquemático × PCB e folgas para placa caseira. Em `ferramentas/geradores/`, os scripts que fizeram cada alteração de 01 a 03/12 |
+| `esquematico.pdf` | **falta**: exportar do EasyEDA depois de atualizar o esquemático da chave MOSFET |
+
+## Versões da placa
+| Data | Versão (`.epro`) | O que mudou | Seção |
+|---|---|---|---|
+| 17/11 | Galiléia3 | primeira placa, montada e levada ao TRIF 2026. O `.epro` de 17/11 ficou fora do repositório | [Correções no esquemático](#correções-no-esquemático-17112026) |
+| 01/12 | `historico/ProPrj_Galil_ia3_2026-12-01` | a Galiléia3 como veio em 01/12, sem o plano de GND (tirado para ver as trilhas): o desenho da placa do TRIF e a entrada dos scripts | [Potência](#potência-revisão-de-01122026-depois-do-trif) |
+| 01/12 | `historico/…_potencia` | trilhas de potência refeitas depois do TRIF (estourou a trilha do VBAT do TB6612) | [Potência](#potência-revisão-de-01122026-depois-do-trif) |
+| 01/12 | `historico/…_esc` | pads do ESC com furo de 2,2 mm e mais cobre | [Pads do ESC](#pads-do-esc-_escepro) |
+| 03/12 | `historico/…_1jumper` | sai o jumper do 3V3 perto da SuperMini | [Um jumper só](#um-jumper-só-_1jumperepro-03122026) |
+| 03/12 | `historico/ProPrj_Scooby_…` | Scooby: potência redesenhada à mão e folgas para transferência térmica (plano a 1,0 mm, trilhas ≥ 0,8 mm) | [Scooby](#scooby-folgas-para-transferência-térmica-_plano1mmepro-03122026) |
+| 03/12 | `ProPrj_procopio3_2026-12-03` | plano até 0,5 mm do contorno, com ilhas. **Última versão com esquemático = PCB** | [procopio3](#procopio3-plano-até-05-mm-do-contorno-com-ilhas-03122026) |
+| 09/12 | `ProPrj_procopio3_2026-12-09_chave_mosfet` | chave geral por MOSFET (Q1) no negativo da bateria. **Só o PCB foi alterado** | [Chave geral MOSFET](#chave-geral-mosfet-procopio3-09122026) |
 
 ## Módulos e componentes
 | Ref. | Peça | Função |
 |---|---|---|
 | U1 | ESP32-C3 SuperMini | microcontrolador (USB-C nativa para gravar e para o console) |
 | U2 | módulo TB6612FNG | driver dos dois motores |
-| U3 | Mini360 (MP2307) | 3,3 V a partir da bateria, depois da SW1 |
+| U3 | Mini360 (MP2307) | 3,3 V a partir da bateria, depois da SW1 (na versão com MOSFET, direto no VBAT e com o GND chaveado pelo Q1) |
 | U4 | XT60PB-M | bateria |
 | U5 | barra de pinos 1×8 | cabo do módulo CD74HC4067 com a QRE-8D (ver "Barra de sensores"); era a barra V1 |
 | U6 | barra de pinos 1×3 | receptor IR KY-022 (módulo de início) |
 | U7 | barra de pinos 1×3 | sinal do ESC da EDF |
 | U8 | botão 6×6 (TSWDIP) | botão 1 do firmware |
-| SW1 | SS12D00G3 | liga a lógica: VBAT → VSW (entrada do Mini360) |
+| SW1 | SS12D00G3 | liga a lógica: VBAT → VSW (entrada do Mini360). Na versão com MOSFET, liga o robô inteiro pelo gate do Q1 |
 | SW2 | SS12D00G3 | liga o sinal do ESC: GPIO8 → ESC_SIG |
 | R3 | 10 kΩ 1206 | pull-up do GPIO2 (pino de strapping, usado como S2 do mux) |
 | R4 | 10 kΩ 1206 | pull-down do ESC_SIG (ESC sem sinal flutuando) |
 | C2 | 100 nF | desacoplamento do 3V3 |
 | C3 | 470 µF / 25 V (10 × 12,5) | reservatório do VBAT, perto do VM do TB6612. Desde 01/12 o **+ fica embaixo** (lado da SW1) |
 | ESC+ / ESC− | pads livres de Ø5,5 mm (furo 2,2) | fios de potência do ESC, colados ao XT60 (ver "Potência" e "Pads do ESC") |
+| Q1 | IRLB3034PBF (TO-220) | **só na versão de 09/12:** chave geral, MOSFET canal N no negativo da bateria (ver "Chave geral MOSFET") |
+| R5, R6 | 10 kΩ, PTH em pé | **só na versão de 09/12:** R5 do SW1 ao gate, R6 do gate ao BAT− (no esquemático ainda são R1 e R2) |
 
 ## Mapa de pinos do ESP32-C3 SuperMini
 Conferido na netlist do `.epro` (`ferramentas/netlist_epro.py`). É o mesmo do `firmware/principal/config.h`.
@@ -70,8 +84,10 @@ Saídas: AO1/AO2 = `M_ESQ_A`/`M_ESQ_B` (motor esquerdo), BO1/BO2 = `M_DIR_A`/`M_
 
 Conector da barra (U5): 1 = 3V3, 2 = GND, 3 = `P6` (sem ligação), 4 = SIG, 5 = S3, 6 = S2, 7 = S1, 8 = S0.
 
+Na versão com MOSFET (09/12) mudam três ligações e entram três redes (ver "Chave geral MOSFET"): o pino 2 do XT60 passa a ser `BAT−`, o Mini360 IN+ vai direto no `VBAT` (some o `VSW`), e o pino 1 da SW1 vira `SW_ON`, que vai ao `GATE` do Q1 pelo R5.
+
 ## Barra de sensores: QRE-8D + módulo CD74HC4067 (desde 28/11/2026)
-A barra V1 (12× QRE1113 + 74HC4067 na própria placa) não pôde ser montada. No lugar dela vai a **QRE-8D da RoboCore** (8× QRE1113GR a 9,525 mm, 75 × 13 mm; esquemático `QRE-8D_v1.0_schematic.pdf` da RoboCore, desenho original da Pololu) lida por um **módulo CD74HC4067** ligado no mesmo conector U5. A placa Galiléia3 não muda.
+A barra V1 (12× QRE1113 + 74HC4067 na própria placa) foi usada nos testes de 24 a 27/11 e saiu depois de três dias de problemas no 74HC4067 (entrada S1 danificada, chip trocado, pontes de solda; ver [`docs/testes.md`](../docs/testes.md)). No lugar dela vai a **QRE-8D da RoboCore** (8× QRE1113GR a 9,525 mm, 75 × 13 mm; esquemático `QRE-8D_v1.0_schematic.pdf` da RoboCore, desenho original da Pololu) lida por um **módulo CD74HC4067** ligado no mesmo conector U5. A placa não muda.
 
 A QRE-8D é de "saída digital": cada saída é um capacitor de 10 nF (para o VCC) que o fototransistor descarrega, com 220 Ω até o pino, e cada uma precisaria de um GPIO só para ela. A SuperMini não tem pinos para isso (8 sensores + 4 do TB6612 + ESC + IR = 14 de 13). Com um **pull-up em cada saída** ela vira analógica (como uma QTR-8A): a tensão cai quando o sensor vê o branco. O mux passa as 8 para o ADC, como fazia a barra V1, e o `barra.cpp` lê igual.
 
@@ -95,6 +111,8 @@ A QRE-8D é de "saída digital": cada saída é um capacitor de 10 nF (para o VC
 - Mapa no firmware: `MAPA_PADRAO {0..7}` e `NUM_SENSORS 8` (`barra.h`), `N_SENSORES 8` (`config.h`). Se a saída 1 ficar à direita do robô, `BARRA_ESPELHADA 1`.
 
 ## Chaves e cuidados
+Esta seção vale para a Galiléia3, a Scooby e a procopio3 de 03/12. Na versão com MOSFET (09/12), a SW1 liga o robô inteiro: ver ["Chave geral MOSFET"](#chave-geral-mosfet-procopio3-09122026).
+
 - **SW1** liga só a lógica (Mini360 → 3V3). O VM do TB6612 e o C3 ficam no VBAT, antes da chave: com a bateria ligada eles estão sempre energizados. Com a SW1 desligada o 3V3 cai, as entradas do TB6612 vão a 0 (pull-down interno) e os motores param. Para guardar o robô, tirar a bateria.
 - **SW2** liga o sinal do ESC. Desligada, o R4 segura o ESC_SIG em 0 e a EDF não arma. O BEC do ESC fica sem ligação.
 - **SW1 e SW2 são SS12D00G3**, chaves deslizantes pequenas. Chaves dessa família são especificadas para ~0,3–0,5 A. Por isso a SW1 corta só a entrada do Mini360 (~0,2 A) e a SW2 corta só o sinal do ESC. A placa El Barto passa a turbina por uma chave igual a essas (13–14,5 A em 2S): funciona em corridas curtas, mas a chave trabalha muito acima do especificado. Para desligar tudo com uma chave só, a opção é uma chave anti-faísca de aeromodelo no cabo da bateria.
@@ -111,7 +129,7 @@ No TRIF 2026, na placa montada:
 
 Os motores, pelo TB6612 (até ~3,2 A de pico por canal), não estouram uma trilha de 1,5 mm (~4 A contínuos com 20 °C de aquecimento). Para ela abrir, passou por ali uma corrente bem maior: a da EDF, se o + do ESC acabou soldado nessa trilha ou no C3 (com o ESC no C3 são ~11 mΩ: ~2,4 W a 15 A e ~10 W a 30 A, o limite do ESC), ou um curto no TB6612 ou nos motores. **Antes de reaproveitar o TB6612 do TRIF, medir a resistência entre VM e GND no módulo** e ver se ele ainda aciona os dois motores. O retorno também dependia só do plano de GND.
 
-O `easyeda/ProPrj_Galileia3_2026-12-01_potencia.epro` (gerado por `ferramentas/potencia_galileia3.py`) muda só a potência:
+O `easyeda/historico/ProPrj_Galileia3_2026-12-01_potencia.epro` (gerado por `ferramentas/geradores/potencia_galileia3.py`) muda só a potência:
 
 | Caminho | Antes | Depois |
 |---|---|---|
@@ -137,7 +155,7 @@ Na corrosão e na montagem:
 - Fios do ESC de 14 AWG (ou 16 AWG), curtos, soldados por baixo nos pads ESC+/ESC−.
 
 ### Pads do ESC (`_esc.epro`)
-`easyeda/ProPrj_Galileia3_2026-12-01_esc.epro` é o `_potencia.epro` com mais cobre nos pads do ESC (gerado por `ferramentas/pads_esc_galileia3.py`; o resto da placa é igual):
+`easyeda/historico/ProPrj_Galileia3_2026-12-01_esc.epro` é o `_potencia.epro` com mais cobre nos pads do ESC (gerado por `ferramentas/geradores/pads_esc_galileia3.py`; o resto da placa é igual):
 
 | | `_potencia` | `_esc` |
 |---|---|---|
@@ -152,7 +170,7 @@ Na corrosão e na montagem:
 ![Pads do ESC antes e depois](../docs/imagens/galileia3_pads_esc_antes_depois.png)
 
 ### Um jumper só (`_1jumper.epro`, 03/12/2026)
-`easyeda/ProPrj_Galileia3_2026-12-01_1jumper.epro` é o `_esc.epro` sem o jumper do 3V3 que ficava perto da SuperMini e do KY-022 (pads e262/e263). Foi gerado por `ferramentas/sem_jumper2_galileia3.py`, e a potência e os pads do ESC ficam iguais. **Continua o jumper do 3V3 perto do ESC** (pads e250/e251).
+`easyeda/historico/ProPrj_Galileia3_2026-12-01_1jumper.epro` é o `_esc.epro` sem o jumper do 3V3 que ficava perto da SuperMini e do KY-022 (pads e262/e263). Foi gerado por `ferramentas/geradores/sem_jumper2_galileia3.py`, e a potência e os pads do ESC ficam iguais. **Continua o jumper do 3V3 perto do ESC** (pads e250/e251).
 
 O jumper saiu porque o 3V3 da barra cruzava ali a trilha de GND que vai da barra até a SuperMini e o KY-022. Não dava para tirar só mudando aquela trilha: o GND da SuperMini, do KY-022 e do C2 fica dentro de um "U" de 3V3 (KY-022 → por baixo da SuperMini → U1.14 → R3 → C2), aberto para cima, e o 3V3 da barra chegava por cima.
 
@@ -172,7 +190,7 @@ O jumper saiu porque o 3V3 da barra cruzava ali a trilha de GND que vai da barra
 ![Jumper perto da SuperMini: antes e depois](../docs/imagens/galileia3_jumper2_antes_depois.png)
 
 ### Scooby: folgas para transferência térmica (`_plano1mm.epro`, 03/12/2026)
-`easyeda/ProPrj_Scooby_2026-12-03.epro` é o `_1jumper` editado no EasyEDA: VBAT com 5 mm, pads do ESC mais perto do XT60, C3, SW1 e Mini360 mudados de lugar. O resto da placa é igual. `easyeda/ProPrj_Scooby_2026-12-03_plano1mm.epro` é ele com as folgas ajustadas para fazer a placa por transferência térmica de toner. Foi gerado por `ferramentas/plano_1mm_scooby.py`.
+`easyeda/historico/ProPrj_Scooby_2026-12-03.epro` é o `_1jumper` editado no EasyEDA: VBAT com 5 mm, pads do ESC mais perto do XT60, C3, SW1 e Mini360 mudados de lugar. O resto da placa é igual. `easyeda/historico/ProPrj_Scooby_2026-12-03_plano1mm.epro` é ele com as folgas ajustadas para fazer a placa por transferência térmica de toner. Foi gerado por `ferramentas/geradores/plano_1mm_scooby.py`.
 
 Na Scooby como veio, a VBAT de 5 mm ficava a **0,29 mm** do SW1.1 (VSW) e a **0,48 mm** do U2.2 (3V3 do TB6612). Uma ponte de toner nesse ponto liga a bateria direto no 3V3 e queima a SuperMini, a barra e o KY-022.
 
@@ -225,6 +243,34 @@ Uma versão com as ilhas trocadas por preenchimentos fixos sem rede, e o U2.3/U3
 
 ![procopio3: o que o DRC acusa](../docs/imagens/procopio3_ilhas_drc.png)
 
+### Chave geral MOSFET (procopio3, 09/12/2026)
+`easyeda/ProPrj_procopio3_2026-12-09_chave_mosfet.epro` é a procopio3 de 03/12 com uma **chave geral no negativo da bateria**: a SW1 deixa de ligar só a lógica e passa a ligar o robô inteiro (lógica, motores e EDF) pelo gate de um MOSFET. Resolve o que ficou anotado em "Chaves e cuidados": as SS12D00G3 não aguentam a corrente da EDF, e até aqui a única forma de desligar tudo era tirar a bateria.
+
+![procopio3 com a chave MOSFET: cobre, vista de cima](../docs/imagens/procopio3_chave_mosfet_placa.png)
+
+| Ligação | procopio3 (03/12) | `_chave_mosfet` (09/12) |
+|---|---|---|
+| XT60 pino 2 | `GND` | `BAT−` (fonte do Q1) |
+| Q1 (IRLB3034PBF, TO-220) | — | G = `GATE`, D = `GND` (o robô), S = `BAT−` |
+| SW1 | comum no `VBAT`, pino 1 no `VSW` (Mini360) | comum no `VBAT`, pino 1 no `SW_ON` |
+| R5 (10 kΩ) | — | `SW_ON` → `GATE` |
+| R6 (10 kΩ) | — | `GATE` → `BAT−` (segura o Q1 desligado com a SW1 aberta) |
+| Mini360 IN+ | `VSW` | `VBAT` direto (o IN− já é `GND`, agora chaveado) |
+| pad ESC− | `GND` | `GND`: a corrente da EDF também passa pelo Q1 |
+
+- **Tensão no gate:** o R5 e o R6 dividem o VBAT por 2. Com a 3S, V<sub>GS</sub> ≈ 6,3 V cheia (12,6 V), 5,6 V nominal (11,1 V) e 5,0 V no fim da carga (9,9 V). O IRLB3034 é de nível lógico (V<sub>GS(th)</sub> de 1,0 a 2,5 V; R<sub>DS(on)</sub> ≤ 2,0 mΩ a 4,5 V e ≤ 1,7 mΩ a 10 V, pela folha de dados) e o máximo de V<sub>GS</sub> é ±20 V: a divisão serve para 2S e 3S.
+- **Corrente na SW1:** só a do divisor, ~0,6 mA. A SS12D00G3 fica dentro do especificado.
+- **Perda no Q1:** com ~2 mΩ, 15 A (EDF a 100 % com a bateria cheia, mais os motores) dão ~0,45 W, e o TO-220 sem dissipador esquenta ~30 °C. Em 30 A (limite do ESC) seriam ~1,8 W: sustentado, pede dissipador.
+- **O positivo continua vivo.** A chave corta o negativo: com a bateria no XT60 e a SW1 desligada, o VBAT segue presente no C3, no VM do TB6612, no Mini360 e no ESC+. Para guardar o robô ou mexer na placa, continuar tirando a bateria.
+- **Gravar e usar o console pela USB muda.** Com a SW1 desligada, a USB alimenta só a lógica e os motores e a EDF ficam sem bateria (não há mais o teste de motores pela USB com a SW1 desligada, como na seção "Chaves e cuidados"). Para testar motores e EDF pelo console, ligar a SW1 **sem o cabo USB** e usar o console pelo Bluetooth.
+- **Montagem:** Q1 em pé, alinhado aos furos do ESC; XT60 e furos do ESC subiram 1,6 mm (64 mil); R5 e R6 em pé (PTH) na borda direita, fora da área dos motores, com o R6 junto ao Q1. Três fios novos, retos (dois de `GATE` e um de `GND` do Mini360/C3 até o plano principal), além do jumper do 3V3 perto do ESC que já existia. Vermelho = fio, no detalhe abaixo.
+
+![Detalhe do Q1, do R5 e do R6, com os fios em vermelho](../docs/imagens/procopio3_chave_mosfet_detalhe.png)
+
+**O esquemático ainda não tem a chave.** O Q1 e os dois resistores (R1 e R2 no esquemático, R5 e R6 no PCB) estão soltos na folha, e o `confere_pcb.py` acusa 10 diferenças, todas desta mudança: Q1 (3 pinos), R5 e R6 (2 pinos cada), SW1.1 (`VSW` → `SW_ON`), U3.4 (`VSW` → `VBAT`) e U4.2 (`GND` → `BAT−`). Antes do Gerber: ligar o Q1 e os resistores no esquemático com as redes acima, renomear R1/R2 para R5/R6, conferir com `confere_pcb.py` (tem de dar 0 diferenças) e rodar o DRC.
+
+Fica para decidir: a IRLB3034PBF aparece como obsoleta em distribuidores (ainda é fácil de achar). Um substituto precisa ser de nível lógico, ≥ 30 V e com R<sub>DS(on)</sub> de poucos mΩ a 4,5 V, no mesmo TO-220 (G-D-S).
+
 ### Avaliado e deixado de fora (01/12/2026)
 - **Capacitor de 10–22 µF no 3V3, perto da SuperMini:** não é necessário de saída. A SuperMini já tem capacitores no 3V3 (o regulador dela precisa de um na saída; o fabricante não publica o esquemático, então os valores não são conhecidos), o Mini360 tem os dele e o C2 (100 nF) fica perto da barra. A Espressif recomenda ≥ 10 µF na entrada de alimentação do ESP32-C3, e aqui o 3V3 chega por ~15 cm de trilha e um jumper. **Se aparecer reset por brownout** no console (`Brownout detector was triggered`) ou o Bluetooth cair quando os motores ou a EDF partem: soldar um capacitor cerâmico de 10 µF (X5R/X7R, ≥ 6,3 V, 0805 ou 1206) no lado do cobre, entre os pinos 3V3 e GND da SuperMini (U1.14 e U1.15, um ao lado do outro). Não precisa mudar a placa.
 - **Fusível PTC (ex.: MF-R400, 4 A) no VBAT do TB e da SW1:** não é necessário. A causa provável da trilha queimada (corrente da EDF passando por ela) saiu com os pads do ESC colados ao XT60, e a trilha de 2,5 mm aguenta ~6 A contínuos, mais do que o TB6612 entrega (1,2 A médios e 3,2 A de pico por canal). O PTC só protegeria contra um curto no TB ou nos motores, e devagar: o MF-R400 segura 4 A, só garante abrir a partir de 8 A e, mesmo com 20 A, leva alguns segundos. Ainda ocuparia espaço perto do XT60 e, se abrisse numa corrida, pararia o robô por alguns segundos. Se a ideia for proteger a bateria contra curto, o lugar é um fusível no fio da bateria, que cobre também o ESC.
@@ -273,23 +319,23 @@ python3 -I eletronica/ferramentas/folgas_pcb.py pasta --min 0.8 --png placa.png
 `potencia_galileia3.py` é o que gerou o `_potencia.epro` a partir do `ProPrj_Galil_ia3_2026-12-01.epro` extraído (altera o `.epcb` e o `.esch` da pasta e recusa rodar duas vezes):
 
 ```bash
-python3 -I eletronica/ferramentas/potencia_galileia3.py pasta
+python3 -I eletronica/ferramentas/geradores/potencia_galileia3.py pasta
 ```
 
 `pads_esc_galileia3.py` gerou o `_esc.epro` a partir do `_potencia.epro` extraído (altera só o `.epcb` e também recusa rodar duas vezes):
 
 ```bash
-python3 -I eletronica/ferramentas/pads_esc_galileia3.py pasta
+python3 -I eletronica/ferramentas/geradores/pads_esc_galileia3.py pasta
 ```
 
 `sem_jumper2_galileia3.py` gerou o `_1jumper.epro` a partir do `_esc.epro` extraído (altera só o `.epcb` e recusa rodar duas vezes):
 
 ```bash
-python3 -I eletronica/ferramentas/sem_jumper2_galileia3.py pasta
+python3 -I eletronica/ferramentas/geradores/sem_jumper2_galileia3.py pasta
 ```
 
 `plano_1mm_scooby.py` gerou o `_plano1mm.epro` a partir do `ProPrj_Scooby_2026-12-03.epro` extraído (altera só o `.epcb` e recusa rodar duas vezes). O `folgas_pcb.py` lê a folga do plano na regra `Plano_GND_caseiro` do arquivo:
 
 ```bash
-python3 -I eletronica/ferramentas/plano_1mm_scooby.py pasta
+python3 -I eletronica/ferramentas/geradores/plano_1mm_scooby.py pasta
 ```

@@ -36,7 +36,7 @@
 // Se a barra estiver montada espelhada, inverta a ordem.
 // (Barra V1, ate 27/11: NUM_SENSORS 12 e {2, 3, ..., 13}. No Gerber dela
 // C0, C1, C14 e C15 vao ao GND; o C4..C15 de antes veio de um 'm' com S0/S1
-// travados. Ver firmware/teste_barra_s3, que continua com o mapa da V1.)
+// travados. Ver firmware/legado/teste_barra_s3, que continua com o mapa da V1.)
 #define MAPA_PADRAO  {0, 1, 2, 3, 4, 5, 6, 7}
 
 // Leitura de um sensor: troca o canal, espera a acomodacao, descarta a

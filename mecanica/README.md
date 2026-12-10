@@ -20,8 +20,8 @@ Tudo em PLA.
 | `anel_edf_qx30_A_furo34.3.stl` | 1 | o mesmo anel com furo Ø34,3, 1 entalhe de identificação na orelha |
 | `anel_edf_qx30_B_furo34.5.stl` | 1 | o mesmo anel com furo Ø34,5, 2 entalhes |
 | `placa_impressao_anel_A_e_B.stl` | — | A e B lado a lado, para imprimir os dois de uma vez |
-| `bracos_barra_12cm_M2.5_M2.stl` | 1 par | braços da barra, 120 mm, furos para a barra de 50 a 110 mm a cada 10 mm |
-| `bracos_barra_M2.5_M2.stl` | 1 par | versão longa: furos de 50 a 185 mm a cada 5 mm |
+| `bracos_barra_12cm_M2.5_M2.stl` | 1 par | braços da barra V1, 120 mm, furos para a barra de 50 a 110 mm a cada 10 mm (a V1 saiu em 28/11) |
+| `bracos_barra_M2.5_M2.stl` | 1 par | barra V1, versão longa: furos de 50 a 185 mm a cada 5 mm |
 | `bracos_qre8d_M2.5_M2.stl` | 1 par | braços para a **QRE-8D da RoboCore**, com a extensão da de 12 cm: 121 mm, furos marcados 5 a 11 (ver [QRE-8D](#braços-para-a-qre-8d)) |
 
 - O corpo do duto da EDF mede Ø34,0 (folha de dados = medido). O anel A aperta mais que o B; o de 34,4 fica no meio. Imprimir um, testar o encaixe e só então escolher.
@@ -60,12 +60,13 @@ Tudo em PLA.
 **Braços da barra** (barra V1; para a QRE-8D, ver [Braços para a QRE-8D](#braços-para-a-qre-8d)):
 1. Pé de cada braço no furo da frente da placa, com M2,5 × 8. O furo do pé é oblongo (±0,6 mm): empurrar o braço para trás até o batente encostar na borda da frente da placa e apertar. O batente impede o braço de girar.
 2. Barra nos dois braços, no mesmo furo dos dois lados, com M2. Os 12 sensores ficam à frente dos furos da barra.
-   **QRE-8D (desde 28/11/2026):** ela tem 75 mm e os furos dos braços ficam a 89,25 mm um do outro: precisa de uma travessa entre os braços (a fazer, com as medidas da furação da QRE-8D). Os sensores a ~3 mm do chão; manter a barra no furo planejado para a V1 (o simulador usa 107 mm do eixo; mais perto piorou).
 3. Ligar o cabo da barra no conector 1×8 da placa (ordem em `eletronica/README.md`).
 
 Falta escrever: motores e rodas, bateria e a passagem dos cabos.
 
 ## Braços para a QRE-8D
+Em 28/11 a nota era que a QRE-8D, de 75 mm, não cabia nos furos dos braços de 12 cm (89,25 mm entre eles) e precisaria de uma travessa. Os braços abaixo (01/12) resolvem isso sem travessa. A recomendação de 28/11 continua: sensores a ~3 mm do chão e na posição planejada para a V1 (o simulador usa 107 mm do eixo; mais perto piorou).
+
 Desde 28/11/2026 a barra é a **QRE-8D da RoboCore** (8 sensores em linha reta a 9,525 mm, placa de 75 × 13 mm), no lugar da V1. Ela tem 2 furos para M2 nas pontas, a ~69,9 mm um do outro: os braços de 12 cm (furos a 89,25 mm) não servem. `bracos_qre8d_M2.5_M2.stl` é a versão de 12 cm refeita para ela:
 - **mesma extensão:** no furo marcado "n", a linha dos sensores fica a n × 10 + 10,6 mm do furo da placa, onde ficavam os sensores do centro da V1 no mesmo furo (110,6 mm no "10"). Como os sensores da QRE-8D ficam ~7,4 mm à frente dos furos dela, os furos do braço andam 10,6 − 7,4 = **3,2 mm** para a frente (53,2 a 113,2 mm). O braço tem 121 mm do fundo do pé à ponta (1 mm a mais que o de 12 cm);
 - **mesmo pé:** furo oblongo para M2,5, batente na borda da frente da placa;

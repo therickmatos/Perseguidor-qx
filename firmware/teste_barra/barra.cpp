@@ -93,7 +93,7 @@ uint16_t Barra::normalizar(uint8_t i) const {
   // QRE-8D com pull-up: a leitura CAI com a reflexao (preto ~4095, branco
   // 330..2000, medido em 28/11/2026). Para linha branca, inverte.
   // (Na barra V1, com o emissor no SIG, era o contrario: branco ~1650 e
-  // preto ~240, medido em 24/11. firmware/teste_barra_s3 continua assim.)
+  // preto ~240, medido em 24/11. firmware/legado/teste_barra_s3 continua assim.)
   if (_cor == LINHA_BRANCA) v = 1000 - v;
   return (uint16_t)v;
 }
