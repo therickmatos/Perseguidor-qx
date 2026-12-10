@@ -3,23 +3,34 @@
 | Pasta | Conteúdo |
 |---|---|
 | [`principal/`](principal/) | firmware de competição (ESP32-C3 SuperMini). Abrir `principal.ino` |
-| [`teste_barra/`](teste_barra/) | teste de bancada da barra de sensores (validado). Abrir `teste_barra.ino` |
+| [`teste_barra/`](teste_barra/) | teste de bancada da barra de sensores, na placa (QRE-8D desde 28/11). Abrir `teste_barra.ino` |
 | [`testes/`](testes/) | simulador do controle e teste dos decodificadores IR, no PC |
+| [`legado/`](legado/) | testes da barra V1 numa ESP32-S3 por jumpers, fora da placa (27/11): `teste_barra_s3/` (o `teste_barra` com os pinos e a faixa do ADC do S3) e `barra_simples_s3/` (só imprime os 16 canais). Ficam com o mapa e a polaridade da V1 |
+
+`principal/barra.h/.cpp` e `teste_barra/barra.h/.cpp` são cópias idênticas (a IDE do Arduino só compila o que está na pasta do sketch): mudar um, copiar para o outro.
 
 O `principal` é o firmware do perseguidor [RUSH - Dreamcast](https://github.com/therickmatos/Perseguidor-de-linha) (`firmware/perseguidor/`) passado para esta placa: o mesmo controle, o mesmo módulo de início por IR e o mesmo console. A leitura e a calibração da barra são o `barra.h/.cpp` do teste de bancada, copiado sem mudança. O Dreamcast é baseado no [EVA-RT 1.2.2](https://github.com/EXOTIC-TEAM-MX/EVA-RT) (© 2025 EXOTIC TEAM MX, AGPL-3.0); por isso este firmware também é AGPL-3.0.
 
-**Estado (17/11/2026): compila contra cabeçalhos que imitam o Arduino-ESP32 3.3 e passa no simulador e no teste do IR; ainda não rodou no robô.** A compilação de verdade é a da IDE; os ganhos, o freio e a EDF só se acertam na pista.
+**Estado (10/12/2026):** roda no robô desde 18/11 (leitura com 1 amostra para caber no ciclo, teste das rodas). Em 28/11 foi para a pista com a QRE-8D, os padrões de primeiro teste (rodas em 60, EDF em 100) e os dois modos de teste abaixo ligados. Passa no simulador e no teste do IR. Os ganhos, o freio e a EDF ainda precisam ser acertados na pista.
+
+## Modos de teste (`config.h`)
+Os dois estão **ligados** (1) desde 28/11, para os primeiros testes na pista. Para competir, voltar os dois para 0.
+
+| Opção | Com 1 | Por quê |
+|---|---|---|
+| `SEM_CALIBRACAO` | liga direto em "pronto", com a leitura crua em escala cheia (sem calibrar) | ver o robô andar antes de acertar a calibração |
+| `LARGADA_AUTO` (`LARGADA_AUTO_MS` 3000) | em "pronto", com a linha vista sem parar por 3 s, larga (2 bipes de aviso). Depois de uma partida, só arma de novo quando a linha some por 0,5 s (robô levantado) | o botão 1 não estava funcionando no robô (28/11) |
 
 ## Gravar
 1. Arduino IDE com o pacote **esp32 da Espressif, versão 3.x** (Gerenciador de Placas). Não precisa de biblioteca extra (`Preferences` vem no pacote).
 2. Placa: **ESP32C3 Dev Module** (ou "Nologo ESP32C3 Super Mini").
 3. Ferramentas → **USB CDC On Boot: Enabled** (sem isso o sketch não compila, de propósito). Com arduino-cli: `--fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc`.
 4. **SW1 e SW2 desligadas** (motivo em `eletronica/README.md`), cabo USB-C na SuperMini, gravar.
-5. Monitor serial em 115200. Para usar o console, deixe a SW1 desligada (a USB alimenta a lógica; com a bateria ligada, os motores e o ESC funcionam).
+5. Monitor serial em 115200. Para usar o console, deixe a SW1 desligada (a USB alimenta a lógica; com a bateria ligada, os motores e o ESC funcionam). **Na placa com a chave MOSFET (09/12)** a SW1 desligada corta também os motores e a EDF: para testá-los pelo console, SW1 ligada, sem o cabo, e console pelo Bluetooth (`eletronica/README.md`).
 
 Se a gravação não começar: segurar BOOT, apertar e soltar RESET, soltar BOOT e gravar de novo.
 
-`teste_barra/` grava do mesmo jeito. O `teste_barra.ino` daqui já usa os pinos da placa Galiléia3 (S0..S3 = GPIO0..3, SIG = GPIO4); no teste validado, em protoboard, eram GPIO5, 6, 7, 10 e GPIO3. Comandos dele: `m` canais, `c` calibrar, `d` diagnóstico, `t` varredura de tempo, `l` cor da linha, `p` CSV, `r` descartar calibração, `x` apagar NVS. Ele liga com linha **branca em fundo preto** (a da pista); se aparecer "Linha PRETA" no início é porque há uma cor antiga gravada: `l` troca e grava. A calibração que ele grava vale para o `principal` (mesma NVS, se o mapa for o mesmo); a cor não: o `principal` sempre liga com a do `config.h` (branca).
+`teste_barra/` grava do mesmo jeito. O `teste_barra.ino` daqui já usa os pinos da placa (S0..S3 = GPIO0..3, SIG = GPIO4); no teste validado, em protoboard, eram GPIO5, 6, 7, 10 e GPIO3. Comandos dele: `m` canais, `c` calibrar, `d` diagnóstico, `t` varredura de tempo, `l` cor da linha, `p` CSV, `r` descartar calibração, `x` apagar NVS. Ele liga com linha **branca em fundo preto** (a da pista); se aparecer "Linha PRETA" no início é porque há uma cor antiga gravada: `l` troca e grava. A calibração que ele grava vale para o `principal` (mesma NVS, se o mapa for o mesmo); a cor não: o `principal` sempre liga com a do `config.h` (branca).
 
 ## Uso
 Botão 1 = botão da placa (GPIO21). Botão 2 = **BOOT** da SuperMini (GPIO9). Não há LED livre (o LED azul da SuperMini está no GPIO8, que é o sinal do ESC): os avisos saem como **bipe nos motores** (as rodas alternam de sentido na frequência do som; o robô não anda). Volume: parâmetro `bipe` (0 = mudo).
@@ -27,7 +38,7 @@ Botão 1 = botão da placa (GPIO21). Botão 2 = **BOOT** da SuperMini (GPIO9). N
 | Situação | Controle IR | Botão 1 | Botão 2 |
 |---|---|---|---|
 | Esperando (ao ligar) | partida é recusada (bipe grave) | calibrar | usar a calibração gravada |
-| Esperando, segurando | — | teste das rodas | teste da EDF (3 s no nível atual) |
+| Esperando, segurando | — | teste das rodas | teste da EDF (15 s no nível atual) |
 | Calibrando | — | terminar | — |
 | Pronto | **partida: sai na hora**; programar grava a arena | sai em 1 s, **só para teste** (segurar: calibrar de novo) | sobe um nível (segurar: nível 0) |
 | Correndo | **parada: freia e volta sozinho para "pronto"** | desliga | desliga |
@@ -64,7 +75,7 @@ Igual ao do Dreamcast (`ir.h/.cpp` copiados sem mudança; detalhes no [README do
 3. **Rodas** (no ar): console `motores` (ou segurar o botão 1 em "esperando"). A sequência é esquerda para a frente, esquerda para trás, direita para a frente, direita para trás (1 a 4 bipes antes de cada). Se não bater, mudar `INVERTER_MOTOR_*` / `TROCAR_MOTORES` no `config.h` ou inverter os fios.
 4. **Lado da barra:** calibrar e usar o console `s`. Com a linha sob a ponta **esquerda** do robô, quem muda é a primeira coluna e o erro é **negativo**. Se estiver ao contrário, `BARRA_ESPELHADA 1`.
 5. **IR:** console `ir` e os botões do controle. Com o controle do kit: `NEC end 0 cmd 69 = PARTIDA` e `cmd 70 = PARADA`.
-6. **EDF:** SW2 ligada (o ESC arma com bipes), EDF presa, console `edf`. Começar com `vent` baixo.
+6. **EDF:** SW2 ligada (o ESC arma com bipes), EDF presa, console `edf` (15 s, tempo de virar o robô de cabeça para baixo e ver a sucção segurar). Começar com `vent` baixo.
 7. **Parada:** em "pronto", com as rodas no ar, partida e parada pelo controle. Depois no chão, no nível 0, com a mão perto.
 
 ## Console pelo celular (Bluetooth)
@@ -85,13 +96,13 @@ O mesmo console da USB, pelo BLE do ESP32-C3 (não é Bluetooth clássico: não 
 
 | Parâmetro | Padrão | O que é |
 |---|---|---|
-| `kp`, `kd` | 0,06 / 0,40 | PD. Erro em milésimos de sensor (1000 = 7,8 mm); `kd` por ms |
+| `kp`, `kd` | 0,0733 / 0,4885 | PD. Erro em milésimos de sensor (1000 = 9,525 mm na QRE-8D); `kd` por ms. São os 0,06 / 0,40 da barra V1 (1000 = 7,8 mm) no mesmo PWM por mm |
 | `fd` | 50 | filtro da derivada (% da leitura nova por ciclo) |
-| `vel` | 40 | PWM nas curvas fechadas, nível 0 |
-| `reta` | 10 | PWM a mais nas retas (0 = velocidade única) |
-| `passo`, `nivel` | 5 / 0 | aumento por nível, nível ao ligar |
-| `vent`, `vpasso` | 100 / 10 | EDF no nível 0 (0..255 = 1000..2000 µs) e aumento por nível. Chute baixo: subir na pista |
-| `ecurva` | 600 | erro que indica entrada de curva: volta para `vel` na hora |
+| `vel` | 60 | PWM nas curvas fechadas, nível 0 (40 não vencia o atrito no teste das rodas) |
+| `reta` | 0 | PWM a mais nas retas (0 = velocidade única); subir depois de acertar o PD |
+| `passo`, `nivel` | 10 / 0 | aumento por nível (botão 2 em "pronto"), nível ao ligar |
+| `vent`, `vpasso` | 100 / 0 | EDF no nível 0 (0..255 = 1000..2000 µs; 100 ≈ 1390 µs, o que girou com a bateria nova em 28/11; 50 não foi testado) e aumento por nível (0 = o nível só muda as rodas). Subir na pista |
+| `ecurva` | 491 | erro que indica entrada de curva (4,7 mm): volta para `vel` na hora |
 | `treta` | 60 | ms com o erro quieto para poder passar de `vel` |
 | `rreta`, `rcurva` | 15 / 40 | curvatura (% do PWM) até a qual anda em `vel + reta` / a partir da qual anda em `vel` |
 | `acel` | 300 | PWM por segundo ao acelerar (também é a rampa da largada) |
@@ -114,7 +125,7 @@ O mesmo console da USB, pelo BLE do ESP32-C3 (não é Bluetooth clássico: não 
 | Dreamcast (ATmega328P) | Perseguidor-qx (ESP32-C3) | Por quê |
 |---|---|---|
 | ADC de 8 bits, calibração no `linha.cpp` | `barra.h/.cpp` do teste de bancada (12 bits, calibração com média móvel, NVS); o controle recebe 0..255 | usar a leitura já validada |
-| ciclo de 1 ms | 2 ms (`PERIODO_US`); os tempos do resumo contam ms; o limite de salto da linha e o filtro da curvatura acompanham o período | leitura dos 12 sensores com 4 amostras cabe com folga |
+| ciclo de 1 ms | 2 ms (`PERIODO_US`); os tempos do resumo contam ms; o limite de salto da linha e o filtro da curvatura acompanham o período | o ADC do ESP32-C3 é lento: com a V1, 12 sensores × 4 amostras davam 2053 µs no robô (18/11); com 1 amostra cabe |
 | 2× DRV8874 (PH/EN), 976 Hz | TB6612 com PWM nas entradas (anda/freia), 20 kHz | PWMA/PWMB fixos em 3V3 nesta placa |
 | ventoinha por MOSFET (PWM) | EDF por ESC (pulso de 1000–2000 µs a 50 Hz), mínimo o tempo todo | o ESC arma sozinho ao ligar a SW2 |
 | 3 LEDs | bipe nos motores | não há LED livre |
@@ -140,12 +151,15 @@ g++ -O2 -std=c++11 -I../principal teste_ir.cpp ../principal/ir.cpp -o teste_ir &
 
 Os dois terminam com "tudo certo" ou listam o que falhou. Depois de mexer em `linha.cpp`, `corrida.cpp` ou `ir.cpp`, rodar os dois.
 
-- **`sim.cpp`**: o simulador do Dreamcast, com a leitura passando pela mesma normalização do `barra.cpp` (12 bits) e pela conversão do `hw.cpp`. Pista de ensaio, circuito de perseguidor inventado dentro do regulamento e as pistas TRIF 2025/2024, com três modelos de motor. A geometria (barra a 107,1 mm do eixo, 110 mm entre as rodas) ainda é a do Dreamcast: trocar `L_BARRA` e `BITOLA` quando o robô estiver montado. O modelo dos motores é inventado: serve para conferir a lógica, **não** para escolher ganhos.
-- Com `PERIODO_US` = 2000: tudo certo. Com 1000 (`-DPERIODO_US=1000`) falha um caso no limite: largando com a barra exatamente sobre a linha de partida, a barra desvia 3,6 mm (limite do teste: 3 mm). Com 3000 o robô perde a linha no nível 12: não usar mais de 2000.
+- **`sim.cpp`**: o simulador do Dreamcast, com a leitura passando pela mesma normalização do `barra.cpp` (12 bits) e pela conversão do `hw.cpp`. Pista de ensaio, circuito de perseguidor inventado dentro do regulamento e as pistas TRIF 2025/2024, com três modelos de motor. A barra é a QRE-8D (8 sensores em linha reta, a 9,525 mm; até 27/11 era a V1, em arco, com 12 a 7,8 mm). O resto da geometria (barra a 107,1 mm do eixo, 110 mm entre as rodas) ainda é a do Dreamcast: trocar `L_BARRA` e `BITOLA` quando o robô estiver montado. O modelo dos motores é inventado: serve para conferir a lógica, **não** para escolher ganhos.
+- Com `PERIODO_US` = 2000 ou 1000: tudo certo. Com 3000 o robô perde a linha no nível 12: não usar mais de 2000.
+- Com a QRE-8D a linha de 19 mm cobre dois sensores inteiros e o robô balança uns 3,5 mm na reta (zona morta). Por isso o teste da linha de partida compara o desvio com e sem ela na mesma reta (até 2 mm a mais), e não com 3 mm fixos.
+- O nível 12 (PWM 100/110) com curvas de R100 fica no limite com a QRE-8D: mudar `kp` ou `kd` em ±3 % já faz esse caso perder a linha ou contar errado as linhas de partida. Os níveis 0 a 8 passam. A barra V1, mais larga (86 mm entre os sensores das pontas, contra 67 mm), passava com folga nos mesmos ±3 %. Na pista, subir de nível aos poucos.
 - **`teste_ir.cpp`**: o do Dreamcast, sem mudança.
 
 ## Pendências
-- Tudo acima precisa ser confirmado no robô: compilação na IDE, tempo de leitura, mapa do mux, sentido das rodas, lado da barra, IR, EDF, ganhos, freio.
+- Voltar `SEM_CALIBRACAO` e `LARGADA_AUTO` para 0 e conferir o botão 1 (GPIO21) na placa.
+- Confirmar no robô, com a QRE-8D: tempo de leitura (`?`), mapa do mux (`m`), lado da barra, IR, ganhos, freio e a EDF.
 - Volume do bipe: 40 é chute. Se não der para ouvir, aumentar; se o robô se mexer, diminuir.
 - Geometria do simulador (`L_BARRA`, `BITOLA`) e modelo dos motores.
 - O LED azul da SuperMini fica aceso quase o tempo todo (é o sinal do ESC).

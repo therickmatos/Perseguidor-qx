@@ -15,3 +15,15 @@ build/
 .DS_Store
 Thumbs.db
 desktop.ini
+# relatorio: saidas do pandoc/LaTeX (geradas de docs/relatorio/relatorio.md)
+docs/relatorio/saida/
+docs/relatorio/*.tex
+!docs/relatorio/cabecalho.tex
+docs/relatorio/*.pdf
+docs/relatorio/*.aux
+docs/relatorio/*.log
+docs/relatorio/*.out
+docs/relatorio/*.toc
+docs/relatorio/*.synctex.gz
+docs/relatorio/*.fdb_latexmk
+docs/relatorio/*.fls

@@ -1,0 +1,25 @@
+% Entra no preambulo do .tex gerado pelo pandoc (include-in-header).
+% Caracteres que as fontes padrao nao tem: viram o simbolo equivalente.
+\usepackage{newunicodechar}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{Ω}{\ensuremath{\Omega}}
+\ifPDFTeX
+  % pdfLaTeX: a seta ja vem do inputenc; as linhas da arvore de pastas
+  % (blocos de codigo) vem do pmboxdraw.
+  \usepackage{pmboxdraw}
+\else
+  % XeLaTeX/LuaLaTeX: a fonte mono padrao nao tem as linhas da arvore.
+  \newunicodechar{→}{\ensuremath{\rightarrow}}
+  \newunicodechar{─}{-}
+  \newunicodechar{│}{|}
+  \newunicodechar{├}{|}
+  \newunicodechar{└}{\textasciigrave}
+\fi
+% figuras e tabelas
+\usepackage{float}
+\floatplacement{figure}{H}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}

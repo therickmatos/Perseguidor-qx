@@ -1,0 +1,23 @@
+# Opcoes do pandoc para gerar o .tex do relatorio (usado por gerar_overleaf.sh).
+from: markdown
+to: latex
+standalone: true
+top-level-division: chapter
+number-sections: true
+table-of-contents: true
+toc-depth: 2
+filters:
+  - ${.}/filtros.lua
+include-in-header:
+  - ${.}/cabecalho.tex
+variables:
+  documentclass: report
+  classoption:
+    - a4paper
+    - 11pt
+  geometry:
+    - margin=2.5cm
+  colorlinks: true
+  linkcolor: black
+  urlcolor: blue
+  toccolor: black
