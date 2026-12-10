@@ -13,7 +13,7 @@
 #include <stdint.h>
 
 struct Parametros {
-  // ---- PD (erro em milesimos de sensor: +-5500, 1000 = 7,8 mm)
+  // ---- PD (erro em milesimos de sensor: +-3500, 1000 = 9,525 mm na QRE-8D)
   float    kp;        // PWM por unidade de erro
   float    kd;        // PWM por (unidade de erro por ms)
   uint8_t  fd;        // filtro da derivada, % da leitura nova (100 = sem filtro)
@@ -61,18 +61,25 @@ struct Parametros {
 };
 
 inline void parametrosPadrao(Parametros &p) {
-  p.kp = 0.06f;       // KP do EVA-RT
-  p.kd = 0.40f;       // KD 0.6 do EVA-RT era por volta do laco (~0,65 ms)
+  // kp, kd e ecurva: os da barra V1 (0,06 / 0,40 / 600, com 1000 = 7,8 mm)
+  // convertidos para o passo da QRE-8D (x 9,525 / 7,8), o mesmo PWM por mm
+  p.kp = 0.0733f;     // KP 0,06 do EVA-RT
+  p.kd = 0.4885f;     // KD 0.6 do EVA-RT era por volta do laco (~0,65 ms)
   p.fd = 50;
 
-  p.vel = 40;         // SPEED do EVA-RT
-  p.reta = 10;
-  p.passo = 5;
-  p.vent = 100;       // ~40 % do curso do ESC: comecar baixo
-  p.vpasso = 10;
+  // Primeiros testes na pista (28/11/2026): motores acima da tensao nominal
+  // (bateria 3S) e PWM 40 nao vencia o atrito no teste das rodas (18/11).
+  // Sai em 60, sem velocidade de reta; o botao 2 em "pronto" soma 10 por
+  // toque (segurar volta ao nivel 0). A EDF fica no minimo e nao sobe com o
+  // nivel. Referencia do EVA-RT: vel 40, reta 10, passo 5, vent 100, vpasso 10.
+  p.vel = 60;
+  p.reta = 0;
+  p.passo = 10;
+  p.vent = 100;       // ~1390 us: girou com a bateria nova (28/11); 50 nao foi testado
+  p.vpasso = 0;       // o nivel so muda as rodas
   p.nivel = 0;
 
-  p.ecurva = 600;     // 4,7 mm
+  p.ecurva = 491;     // 4,7 mm
   p.treta = 60;
   p.rreta = 15;
   p.rcurva = 40;

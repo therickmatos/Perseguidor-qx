@@ -18,7 +18,7 @@ const PEDACO = 20;                                         // bytes por escrita 
 // Mesmos nomes e faixas da TABELA do console.cpp. 'passo' e o do + e -.
 const GRUPOS = [
   ['Controle (PD)', true, [
-    ['kp', 0, 2, 0.005, 'Ganho proporcional. Erro em milésimos de sensor (1000 = 7,8 mm)'],
+    ['kp', 0, 2, 0.005, 'Ganho proporcional. Erro em milésimos de sensor (1000 = 9,5 mm)'],
     ['kd', 0, 20, 0.05, 'Ganho derivativo, por ms'],
     ['fd', 1, 100, 5, 'Filtro da derivada: % da leitura nova por ciclo'],
   ]],
@@ -434,9 +434,14 @@ function listarPerfis(sel) {
 // ------------------------------------------------------------------ sensores
 let fluxoAtual = null;
 let sensoresVivo = false;
+// Quantos sensores a barra tem: o firmware manda um valor por sensor no 's'
+// (8 na QRE-8D). As barras se refazem se chegar outra quantidade.
+let nSensores = 8;
 function montarBarras() {
   const raiz = $('#barras');
-  for (let i = 0; i < 12; i++) {
+  raiz.innerHTML = '';
+  raiz.style.gridTemplateColumns = `repeat(${nSensores}, minmax(0, 1fr))`;
+  for (let i = 0; i < nSensores; i++) {
     const b = document.createElement('div');
     b.className = 'sens';
     b.innerHTML = `<span class="sv"></span><div class="sb"><i></i></div><span class="sr">S${i}</span>`;
@@ -449,9 +454,10 @@ function linhaSensores(l) {
     if (fluxoAtual) fluxoAtual.parar();
     return;
   }
-  const m = l.match(/^((?:\d+\t){12})erro (-?\d+)\t([L-])([X-])/);
+  const m = l.match(/^((?:\d+\t)+)erro (-?\d+)\t([L-])([X-])/);
   if (!m) return;
   const v = m[1].trim().split('\t').map(Number);
+  if (v.length !== nSensores) { nSensores = v.length; montarBarras(); }
   const barras = $('#barras').children;
   v.forEach((x, i) => {
     const col = barras[i];
@@ -465,7 +471,8 @@ function linhaSensores(l) {
   $('#sVista').textContent = m[3] === 'L' ? 'vista' : 'perdida';
   $('#sVista').style.color = m[3] === 'L' ? 'var(--ok)' : 'var(--perigo-txt)';
   $('#sCruz').textContent = m[4] === 'X' ? 'sim' : 'não';
-  $('#erroMarca').style.left = (50 + Math.max(-1, Math.min(1, erro / 5500)) * 50) + '%';
+  const erroMax = (nSensores - 1) * 500;   // ERRO_MAX do linha.h
+  $('#erroMarca').style.left = (50 + Math.max(-1, Math.min(1, erro / erroMax)) * 50) + '%';
 }
 
 function mostrarSensoresVivo(sim) {
@@ -555,7 +562,8 @@ function desenharGrafico() {
   const W = Math.round(svg.getBoundingClientRect().width);
   if (!W) return;                       // aba escondida: desenha ao abrir
   const H = 292, L = 40, R = 6;
-  const pA = { y: 22, h: 110, min: -5500, max: 5500, tit: 'ERRO' };
+  const erroMax = (nSensores - 1) * 500;   // ERRO_MAX do linha.h
+  const pA = { y: 22, h: 110, min: -erroMax, max: erroMax, tit: 'ERRO' };
   const pB = { y: 162, h: 110, min: -255, max: 255, tit: 'PWM DAS RODAS' };
   const f = (n) => n.toFixed(1);
   const n = logDados.length;

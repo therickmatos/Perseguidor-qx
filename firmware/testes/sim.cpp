@@ -27,9 +27,10 @@
  *    repositorio do seguidor), mais dificeis: cruzamentos de verdade e curvas
  *    de R100. Aqui sem as marcas laterais, que o perseguidor nao le.
  *
- * Geometria: barra em arco de R 180 mm, 12 sensores a cada 7,8 mm (Gerber da
- * V1), 107,1 mm a frente do eixo e 110 mm entre as rodas: os numeros do
- * Dreamcast. No Perseguidor-qx a distancia depende do furo escolhido no braco
+ * Geometria: QRE-8D da RoboCore, barra reta com N_SENSORES (8) a cada
+ * 9,525 mm (desde 28/11/2026; ate entao era a barra V1, em arco de R 180 mm
+ * com 12 sensores a cada 7,8 mm). Barra a 107,1 mm a frente do eixo e 110 mm
+ * entre as rodas: os numeros do Dreamcast. No Perseguidor-qx a distancia depende do furo escolhido no braco
  * (mecanica/); trocar L_BARRA e BITOLA quando o robo estiver montado.
  * Linha de 19 mm.
  */
@@ -161,7 +162,8 @@ static double branco(const Pista &p, double px, double py, int eixo, int &j) {
 
 // ------------------------------------------------------------------ robo
 
-static const double L_BARRA = 107.1, R_ARCO = 180.0, PASSO_ANG = 2.4826 * PI / 180.0;
+static const double L_BARRA = 107.1;
+static const double PASSO_BARRA = 9.525;   // QRE-8D: sensores em linha reta
 static const double BITOLA = 110.0;          // entre as rodas (mm)
 static double MM_S_POR_PWM = 45.0;           // PWM 40 -> 1,8 m/s
 static double TAU_MOTOR = 0.120;             // s
@@ -172,27 +174,27 @@ struct Robo {
 };
 
 // Leitura bruta de cada sensor no preto e no branco, em 8 bits como no
-// simulador do Dreamcast. Nesta barra a leitura sobe com a reflexao (branco
-// alto, medido no robo em 24/11/2026). O ADC do ESP32-C3 e de 12 bits:
-// ler() multiplica por 16.
+// simulador do Dreamcast (a barra da alto no preto). O ADC do ESP32-C3 e de
+// 12 bits: ler() multiplica por 16.
 static double PRETO[N_SENSORES], BRANCO[N_SENSORES];
 static double ESCALA_BAT = 256;
 
 static void sensoresIguais() {
   for (int i = 0; i < N_SENSORES; i++) {
-    PRETO[i] = 40;
-    BRANCO[i] = 210;
+    PRETO[i] = 210;
+    BRANCO[i] = 40;
   }
 }
 
 // O que o robo faz com uma leitura crua de 12 bits: Barra::normalizar()
-// (0..1000, 1000 = linha; linha preta inverte) e a conversao de hwLerBarra()
+// (0..1000, 1000 = linha; linha branca inverte) e a conversao de hwLerBarra()
 // para 0..255. Manter igual ao barra.cpp e ao hw.cpp.
 static uint16_t CAL_MIN[N_SENSORES], CAL_MAX[N_SENSORES];
 static uint8_t normalizarComoRobo(int i, uint16_t cru) {
   int32_t v = ((int32_t)cru - CAL_MIN[i]) * 1000 / ((int32_t)CAL_MAX[i] - CAL_MIN[i]);
   if (v < 0) v = 0;
   else if (v > 1000) v = 1000;
+  v = 1000 - v;                                       // linha branca
   return (uint8_t)((v * 255 + 500) / 1000);
 }
 
@@ -206,9 +208,8 @@ static void ler(const Pista &p, Robo &r, uint8_t norm[N_SENSORES]) {
   double c = std::cos(r.th), s = std::sin(r.th);
   r.eixo = maisProximo(p, r.x, r.y, r.eixo - 200, r.eixo + 200);
   for (int i = 0; i < N_SENSORES; i++) {
-    double a = (i - (N_SENSORES - 1) / 2.0) * PASSO_ANG;   // sensor 0 = esquerda
-    double direita = R_ARCO * std::sin(a);
-    double frente = L_BARRA - R_ARCO * (1 - std::cos(a));
+    double direita = (i - (N_SENSORES - 1) / 2.0) * PASSO_BARRA;   // sensor 0 = esquerda
+    double frente = L_BARRA;
     double px = r.x + frente * c + direita * s;
     double py = r.y + frente * s - direita * c;
     int j;
@@ -250,8 +251,8 @@ static Resultado ensaiar(const Pista &p, const Parametros &par, uint8_t nivel,
                          double sParar, uint16_t esperaMs = 0, double tPararMs = -1) {
   // calibracao: tudo preto e tudo branco (minimo e maximo de cada sensor)
   for (int i = 0; i < N_SENSORES; i++) {
-    CAL_MIN[i] = (uint16_t)(16 * PRETO[i]);
-    CAL_MAX[i] = (uint16_t)(16 * BRANCO[i]);
+    CAL_MIN[i] = (uint16_t)(16 * BRANCO[i]);
+    CAL_MAX[i] = (uint16_t)(16 * PRETO[i]);
     if (CAL_MAX[i] - CAL_MIN[i] < 150) { std::printf("calibracao falhou\n"); std::exit(2); }
   }
 
@@ -323,6 +324,16 @@ static Resultado ensaiar(const Pista &p, const Parametros &par, uint8_t nivel,
   return res;
 }
 
+// A mesma pista com as linhas de partida invisiveis: o desvio na janela em
+// volta delas passa a ser so o da reta. Serve de referencia para ver se a
+// linha de partida desvia o robo: com a QRE-8D (9,525 mm) a linha de 19 mm
+// cobre dois sensores inteiros e o robo balanca uns 3 mm na reta mesmo sem ela.
+static Pista semFaixas(Pista p) {
+  for (Faixa &f : p.faixas) f.meia = -100;
+  return p;
+}
+#define MARGEM_FAIXA_MM  2.0   // quanto a linha de partida pode somar ao desvio da reta
+
 static int falhas = 0;
 static void conferir(bool ok, const char *o_que) {
   if (!ok) { falhas++; std::printf("    FALHOU: %s\n", o_que); }
@@ -355,6 +366,13 @@ int main(int argc, char **argv) {
   const std::string pasta = argc > 1 ? argv[1] : "pistas";
   Parametros par;
   parametrosPadrao(par);
+  // Referencia do simulador: os valores do EVA-RT/Dreamcast. Os padroes do
+  // robo (params.h) mudam conforme os testes de pista; os casos daqui nao.
+  par.vel = 40;
+  par.reta = 10;
+  par.passo = 5;
+  par.vent = 100;
+  par.vpasso = 10;
   Resultado x;
   sensoresIguais();
 
@@ -385,7 +403,12 @@ int main(int argc, char **argv) {
   mostrar("1 padrao, nivel 0", x);
   conferirParada(x);
   conferir(x.desvioMax < 30, "barra longe da linha");
-  conferir(x.desvioFaixa < 3, "a linha de partida desviou o robo");
+  {
+    const Resultado ref = ensaiar(semFaixas(pista), par, 0, 150, 0, 0, sParar);
+    std::printf("    desvio perto da linha de partida: %.1f mm (sem ela: %.1f mm)\n",
+                x.desvioFaixa, ref.desvioFaixa);
+    conferir(x.desvioFaixa < ref.desvioFaixa + MARGEM_FAIXA_MM, "a linha de partida desviou o robo");
+  }
   const double tPadrao = x.r.totalMs;
   const double desvioReto = x.desvioFaixa;
 
@@ -493,7 +516,10 @@ int main(int argc, char **argv) {
     mostrar(nome, x);
     conferirParada(x);
     conferir(x.desvioMax < 30, "barra longe da linha");
-    conferir(x.desvioFaixa < 3, "a linha de partida desviou o robo");
+    const Resultado ref = ensaiar(semFaixas(circ.pista), par, 0, 450 + dp - L_BARRA, 0, 0, sPar);
+    std::printf("    desvio perto da linha de partida: %.1f mm (sem ela: %.1f mm)\n",
+                x.desvioFaixa, ref.desvioFaixa);
+    conferir(x.desvioFaixa < ref.desvioFaixa + MARGEM_FAIXA_MM, "a linha de partida desviou o robo");
   }
   // A outra posicao de largada (do adversario) e a mesma, girada: confere so uma vez
   x = ensaiar(circ.pista, par, 0, 450 + meiaVolta - L_BARRA, 0, 0, 450 + meiaVolta + (VOLTAS - 1) * circ.volta);
@@ -536,9 +562,9 @@ int main(int argc, char **argv) {
   // Sensores desiguais (contraste de 60 a 170 contagens), borda mais borrada
   // e PWM multiplicado por 1,2 (bateria abaixo de 'vref')
   for (int i = 0; i < N_SENSORES; i++) {
-    double contraste = 115 + 55 * ruido(), escuro = 45 + 20 * ruido();
-    PRETO[i] = escuro;
-    BRANCO[i] = escuro + contraste;
+    double contraste = 115 + 55 * ruido(), fundo = 45 + 20 * ruido();
+    BRANCO[i] = fundo;
+    PRETO[i] = fundo + contraste;
   }
   BORDA = 6.0;
   ESCALA_BAT = 307;

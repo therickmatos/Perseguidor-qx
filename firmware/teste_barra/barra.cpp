@@ -90,9 +90,11 @@ uint16_t Barra::normalizar(uint8_t i) const {
   } else {
     v = (int32_t)_raw[i] * 1000 / LEITURA_MAX;   // sem calibracao: escala cheia do ADC
   }
-  // Nesta barra a leitura SOBE com a reflexao: branco ~1650, preto ~240
-  // (medido no robo em 24/11/2026). Para linha preta, inverte.
-  if (_cor == LINHA_PRETA) v = 1000 - v;
+  // QRE-8D com pull-up: a leitura CAI com a reflexao (preto ~4095, branco
+  // 330..2000, medido em 28/11/2026). Para linha branca, inverte.
+  // (Na barra V1, com o emissor no SIG, era o contrario: branco ~1650 e
+  // preto ~240, medido em 24/11. firmware/teste_barra_s3 continua assim.)
+  if (_cor == LINHA_BRANCA) v = 1000 - v;
   return (uint16_t)v;
 }
 
