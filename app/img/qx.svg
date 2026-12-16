@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-74.9 -127.3 149.7 167.0" role="img" aria-label="Perseguidor-qx (vista de cima)">
+<title>Perseguidor-qx (vista de cima)</title>
+<defs>
+<linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7a4c"/><stop offset="1" stop-color="#1d5a36"/></linearGradient>
+<linearGradient id="barra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6e8f"/><stop offset="1" stop-color="#1b4f69"/></linearGradient>
+<radialGradient id="helice"><stop offset="0" stop-color="#3b4250"/><stop offset="1" stop-color="#14181f"/></radialGradient>
+</defs>
+<path d="M-23.1 -41.4 L-23.1 -51.4 L-35.0 -83.4 L-35.0 -112.4" fill="none" stroke="#2b2f36" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M23.1 -41.4 L23.1 -51.4 L35.0 -83.4 L35.0 -112.4" fill="none" stroke="#2b2f36" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-39 -109.83 L39 -109.83 L39 -122.33 L-39 -122.33Z" fill="url(#barra)" stroke="#9cc9de" stroke-width="0.5"/>
+<path d="M-33.35 -112.43 L-33.47 -113.05 L-33.82 -113.57 L-34.34 -113.91 L-34.95 -114.03 L-35.56 -113.91 L-36.08 -113.57 L-36.43 -113.05 L-36.55 -112.43 L-36.43 -111.82 L-36.08 -111.3 L-35.56 -110.96 L-34.95 -110.83 L-34.34 -110.96 L-33.82 -111.3 L-33.47 -111.82 L-33.35 -112.43Z" fill="#0d1015" stroke="#c9a227" stroke-width="0.6"/>
+<path d="M36.55 -112.43 L36.43 -113.05 L36.08 -113.57 L35.56 -113.91 L34.95 -114.03 L34.34 -113.91 L33.82 -113.57 L33.47 -113.05 L33.35 -112.43 L33.47 -111.82 L33.82 -111.3 L34.34 -110.96 L34.95 -110.83 L35.56 -110.96 L36.08 -111.3 L36.43 -111.82 L36.55 -112.43Z" fill="#0d1015" stroke="#c9a227" stroke-width="0.6"/>
+<path d="M-35.14 -117.98 L-31.54 -117.98 L-31.54 -120.88 L-35.14 -120.88Z" fill="#0d1015" stroke="#5d6878" stroke-width="0.3"/>
+<path d="M-25.61 -117.98 L-22.01 -117.98 L-22.01 -120.88 L-25.61 -120.88Z" fill="#0d1015" stroke="#5d6878" stroke-width="0.3"/>
+<path d="M-16.09 -117.98 L-12.49 -117.98 L-12.49 -120.88 L-16.09 -120.88Z" fill="#0d1015" stroke="#5d6878" stroke-width="0.3"/>
+<path d="M-6.56 -117.98 L-2.96 -117.98 L-2.96 -120.88 L-6.56 -120.88Z" fill="#0d1015" stroke="#5d6878" stroke-width="0.3"/>
+<path d="M2.96 -117.98 L6.56 -117.98 L6.56 -120.88 L2.96 -120.88Z" fill="#0d1015" stroke="#5d6878" stroke-width="0.3"/>
+<path d="M12.49 -117.98 L16.09 -117.98 L16.09 -120.88 L12.49 -120.88Z" fill="#0d1015" stroke="#5d6878" stroke-width="0.3"/>
+<path d="M22.01 -117.98 L25.61 -117.98 L25.61 -120.88 L22.01 -120.88Z" fill="#0d1015" stroke="#5d6878" stroke-width="0.3"/>
+<path d="M31.54 -117.98 L35.14 -117.98 L35.14 -120.88 L31.54 -120.88Z" fill="#0d1015" stroke="#5d6878" stroke-width="0.3"/>
+<path d="M-62.23 -4.06 L-69.85 -13.59 L-69.85 -35.18 L-66.04 -38.99 L-28.57 -38.99 L-26.04 -43.43 L0 -43.43 L26.03 -43.43 L28.57 -38.99 L66.04 -38.99 L69.85 -35.18 L69.85 -13.59 L62.23 -4.06 L62.23 28.96 L58.42 32.13 L36.83 32.13 L34.29 34.67 L0 34.67 L-34.29 34.67 L-36.83 32.13 L-58.42 32.13 L-62.23 28.96 L-62.23 -4.06Z" fill="url(#pcb)" stroke="#9fd3b0" stroke-width="0.5" stroke-linejoin="round"/>
+<circle cx="0" cy="-0.25" r="17.2" fill="url(#helice)" stroke="#c9a227" stroke-width="0.8"/>
+<path d="M4.30 -0.25 Q12.84 1.04 13.28 -7.51" fill="none" stroke="#8a94a6" stroke-width="1.55" stroke-linecap="round"/>
+<path d="M3.62 -2.57 Q11.49 -6.11 7.25 -13.54" fill="none" stroke="#8a94a6" stroke-width="1.55" stroke-linecap="round"/>
+<path d="M1.79 -4.16 Q6.50 -11.39 -1.08 -15.35" fill="none" stroke="#8a94a6" stroke-width="1.55" stroke-linecap="round"/>
+<path d="M-0.61 -4.51 Q-0.55 -13.14 -9.07 -12.37" fill="none" stroke="#8a94a6" stroke-width="1.55" stroke-linecap="round"/>
+<path d="M-2.82 -3.50 Q-7.43 -10.79 -14.18 -5.54" fill="none" stroke="#8a94a6" stroke-width="1.55" stroke-linecap="round"/>
+<path d="M-4.13 -1.46 Q-11.95 -5.10 -14.79 2.97" fill="none" stroke="#8a94a6" stroke-width="1.55" stroke-linecap="round"/>
+<path d="M-4.13 0.96 Q-12.68 2.13 -10.70 10.45" fill="none" stroke="#8a94a6" stroke-width="1.55" stroke-linecap="round"/>
+<path d="M-2.82 3.00 Q-9.38 8.61 -3.21 14.54" fill="none" stroke="#8a94a6" stroke-width="1.55" stroke-linecap="round"/>
+<path d="M-0.61 4.01 Q-3.10 12.27 5.29 13.93" fill="none" stroke="#8a94a6" stroke-width="1.55" stroke-linecap="round"/>
+<path d="M1.79 3.66 Q4.16 11.96 12.12 8.82" fill="none" stroke="#8a94a6" stroke-width="1.55" stroke-linecap="round"/>
+<path d="M3.62 2.07 Q10.10 7.77 15.10 0.83" fill="none" stroke="#8a94a6" stroke-width="1.55" stroke-linecap="round"/>
+<circle cx="0" cy="-0.25" r="3.78" fill="#2a313c" stroke="#5d6878" stroke-width="0.4"/>
+</svg>
