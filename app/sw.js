@@ -1,9 +1,11 @@
-// Guarda a pagina no celular para abrir sem internet (o Bluetooth nao precisa dela).
-// Troque a VERSAO a cada mudanca nos arquivos: o celular baixa a nova na proxima
+// Guarda a pagina para abrir sem internet. A USB e o Bluetooth nao precisam dela.
+// Troque a VERSAO a cada mudanca nos arquivos: o aparelho baixa a nova na proxima
 // vez que abrir com internet e passa a usar na seguinte.
-const VERSAO = 'pqx-3';
+const VERSAO = 'linha-2';
 const ARQUIVOS = [
   './', 'index.html', 'estilo.css', 'app.js', 'manifest.webmanifest',
+  'js/geometria.js', 'js/perfis.js', 'js/leitores.js', 'js/simulado.js', 'js/conexao.js',
+  'img/saturn.svg', 'img/dreamcast.svg', 'img/qx.svg',
   'fontes/archivo.woff2', 'fontes/jetbrains-mono.woff2',
   'icones/icone.svg', 'icones/icone-192.png', 'icones/icone-512.png', 'icones/icone-maskable-512.png',
 ];
@@ -18,7 +20,7 @@ self.addEventListener('activate', (ev) => {
     .then(() => self.clients.claim()));
 });
 
-// Primeiro o que esta guardado; se nao tiver, a rede
+// Primeiro o que esta guardado; se nao tiver, a rede.
 self.addEventListener('fetch', (ev) => {
   if (ev.request.method !== 'GET') return;
   ev.respondWith(caches.match(ev.request, { ignoreSearch: true }).then((r) => r || fetch(ev.request)));

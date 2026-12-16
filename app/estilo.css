@@ -402,3 +402,85 @@ details.grupo .params { padding: 0 16px 4px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ------------------------------------------------------------- escolha e três robôs */
+body:not(.com-app) { padding-bottom: 28px; }
+.diag, #diag { margin-bottom: 4px; }
+.escolha-grade { display: grid; gap: 12px; }
+.cartao-robo h2 { margin-top: 12px; }
+.foto-robo {
+  display: block; width: 100%; height: 168px; object-fit: contain;
+  background: var(--painel); border-radius: 14px;
+}
+#foto-topo { object-fit: contain; background: var(--painel); }
+.modos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.modos button { flex: 1 1 120px; }
+.avisos { margin: 8px 0 0; padding-left: 18px; color: var(--texto-2); }
+.avisos li { margin: 6px 0; }
+.flags { display: flex; gap: 8px; margin-top: 12px; }
+.flags span {
+  min-width: 36px; text-align: center; padding: 6px 8px; border-radius: 8px;
+  background: var(--campo); color: var(--fraco); font-family: var(--mono); font-weight: 650;
+}
+.flags span.ligado { color: var(--ok); background: rgba(76, 194, 126, .14); }
+#selBarra { width: 100%; margin-top: 12px; }
+#barra-svg { display: block; width: 100%; height: auto; margin-top: 8px; }
+#barra-svg .contorno { fill: var(--painel); stroke: var(--borda-forte); stroke-width: 0.45; }
+#barra-svg .sensor { fill: var(--barra-off-b); stroke: var(--borda-forte); stroke-width: 0.35; }
+#barra-svg .sensor.on { fill: var(--barra-on-b); }
+#barra-svg .furo { fill: none; stroke: var(--alerta); stroke-width: 0.35; }
+#barra-svg text { font-family: var(--mono); font-size: 3.3px; fill: var(--texto); text-anchor: middle; }
+.cru-rolagem { overflow-x: auto; margin-top: 8px; }
+.tabela { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
+.tabela th, .tabela td { padding: 5px 6px; border-bottom: 1px solid var(--linha); text-align: right; white-space: nowrap; }
+.tabela th { color: var(--fraco); font-weight: 500; text-align: left; }
+.tabela td.ativo, .tabela th.ativo { color: var(--ok); font-weight: 650; }
+.historico { list-style: none; padding: 0; margin: 8px 0 0; }
+.historico li { padding: 8px 0; border-top: 1px solid var(--linha); font-size: 13.5px; }
+.trava {
+  display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; padding: 12px;
+  border-radius: 12px; border: 1px solid var(--borda); background: var(--campo);
+  font-size: 13.5px; line-height: 1.4;
+}
+.trava input { width: 20px; height: 20px; margin-top: 1px; flex: none; }
+#btTrocar { background: transparent; }
+.lateral { display: none; }
+.coluna-terminal { display: none; flex-direction: column; gap: 12px; padding: 14px 14px 20px; }
+body.aba-terminal main { display: none; }
+body.aba-terminal .coluna-terminal { display: flex; }
+.lateral svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+@media (min-width: 900px) {
+  .escolha-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #tela-escolha main { max-width: 1100px; }
+}
+@media (min-width: 1024px) {
+  body.com-app { padding-bottom: 0; height: 100vh; overflow: hidden; }
+  body.com-app #app, body.com-app .casco { height: 100%; }
+  body.com-app .casco {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) minmax(300px, 380px);
+  }
+  body.com-app .lateral {
+    display: flex; flex-direction: column; gap: 4px;
+    padding: 16px 12px; border-right: 1px solid var(--linha); background: var(--barra-nav);
+  }
+  body.com-app .lateral button {
+    display: flex; align-items: center; gap: 10px; justify-content: flex-start;
+    height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: none;
+    color: var(--fraco); font-weight: 600;
+  }
+  body.com-app .lateral button.ativa { background: var(--pilula); color: var(--primario-claro); }
+  body.com-app .abas { display: none; }
+  body.com-app .miolo { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  body.com-app .miolo main { max-width: none; overflow: auto; flex: 1; }
+  body.com-app .coluna-terminal {
+    display: flex; min-height: 0; overflow: auto;
+    border-left: 1px solid var(--linha); background: var(--fundo);
+  }
+  body.com-app.aba-terminal main { display: block; }
+  body.com-app .terminal-cartao { display: flex; flex-direction: column; flex: 1; min-height: 280px; }
+  body.com-app .terminal { height: auto; flex: 1; min-height: 180px; }
+  body.com-app .toast { bottom: 16px; }
+  body.com-app .topo { position: sticky; }
+}

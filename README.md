@@ -25,7 +25,7 @@ Robô perseguidor de linha com sucção por EDF (QX-Motor 30 mm), placa base pr�
 | testar a barra na bancada | [`firmware/teste_barra/`](firmware/teste_barra/) |
 | comprar os componentes | [`docs/BOM.md`](docs/BOM.md) |
 | anotar medidas e testes | [`docs/testes.md`](docs/testes.md) |
-| ajustar pelo celular (app Android) | [`app/README.md`](app/README.md) |
+| ajustar o Saturn, o Dreamcast e o qx pelo PC ou pelo celular | [`app/README.md`](app/README.md) |
 
 ## Estado (10/12/2026)
 - [x] Placa **Galiléia3** (17/11) montada e levada ao TRIF 2026. Lá estourou a trilha do VBAT que alimenta o TB6612 e o cobre do pad do ESC+ se desgastou

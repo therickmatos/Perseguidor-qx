@@ -425,7 +425,7 @@ O console aceita comandos de texto com o robô parado: ver e mudar parâmetros, 
 
 O **aplicativo do celular** (`app/`) é uma página web instalável no Android que usa esse mesmo console pelo Web Bluetooth, sem nenhuma mudança no firmware: ajustes com botões de + e −, perfis de parâmetros guardados no celular, barra de sensores ao vivo, resumo e gráfico da última partida, testes e um terminal. Depois de instalada, abre sem internet. O número de sensores e a escala do erro vêm do próprio firmware, então o app acompanhou a troca da V1 pela QRE-8D sozinho.
 
-> **A completar:** capturas de tela do aplicativo.
+> Capturas de 16/12/2026 do app dos três robôs, no modo simulado. O parágrafo acima descreve o app antigo, só do qx pelo celular. [Escolha no PC](../imagens/app/escolha-http-pc.png), [escolha no celular](../imagens/app/escolha-http-cel.png), [ajustes do Saturn](../imagens/app/saturn-ajustes-http-pc.png), [terminal](../imagens/app/saturn-terminal-http-pc.png), [ajustes do Dreamcast](../imagens/app/dreamcast-ajustes-http-pc.png), [sensores do qx](../imagens/app/qx-sensores-http-pc.png), [testes do qx no celular](../imagens/app/qx-testes-http-cel.png).
 
 ## Modos de teste
 
