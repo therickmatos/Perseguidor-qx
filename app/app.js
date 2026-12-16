@@ -1120,11 +1120,13 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-aba]').forEach((b) => b.addEventListener('click', () => trocarAba(b.dataset.aba)));
   document.addEventListener('click', async (ev) => {
     const b = ev.target.closest('[data-acao]');
-    if (!b || b.disabled || !ACOES[b.dataset.acao]) return;
-    if (!sessao || !sessao.pronto) return avisar('Conecte ao robô primeiro.');
+    if (!b || b.disabled) return;
     const acao = b.dataset.acao;
+    const naLista = !!b.closest('.lista-testes');
+    if (!naLista && !ACOES[acao]) return;
+    if (!sessao || !sessao.pronto) return avisar('Conecte ao robô primeiro.');
     try {
-      if (b.closest('.lista-testes')) {
+      if (naLista) {
         await rodarTeste(b, () => acaoTeste(acao));
         return;
       }

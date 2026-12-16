@@ -1,7 +1,7 @@
 // Guarda a pagina para abrir sem internet. A USB e o Bluetooth nao precisam dela.
 // Troque a VERSAO a cada mudanca nos arquivos: o aparelho baixa a nova na proxima
 // vez que abrir com internet e passa a usar na seguinte.
-const VERSAO = 'linha-1';
+const VERSAO = 'linha-2';
 const ARQUIVOS = [
   './', 'index.html', 'estilo.css', 'app.js', 'manifest.webmanifest',
   'js/geometria.js', 'js/perfis.js', 'js/leitores.js', 'js/simulado.js', 'js/conexao.js',
