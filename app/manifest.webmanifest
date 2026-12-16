@@ -1,12 +1,12 @@
 {
-  "name": "Perseguidor-qx",
-  "short_name": "Perseguidor",
-  "description": "Ajuste do robô Perseguidor-qx pelo Bluetooth",
+  "name": "Robôs de linha",
+  "short_name": "Linha",
+  "description": "Ajuste do Saturn, do Dreamcast e do Perseguidor-qx pelo computador ou pelo celular",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#0d1015",
   "theme_color": "#14181f",
   "icons": [
