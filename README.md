@@ -4,7 +4,7 @@ Robô perseguidor de linha com sucção por EDF (QX-Motor 30 mm), placa base pr�
 
 > Foto do robô: pendente (vai para [`docs/imagens/`](docs/imagens/)).
 
-- **ESP32-C3 SuperMini**, firmware próprio (`firmware/principal/`), console pela USB e pelo Bluetooth, com app para o celular (`app/`)
+- **ESP32-C3 SuperMini**, firmware próprio (`firmware/principal/`), console pela USB e pelo Bluetooth, com app para o PC (`app/`)
 - **TB6612FNG** para os dois motores; rodas de Ø22 mm
 - **Barra de sensores QRE-8D** (RoboCore, 8× QRE1113) lida por um módulo **CD74HC4067** no conector da barra, presa em braços impressos à frente da placa (desde 28/11/2026; até 27/11 era a barra V1, de 12 sensores)
 - **EDF QX-Motor 30 mm** (motor QF1611 de 7000 KV, para 3S) por ESC, presa num anel impresso com a entrada a ~2 mm do chão; chave SW2 no sinal do ESC
@@ -25,7 +25,7 @@ Robô perseguidor de linha com sucção por EDF (QX-Motor 30 mm), placa base pr�
 | testar a barra na bancada | [`firmware/teste_barra/`](firmware/teste_barra/) |
 | comprar os componentes | [`docs/BOM.md`](docs/BOM.md) |
 | anotar medidas e testes | [`docs/testes.md`](docs/testes.md) |
-| ajustar pelo celular (app Android) | [`app/README.md`](app/README.md) |
+| ajustar pelo PC (site no Chrome ou Edge: USB, Bluetooth, simulado) | [`app/README.md`](app/README.md) |
 
 ## Estado (10/12/2026)
 - [x] Placa **Galiléia3** (17/11) montada e levada ao TRIF 2026. Lá estourou a trilha do VBAT que alimenta o TB6612 e o cobre do pad do ESC+ se desgastou
@@ -35,6 +35,7 @@ Robô perseguidor de linha com sucção por EDF (QX-Motor 30 mm), placa base pr�
 - [x] Anel da EDF e braços da barra (V1 e QRE-8D): scripts e STL (`mecanica/`). O robô não usa patins
 - [x] Firmware de competição rodando no robô desde 18/11; passa no simulador e no teste do IR (de novo em 10/12, com a QRE-8D)
 - [x] App do celular (Web Bluetooth) com o número de sensores vindo do firmware
+- [x] Site para o PC (20/12): os três robôs pela USB, HC-05 ou Bluetooth LE, com simulado e testes automáticos ([`app/`](app/README.md))
 - [ ] Gerber, `esquematico.pdf` e a placa nova montada
 - [ ] Ajuste na pista (ganhos, freio, EDF) e os modos de teste do firmware desligados
 
@@ -47,11 +48,13 @@ Decisões e tarefas que dependem do EasyEDA, da bancada ou da pista:
 - [ ] voltar `SEM_CALIBRACAO` e `LARGADA_AUTO` para 0 antes de competir → [`firmware/README.md`](firmware/README.md#modos-de-teste-configh)
 - [ ] lista de componentes definitiva, com motores e ESC → [`docs/BOM.md`](docs/BOM.md)
 - [ ] fotos do robô montado → [`docs/imagens/`](docs/imagens/)
+- [ ] conferir o site com o robô de verdade e ligar o GitHub Pages → [`app/README.md`](app/README.md#conferir-no-robô-de-verdade)
+- [ ] APK Android (depois do PC) → [`app/README.md`](app/README.md#pendente-apk-android)
 
 ## Estrutura
 ```
 Perseguidor-qx/
-├── app/             página instalável no Android (Web Bluetooth) para ajustar o robô
+├── app/             site para ajustar os robôs pelo PC (Web Serial e Web Bluetooth)
 ├── docs/
 │   ├── BOM.md       lista de componentes
 │   ├── testes.md    roteiro e registro do que foi medido

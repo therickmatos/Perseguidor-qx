@@ -1,0 +1,92 @@
+# Design Brief
+
+## Direction
+
+Robôs de linha — console de ajuste (pt-BR) de três robôs; tradução fiel do design anexado (`.platform/extracted-attachments/rob_s_de_linha…/*.dc.html` é a autoridade visual e de textos; `estilo.css` do outro zip é a referência de comportamento). A prévia gerada é só ilustrativa.
+
+## Tone
+
+Utilitário de bancada: plano, denso, sem sombras nem gradientes; cor só para estado e ação.
+
+## Differentiation
+
+Archivo com largura expandida (font-stretch 112–118%) nos títulos + micro-rótulos mono em caixa alta, e uma cor fixa por robô.
+
+## Color Palette
+
+Tokens em `index.css` como trincas OKLCH; escuro via `@media (prefers-color-scheme: dark)` (tailwind `darkMode: "media"`, sem alternador, não usar classe `.dark`).
+
+| Token (classe tailwind) | Claro | Escuro | Papel |
+| --- | --- | --- | --- |
+| fundo (`bg-fundo` = background) | #f2f4f7 | #0d1015 | página, topo móvel, coluna do terminal |
+| cartao (= card) | #ffffff | #151a22 | cartões |
+| linha (= border) | #e5e9ef | #1f2630 | borda de cartão, divisores |
+| campo / campo-hover | #f3f5f8 / #e9edf2 | #1b212b / #222935 | blocos, botões, inputs / hover |
+| borda / borda-forte | #d7dce4 / #b4bcc8 | #2a313c / #3a4350 | borda de botão e input / tracejado, eixo |
+| texto / texto-2 / fraco | #18202b / #3a4554 / #5d6878 | #e8ecf2 / #c3cad6 / #8a94a6 | texto / secundário / apagado |
+| painel, barra-nav, console | #f7f8fa, #fff, #f6f7f9 | #11151b, #11151b, #0a0d11 | foto do robô e gráfico, navegação, terminal |
+| primario (+txt, hover, claro) | #0b6bcb, #fff, #0a5fb4, #0b6bcb | #3d8ff0, #06121f, #5a9ff2, #7db6f7 | ação principal; `claro` = texto/ícone ativo |
+| pilula | primário 11% | primário 16% | fundo do item ativo |
+| ok / ok-txt / ok-fundo | #1b8a4b / #16773f / 10% | #4cc27e / #4cc27e / 14% | gravado, conectado |
+| alerta / -txt / -fundo / -borda | #c27400 / #8a5200 | #f0a830 / #f5bd5c | não salvo, simulado |
+| perigo / -txt / -fundo / -borda | #d32f2f / #c62828 | #ef5350 / #ff7a77 | destrutivo, erro |
+| c-erro, c-esq, c-dir, c-sem | #7b3fe4, #0b8a8a, #d9590b | #a98bff, #3cc8c8, #ff9a4d | séries do gráfico (= chart-1..3), faixa sem linha |
+| barra-on / barra-off | #0b6bcb / #b9d3f0 | #3d8ff0 / #24446b | barras dos sensores |
+| robo-saturn / -dreamcast / -qx | #f0a830 / #3d8ff0 / #a98bff | iguais | cor do robô (`.robo-saturn` etc. definem `--robo-cor`) |
+| parar (+hover, txt) | #d92d33 / #ec5a5f / #fff | iguais | botão PARAR |
+
+Tokens com transparência (`pilula`, `*-fundo`, `*-borda`, `c-erro-anel`, `c-sem`) são cores completas: usar sem modificador `/NN`.
+
+## Typography
+
+- Sans: Archivo variável (`font-sans`/`font-body`/`font-display`), wdth 62–125, wght 100–900. Mono: JetBrains Mono (`font-mono`).
+- Corpo 15px/1.4. `.tit-app` 700 18px (19 desktop, 21 na escolha) stretch 118% tracking -0.01em; `.tit-secao` 650 15px stretch 112% ("Escolha o robô" 17px); `.tit-robo` 650 18px.
+- `.rot` mono 10.5px 500 caixa alta 0.08em fraco; `.bloco-val` mono 600 17px; `.num-grande` mono 600 46px; `.dica` 13px/1.45 fraco; botões 14.5px 600 (primário 650); console mono 11.5px/1.55; estado 12.5px fraco.
+
+## Elevation & Depth
+
+Plano: hierarquia por superfície (fundo → cartao → campo) e borda de 1px; sombras só em PARAR (`shadow-parar`), toast (`shadow-toast`) e anel de salvar pendente (`shadow-pendente`).
+
+## Structural Zones
+
+| Zone | Background | Border | Notes |
+| --- | --- | --- | --- |
+| Topo (móvel) | fundo, sticky | border-b linha | ícone 11px radius, `.tit-app`, linha de estado com `.ponto`, botão 40px |
+| Topo (desktop app) | barra-nav | border-b linha | padding 14px 20px; miniatura 44px do robô com faixa inferior de 3px na cor do robô; "Desconectar" |
+| Faixa "Robô simulado" | alerta-fundo (`.faixa-simulado`) | border-b alerta-borda | rótulo mono alerta-txt + `.btn .btn-pequeno` com borda alerta-borda |
+| Conteúdo | fundo | — | móvel: coluna max 720px, padding 14px 16px, gap 12px, `.pb-abas` |
+| Abas inferiores (<1024) | barra-nav (`.abas`) | border-t linha | 5 itens `.nav-item`: Ajustes, Sensores, Partida, Testes, Terminal |
+| Lateral (≥1024) | sem fundo próprio | — | 220px, padding 16px 12px, `.lateral-item` (Ajustes, Sensores, Partida, Testes) |
+| Coluna terminal (≥1024) | fundo | — | 300–380px, sticky: cartões Terminal + Conexão |
+
+## Spacing & Rhythm
+
+Cartões padding 16 (18 nos de robô), gap 12 entre cartões e 8 entre blocos/botões; grade de robôs 1 coluna → 3 colunas em `trio:` (900px), gap 16, max 1100px; casco desktop `lg:` (1024px) `grid-cols-[220px_minmax(0,1fr)_minmax(300px,380px)]`, altura 100vh com rolagem só no miolo.
+
+## Component Patterns
+
+- Cartão: `.cartao` (radius 18, 1px linha, sem sombra); `.cartao-robo` (radius 20) com `.foto-robo` 170px + faixa interna de 4px na cor do robô.
+- Bloco: `.bloco` > `.rot` + `.bloco-val` + `.bloco-sub`; variante `.bloco-ok`. Grades de 2 ou 3 colunas, gap 8.
+- Botões: `.btn` (44px, radius 12, campo + borda) · `.btn-primario` · `.btn-perigo` (contorno) · `.btn-texto` / `.btn-texto-perigo` (38px) · `.btn-indisponivel` (tracejado) · `.btn-pequeno` · `.btn-largo` · `.btn-pendente` · `.btn-parar` (56px, 800, tracking 0.14em).
+- Campos: `.campo-input` (+`.campo-mono`, `.campo-select`), `.prompt` (terminal, "›" em primario-claro).
+- Parâmetro: `.param` > nome `.param-nome` + `.param-desc` + `.passo` (− valor +; `.passo-mudou/-ok/-falhou`).
+- Pílulas: `.selo` (28px, `.selo-ok`, `.selo-primario`); `.chip` (34px mono, `.chip-ativo`); `.interruptor` 46×28 (`aria-checked`).
+- Avisos: `.atencao` (âmbar), `.aviso-perigo`, `.nota` (campo, radius 14), `.toast-rl` (fundo texto, texto fundo, radius 14).
+- Estado: `.ponto` + `.ponto-ok` (pulso verde) / `.ponto-meio` (pisca âmbar) / `.ponto-erro` / `.ponto-vivo`.
+- Console: `.saida-console` (linhas enviadas com `.eu`).
+
+## Motion
+
+- Entrance: só o toast (`toast-entra` 0.28s).
+- Hover: troca de fundo/borda em 0.15s, apenas em `@media (hover: hover)`.
+- Decorative: `pulso` (ponto conectado), `pisca` (âmbar / ao vivo); tudo desligado em `prefers-reduced-motion`.
+
+## Constraints
+
+- Textos exatos do design, em pt-BR; nada de gradientes, sombras de cartão ou cores fora dos tokens.
+- Sem alternador de tema e sem variantes `dark:` — os tokens já trocam com o sistema.
+- Fontes locais em `/assets/fonts/` (Archivo.woff2, JetBrainsMono.woff2); desenhos em `/assets/images/` (saturn.svg, dreamcast.svg, qx.svg, icone.svg).
+
+## Signature Detail
+
+A cor do robô (âmbar Saturn, azul Dreamcast, violeta qx) aparece só como faixa fina sob o desenho e ponto ao lado do tipo, identificando a área de cada um.

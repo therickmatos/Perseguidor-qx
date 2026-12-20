@@ -1,5 +1,14 @@
 # Handoff: app do robô (site para PC + Android)
 
+> **Atualização de 20/12/2026.** O app foi feito a partir deste handoff e está em [`README.md`](README.md):
+> - site para o PC com os três robôs (Saturn, Dreamcast e qx);
+> - USB, HC-05 e Bluetooth LE;
+> - robô simulado;
+> - testes automáticos.
+>
+> O APK Android ficou **pendente** (o foco agora é o PC; ver "Pendente: APK Android" no README). Os itens 1 a 6 das "Diferenças a corrigir" abaixo foram tratados no app novo. Ainda vale conferir no robô de verdade a lista "Conferir no robô de verdade" do README. O resto deste arquivo é o registro de 16/12.
+
+
 Situação em 16/12/2026. O trabalho parou a pedido, **antes de qualquer mudança no código** do app ou do firmware. Este arquivo é o ponto de partida para quem continuar.
 
 ## Pedido

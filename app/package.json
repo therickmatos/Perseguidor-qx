@@ -1,0 +1,41 @@
+{
+  "name": "robos-de-linha",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Console de ajuste dos robôs de linha (Saturn, Dreamcast e Perseguidor-qx) pela USB e pelo Bluetooth LE",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@tanstack/react-router": "~1.131.8",
+    "clsx": "^2.1.1",
+    "react": "~19.1.0",
+    "react-dom": "~19.1.0",
+    "tailwind-merge": "^2.5.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/typography": "0.5.10",
+    "@types/node": "^22.12.0",
+    "@types/react": "~19.1.0",
+    "@types/react-dom": "~19.1.0",
+    "@types/w3c-web-serial": "^1.0.9",
+    "@types/web-bluetooth": "^0.0.22",
+    "@vitejs/plugin-react": "^6.1.2",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.41",
+    "tailwindcss": "^3.4.17",
+    "tailwindcss-animate": "^1.0.7",
+    "typescript": "^5.9.0",
+    "vite": "^8.3.4",
+    "vitest": "^5.1.2"
+  }
+}
