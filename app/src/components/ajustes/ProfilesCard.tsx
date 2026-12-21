@@ -68,15 +68,15 @@ export function ProfilesCard({ robot, ajustes }: ProfilesCardProps) {
   };
 
   return (
-    <div className="aj-pilha">
-      <section className="aj-grupo" data-ocid="ajustes.profiles.panel">
-        <header className="aj-grupo-topo">
+    <div className="pn-pilha">
+      <section className="pn-grupo" data-ocid="ajustes.profiles.panel">
+        <header className="pn-grupo-topo">
           <h2>Perfis neste navegador</h2>
-          <span className="aj-grupo-conta">{profiles.length}</span>
+          <span className="pn-grupo-conta">{profiles.length}</span>
           <span className="flex-1" />
           <button
             type="button"
-            className="aj-link"
+            className="pn-link"
             onClick={() => fileRef.current?.click()}
             data-ocid="ajustes.profiles.upload_button"
           >
@@ -84,7 +84,7 @@ export function ProfilesCard({ robot, ajustes }: ProfilesCardProps) {
           </button>
           <button
             type="button"
-            className="aj-link"
+            className="pn-link"
             onClick={exportAll}
             disabled={profiles.length === 0}
             data-ocid="ajustes.profiles.export_button"
@@ -102,7 +102,7 @@ export function ProfilesCard({ robot, ajustes }: ProfilesCardProps) {
           />
         </header>
 
-        <div className="aj-painel">
+        <div className="pn-painel">
           <form
             className="aj-guardar"
             onSubmit={keep}
@@ -111,7 +111,7 @@ export function ProfilesCard({ robot, ajustes }: ProfilesCardProps) {
             <label htmlFor="aj-perfil-nome" className="rot">
               Guardar os valores atuais como
             </label>
-            <div className="aj-campo-linha">
+            <div className="pn-campo-linha">
               <input
                 id="aj-perfil-nome"
                 type="text"
@@ -119,12 +119,12 @@ export function ProfilesCard({ robot, ajustes }: ProfilesCardProps) {
                 placeholder="ex.: pista lisa, bateria cheia"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="aj-campo"
+                className="pn-campo"
                 data-ocid="ajustes.profiles.input"
               />
               <button
                 type="submit"
-                className="aj-btn"
+                className="pn-btn"
                 data-ocid="ajustes.profiles.confirm_button"
               >
                 Guardar
@@ -133,7 +133,7 @@ export function ProfilesCard({ robot, ajustes }: ProfilesCardProps) {
           </form>
 
           {profiles.length === 0 ? (
-            <p className="aj-vazio aj-vazio-painel">
+            <p className="pn-vazio pn-vazio-painel">
               Nenhum perfil guardado. Um perfil é um conjunto de parâmetros com
               nome, para voltar a ele depois ou passar para outro computador.
             </p>
@@ -171,7 +171,7 @@ export function ProfilesCard({ robot, ajustes }: ProfilesCardProps) {
                     </div>
                     <button
                       type="button"
-                      className="aj-btn"
+                      className="pn-btn"
                       onClick={() => send(profile)}
                       disabled={diff === 0}
                       data-ocid={`ajustes.profiles.send_button.${i + 1}`}
@@ -180,7 +180,7 @@ export function ProfilesCard({ robot, ajustes }: ProfilesCardProps) {
                     </button>
                     <button
                       type="button"
-                      className="aj-link aj-link-perigo"
+                      className="pn-link pn-link-perigo"
                       onClick={() => remove(profile)}
                       aria-label={`Apagar o perfil ${profile.name}`}
                       data-ocid={`ajustes.profiles.delete_button.${i + 1}`}
@@ -195,22 +195,22 @@ export function ProfilesCard({ robot, ajustes }: ProfilesCardProps) {
         </div>
       </section>
 
-      <section className="aj-grupo">
-        <header className="aj-grupo-topo">
+      <section className="pn-grupo">
+        <header className="pn-grupo-topo">
           <h2>Valores de fábrica</h2>
         </header>
-        <div className="aj-painel aj-painel-perigo">
-          <p className="aj-painel-texto">
+        <div className="pn-painel pn-painel-perigo">
+          <p className="pn-painel-texto">
             Volta todos os parâmetros ao padrão do firmware. Os valores atuais
             se perdem se não estiverem num perfil.
           </p>
-          <footer className="aj-rodape">
+          <footer className="pn-rodape">
             <span>
               Manda <code>padrao</code> ao robô. Não grava sozinho.
             </span>
             <button
               type="button"
-              className="aj-btn aj-btn-perigo"
+              className="pn-btn pn-btn-perigo"
               onClick={() => void ajustes.factory()}
               data-ocid="ajustes.factory_button"
             >

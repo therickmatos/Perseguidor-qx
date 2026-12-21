@@ -1,0 +1,502 @@
+/*
+ * Painel de instrumento: o vocabulário comum das telas do robô (Ajustes,
+ * Sensores, Partida, Testes).
+ *
+ * - Página: `.pn` (até 860px, container das consultas de largura) com
+ *   `.pn-topo` (h1 + uma linha de apoio).
+ * - Leituras: `.pn-leituras` > `.pn-leitura` (rótulo mono em caixa alta,
+ *   valor mono, linha de apoio), células separadas por 1px de linha.
+ * - Grupo: `.pn-grupo-topo` (número mono "01" + título fora do painel +
+ *   contagem/estado à direita) e `.pn-painel` com `.pn-rodape` (nota à
+ *   esquerda, ação à direita).
+ * - Cor só para estado: âmbar = atenção/não gravado, verde = ok,
+ *   vermelho = perigo/recusado; azul = ação.
+ */
+.pn {
+  --pn-linha: oklch(var(--linha));
+  --pn-painel: oklch(var(--painel));
+  --pn-fraco: oklch(var(--fraco));
+  --pn-texto: oklch(var(--texto));
+  --pn-mono: var(--font-mono), ui-monospace, monospace;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding-bottom: 28px;
+  container-type: inline-size;
+}
+.pn h1,
+.pn h2,
+.pn p,
+.pn ul,
+.pn ol,
+.pn dl,
+.pn dd,
+.pn pre {
+  margin: 0;
+}
+.pn ul,
+.pn ol {
+  list-style: none;
+  padding: 0;
+}
+.pn .pn-tom-alerta {
+  color: oklch(var(--alerta-txt));
+}
+.pn .pn-tom-perigo {
+  color: oklch(var(--perigo-txt));
+}
+.pn .pn-tom-ok {
+  color: oklch(var(--ok-txt));
+}
+
+/* ---------- topo ---------- */
+.pn-topo {
+  padding: 4px 0 16px;
+}
+.pn-topo h1 {
+  font-size: 26px;
+  font-weight: 580;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.pn-topo p {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--pn-fraco);
+  text-wrap: pretty;
+}
+.pn-topo b {
+  color: oklch(var(--texto-2));
+  font-weight: 600;
+}
+
+/* ---------- leituras ---------- */
+.pn-leituras {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 1px;
+  background: var(--pn-linha);
+  border: 1px solid var(--pn-linha);
+  border-radius: 12px;
+  overflow: hidden;
+}
+/* dentro de um painel: sem moldura própria, só a linha de cima */
+.pn-leituras-embutida {
+  border: 0;
+  border-top: 1px solid var(--pn-linha);
+  border-radius: 0;
+}
+.pn-leitura {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 13px 16px 14px;
+  background: var(--pn-painel);
+}
+.pn-leitura-val {
+  margin: 7px 0 4px;
+  font: 500 20px/1.15 var(--pn-mono);
+  letter-spacing: -0.02em;
+  color: var(--pn-texto);
+  overflow-wrap: anywhere;
+}
+.pn-leitura-val small {
+  margin-left: 4px;
+  font-size: 13px;
+  color: var(--pn-fraco);
+}
+.pn-leitura-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--pn-fraco);
+}
+.pn-leitura-sub .ponto-robo {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+}
+/* rótulo com a letra do firmware à direita (L, X, E, D) */
+.pn-leitura .rot {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.pn-leitura .rot b {
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.pn-aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 10px !important;
+  padding: 10px 12px;
+  border: 1px solid var(--alerta-borda);
+  border-radius: 10px;
+  background: var(--alerta-fundo);
+  font-size: 13px;
+  line-height: 1.45;
+  color: oklch(var(--texto-2));
+}
+.pn-aviso svg {
+  flex: none;
+  margin-top: 1px;
+  color: oklch(var(--alerta-txt));
+}
+.pn-aviso b {
+  color: oklch(var(--alerta-txt));
+  font-weight: 600;
+}
+.pn-aviso-perigo {
+  border-color: var(--perigo-borda);
+  background: var(--perigo-fundo);
+}
+.pn-aviso-perigo svg {
+  color: oklch(var(--perigo-txt));
+}
+
+/* ---------- botões e campos ---------- */
+.pn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 13px;
+  border: 1px solid oklch(var(--borda));
+  border-radius: 8px;
+  background: oklch(var(--campo));
+  color: var(--pn-texto);
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.pn-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.pn-btn-primario {
+  background: oklch(var(--primario));
+  border-color: oklch(var(--primario));
+  color: oklch(var(--primario-txt));
+  font-weight: 650;
+}
+.pn-btn-perigo {
+  background: transparent;
+  border-color: var(--perigo-borda);
+  color: oklch(var(--perigo-txt));
+}
+.pn-link {
+  height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: oklch(var(--primario-claro));
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pn-link:disabled {
+  color: var(--pn-fraco);
+  opacity: 0.6;
+  cursor: default;
+}
+.pn-link-perigo {
+  color: oklch(var(--perigo-txt));
+}
+.pn-campo {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid oklch(var(--borda));
+  border-radius: 8px;
+  background: oklch(var(--fundo));
+  color: var(--pn-texto);
+  font-size: 14px;
+  transition: border-color 0.15s;
+}
+.pn-campo:focus {
+  outline: none;
+  border-color: oklch(var(--primario));
+}
+.pn-campo[aria-invalid="true"] {
+  border-color: oklch(var(--alerta));
+}
+.pn-campo-num {
+  flex: none;
+  width: 100%;
+  max-width: 220px;
+  font-family: var(--pn-mono);
+}
+.pn-campo-linha {
+  display: flex;
+  gap: 8px;
+}
+@media (hover: hover) {
+  .pn-btn:not(:disabled):hover {
+    background: oklch(var(--campo-hover));
+  }
+  .pn-btn-primario:not(:disabled):hover {
+    background: oklch(var(--primario-hover));
+    border-color: oklch(var(--primario-hover));
+  }
+  .pn-btn-perigo:not(:disabled):hover,
+  .pn-link-perigo:not(:disabled):hover {
+    background: var(--perigo-fundo);
+  }
+  .pn-link:not(:disabled):hover {
+    background: oklch(var(--campo));
+  }
+}
+
+/* ---------- grupos e painéis ---------- */
+.pn-pilha {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding-top: 18px;
+}
+.pn-grupo-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  min-height: 30px;
+  margin-bottom: 8px;
+}
+.pn-grupo-topo h2 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--pn-texto);
+}
+.pn-grupo-num,
+.pn-grupo-conta {
+  font: 500 11px var(--pn-mono);
+  color: var(--pn-fraco);
+}
+.pn-grupo-num {
+  width: 20px;
+}
+.pn-grupo-mudou,
+.pn-grupo-ok,
+.pn-grupo-perigo {
+  font: 500 11.5px var(--pn-mono);
+  color: oklch(var(--alerta-txt));
+}
+.pn-grupo-ok {
+  color: oklch(var(--ok-txt));
+}
+.pn-grupo-perigo {
+  color: oklch(var(--perigo-txt));
+}
+.pn-grupo-acoes {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: -8px;
+}
+.pn-espaco {
+  flex: 1;
+}
+/* "● ao vivo" no topo do grupo */
+.pn-vivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 600 11px var(--pn-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: oklch(var(--perigo-txt));
+}
+.pn-painel {
+  border: 1px solid var(--pn-linha);
+  border-radius: 12px;
+  background: var(--pn-painel);
+  overflow: hidden;
+}
+.pn-painel-perigo {
+  border-color: var(--perigo-borda);
+}
+.pn-painel-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 16px;
+}
+.pn-painel-texto {
+  padding: 14px 16px 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: oklch(var(--texto-2));
+  text-wrap: pretty;
+}
+.pn-painel-nota {
+  font: 12px var(--pn-mono);
+  color: var(--pn-fraco);
+}
+.pn-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 10px 12px 10px 16px;
+  border-top: 1px solid var(--pn-linha);
+  background: oklch(var(--console));
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--pn-fraco);
+}
+.pn-rodape > span {
+  flex: 1 1 220px;
+  text-wrap: pretty;
+}
+.pn-rodape-acoes {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.pn-rodape > button {
+  margin-left: auto;
+}
+.pn-vazio {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--pn-fraco);
+}
+.pn-vazio-painel {
+  padding: 16px;
+}
+/* etiqueta pequena: motivo do fim, nome do teste */
+.pn-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 7px;
+  border: 1px solid oklch(var(--borda));
+  border-radius: 5px;
+  font: 500 11px var(--pn-mono);
+  color: oklch(var(--texto-2));
+  white-space: nowrap;
+}
+
+/* ---------- medidas e listas ---------- */
+.pn-medidas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--pn-linha);
+}
+.pn-medidas > div {
+  padding: 12px 16px;
+}
+.pn-medidas > div + div {
+  border-left: 1px solid var(--pn-linha);
+}
+.pn-medidas dd {
+  margin-top: 6px;
+  font: 500 18px var(--pn-mono);
+  color: var(--pn-texto);
+}
+.pn-medida-novo {
+  color: oklch(var(--primario-claro));
+}
+.pn-avisos li {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: oklch(var(--texto-2));
+  text-wrap: pretty;
+}
+.pn-avisos li + li {
+  border-top: 1px solid var(--pn-linha);
+}
+.pn-avisos svg {
+  flex: none;
+  margin-top: 2px;
+  color: oklch(var(--alerta-txt));
+}
+
+/* tabela mono com linhas de 1px (calibração) */
+.pn-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font: 12.5px var(--pn-mono);
+  font-variant-numeric: tabular-nums;
+}
+.pn-tabela th,
+.pn-tabela td {
+  padding: 7px 16px;
+  text-align: right;
+}
+.pn-tabela :is(th, td):first-child {
+  text-align: left;
+}
+.pn-tabela thead th {
+  border-bottom: 1px solid var(--pn-linha);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pn-fraco);
+}
+.pn-tabela tbody tr + tr > * {
+  border-top: 1px solid var(--pn-linha);
+}
+.pn-tabela tbody th {
+  font-weight: 600;
+  color: var(--pn-texto);
+}
+.pn-tabela td {
+  color: oklch(var(--texto-2));
+}
+.pn-tabela .pn-tom-perigo :is(th, td) {
+  color: oklch(var(--perigo-txt));
+}
+
+/* ---------- toque ---------- */
+@media (pointer: coarse) {
+  .pn-btn {
+    height: 38px;
+  }
+}
+
+/* ---------- larguras ---------- */
+@container (max-width: 640px) {
+  .pn-leituras {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr 1fr;
+  }
+  .pn-leitura:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@container (max-width: 400px) {
+  .pn-topo h1 {
+    font-size: 23px;
+  }
+  .pn-leitura {
+    padding: 11px 12px 12px;
+  }
+  .pn-leitura-val {
+    font-size: 18px;
+  }
+  .pn-tabela th,
+  .pn-tabela td {
+    padding-inline: 10px;
+  }
+}

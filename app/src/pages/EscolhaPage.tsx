@@ -5,7 +5,7 @@ import {
   RobotCard,
 } from "@/components/escolha/RobotCard";
 import { IconX, Svg } from "@/components/shared/Icons";
-import logo from "@/assets/images/trifasicos.png";
+import logo from "@/assets/images/trifasicos.webp";
 import { ROBOT_LIST } from "@/lib/robots";
 import { recursosDoNavegador } from "@/robo/transporte";
 import type { RobotProfile } from "@/types";

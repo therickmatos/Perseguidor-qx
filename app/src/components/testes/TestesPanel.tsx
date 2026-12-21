@@ -1,6 +1,7 @@
 import { IconLock, IconWarning } from "@/components/shared/Icons";
 import { useToast } from "@/components/shared/Toast";
-import { Card, CardTitle } from "@/components/shared/primitives";
+import "@/components/shared/painel.css";
+import "./testes.css";
 import { useConexao } from "@/hooks/useConexao";
 import { cn } from "@/lib/utils";
 import type { Fluxo } from "@/robo/sessao";
@@ -73,7 +74,11 @@ export function TestesPanel({ robot }: { robot: RobotProfile }) {
 
     switch (test.id) {
       case "motores": {
-        setRunning({ id: test.id, text: "rodas girando · termina sozinho", stop: null });
+        setRunning({
+          id: test.id,
+          text: "rodas girando · termina sozinho",
+          stop: null,
+        });
         // sem linha de fim: termina ~1,9 s depois da última roda (silêncio)
         sessao
           .comando("motores", {
@@ -114,7 +119,11 @@ export function TestesPanel({ robot }: { robot: RobotProfile }) {
         fluxo.current = f;
         setRunning({
           id: test.id,
-          text: isEdf ? "EDF ligada, 15 s" : test.id === "ir" ? "esperando quadros" : "lendo",
+          text: isEdf
+            ? "EDF ligada, 15 s"
+            : test.id === "ir"
+              ? "esperando quadros"
+              : "lendo",
           stop: () => f.parar(),
         });
         f.fim
@@ -136,116 +145,110 @@ export function TestesPanel({ robot }: { robot: RobotProfile }) {
 
   return (
     <>
-      <Card data-ocid="testes.card">
-        <CardTitle>Testes</CardTitle>
-        <div className="atencao mt-3">
-          <IconWarning size={18} className="mt-px flex-none text-alerta" />
-          <div>
-            Com o robô parado, em “esperando” ou “pronto”. <b>Segure o robô</b>{" "}
-            antes de girar as rodas ou ligar a {robot.words.fan}.
-          </div>
-        </div>
-
-        <button
-          type="button"
-          role="switch"
-          aria-checked={lock}
-          onClick={() => setLock((v) => !v)}
-          className={cn(
-            "mt-2.5 flex w-full cursor-pointer items-center gap-3 rounded-xl border p-3 text-left text-texto transition-colors duration-200",
-            lock
-              ? "border-perigo-borda bg-perigo-fundo"
-              : "border-borda bg-campo",
-          )}
-          data-ocid="testes.trava.switch"
-        >
-          <span className="min-w-0 flex-1">
-            <span className="block text-[14.5px] font-semibold">
-              Trava de segurança
-            </span>
-            <span className="mt-0.5 block text-[12.5px] leading-[1.4] text-fraco">
-              {lockText}
-            </span>
+      <div className="pn" data-ocid="testes.page">
+        <header className="pn-topo">
+          <h1>Testes</h1>
+          <p>Com o robô parado, em “esperando” ou “pronto”.</p>
+        </header>
+        <p className="pn-aviso" role="note">
+          <IconWarning size={16} />
+          <span>
+            <b>Segure o robô</b> antes de girar as rodas ou ligar a{" "}
+            {robot.words.fan}.
           </span>
-          <span
-            className={cn(
-              "relative h-7 w-[46px] flex-none rounded-full transition-colors duration-200",
-              lock ? "bg-perigo" : "bg-borda-forte",
-            )}
-          >
-            <span
-              className={cn(
-                "absolute top-[3px] left-[3px] h-[22px] w-[22px] rounded-full bg-parar-txt shadow-[0_1px_3px_rgb(0_0_0/0.25)] transition-transform duration-200",
-                lock && "translate-x-[18px]",
-              )}
-            />
-          </span>
-        </button>
+        </p>
 
-        <div className="mt-3 grid grid-cols-2 gap-2" data-ocid="testes.list">
-          {robot.tests.map((test, i) => {
-            const active = running?.id === test.id;
-            const locked = test.danger && !lock;
-            return (
+        <div className="pn-pilha">
+          <section aria-labelledby="ts-testes" data-ocid="testes.card">
+            <div className="pn-grupo-topo">
+              <span className="pn-grupo-num">01</span>
+              <h2 id="ts-testes">Testes do robô</h2>
+              <span className="pn-grupo-conta">{robot.tests.length}</span>
+            </div>
+            <div className="pn-painel">
               <button
-                key={test.id}
                 type="button"
-                onClick={() => void press(test)}
-                aria-disabled={locked}
-                className={cn(
-                  "flex min-h-[84px] min-w-0 cursor-pointer flex-col items-start gap-1 rounded-[14px] border p-3 text-left text-texto transition-colors duration-150",
-                  active
-                    ? "border-perigo bg-perigo-fundo"
-                    : test.danger
-                      ? "border-perigo-borda bg-perigo-fundo"
-                      : "border-borda bg-campo hover:bg-campo-hover",
-                  locked && "opacity-[0.55]",
-                )}
-                data-ocid={`testes.item.${i + 1}`}
+                role="switch"
+                aria-checked={lock}
+                onClick={() => setLock((v) => !v)}
+                className="ts-trava"
+                data-ocid="testes.trava.switch"
               >
-                <span
-                  className={cn(
-                    "flex items-center gap-[7px] text-[14.5px] font-semibold",
-                    test.danger ? "text-perigo-txt" : "text-texto",
-                  )}
-                >
-                  {locked && (
-                    <IconLock
-                      size={14}
-                      strokeWidth={2.2}
-                      className="flex-none"
-                    />
-                  )}
-                  {test.label}
-                  {active && (
-                    <span className="h-2 w-2 flex-none rounded-full bg-perigo" />
-                  )}
+                <span className="ts-icone">
+                  <IconLock size={15} strokeWidth={2.2} />
                 </span>
-                <span className="text-pretty text-[12px] leading-[1.35] text-fraco">
-                  {testDescription(robot, test)}
+                <span>
+                  <span className="ts-nome">Trava de segurança</span>
+                  <span className="ts-desc">{lockText}</span>
                 </span>
+                <span className="ts-chave" aria-hidden="true" />
               </button>
-            );
-          })}
-        </div>
-      </Card>
 
-      <Card data-ocid="testes.saida.card">
-        <div className="flex items-center justify-between gap-2.5">
-          <CardTitle>Saída</CardTitle>
-          <span className="text-[12px] text-fraco">{outputName}</span>
+              <ul className="ts-lista" data-ocid="testes.list">
+                {robot.tests.map((test, i) => {
+                  const active = running?.id === test.id;
+                  const locked = test.danger && !lock;
+                  return (
+                    <li key={test.id}>
+                      <button
+                        type="button"
+                        onClick={() => void press(test)}
+                        aria-disabled={locked}
+                        className={cn(
+                          "ts-teste",
+                          test.danger && !locked && "ts-perigo",
+                          active && "ts-rodando",
+                        )}
+                        data-ocid={`testes.item.${i + 1}`}
+                      >
+                        <span className="ts-icone" aria-hidden="true">
+                          {locked ? (
+                            <IconLock size={14} strokeWidth={2.2} />
+                          ) : active ? (
+                            <span className="ponto ponto-vivo" />
+                          ) : (
+                            String(i + 1).padStart(2, "0")
+                          )}
+                        </span>
+                        <span>
+                          <span className="ts-nome">{test.label}</span>
+                          <span className="ts-desc">
+                            {testDescription(robot, test)}
+                          </span>
+                        </span>
+                        <span className="ts-estado">
+                          {active ? "rodando" : locked ? "travado" : "rodar"}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </section>
+
+          <section aria-labelledby="ts-saida" data-ocid="testes.saida.card">
+            <div className="pn-grupo-topo">
+              <span className="pn-grupo-num">02</span>
+              <h2 id="ts-saida">Saída</h2>
+              <span className="pn-espaco" />
+              {outputName && <span className="pn-etiqueta">{outputName}</span>}
+            </div>
+            <div className="pn-painel">
+              <pre
+                role="log"
+                className={cn(
+                  "ts-saida",
+                  outputId === null && "ts-saida-vazia",
+                )}
+                data-ocid="testes.saida.panel"
+              >
+                {outputId === null ? "Escolha um teste." : lines.join("\n")}
+              </pre>
+            </div>
+          </section>
         </div>
-        <pre
-          role="log"
-          className={cn(
-            "saida-console mt-2.5 mb-0 min-h-[72px] leading-[1.5]",
-            outputId === null && "text-fraco",
-          )}
-          data-ocid="testes.saida.panel"
-        >
-          {outputId === null ? "Escolha um teste." : lines.join("\n")}
-        </pre>
-      </Card>
+      </div>
 
       {running && <StopBar text={running.text} onStop={stop} />}
     </>

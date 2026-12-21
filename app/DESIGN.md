@@ -73,12 +73,18 @@ Cartões padding 16 (18 nos de robô), gap 12 entre cartões e 8 entre blocos/bo
 - Bloco: `.bloco` > `.rot` + `.bloco-val` + `.bloco-sub`; variante `.bloco-ok`. Grades de 2 ou 3 colunas, gap 8.
 - Botões: `.btn` (44px, radius 12, campo + borda) · `.btn-primario` · `.btn-perigo` (contorno) · `.btn-texto` / `.btn-texto-perigo` (38px) · `.btn-indisponivel` (tracejado) · `.btn-pequeno` · `.btn-largo` · `.btn-pendente` · `.btn-parar` (56px, 800, tracking 0.14em).
 - Campos: `.campo-input` (+`.campo-mono`, `.campo-select`), `.prompt` (terminal, "›" em primario-claro).
-- Ajustes (`components/ajustes/ajustes.css`, tudo com prefixo `.aj-`), no estilo de instrumento: rótulos mono em caixa alta, painéis de 1px, cor só para estado.
-  - Leituras: `.aj-leituras` (faixa de células separadas por 1px de linha; `.aj-tom-alerta/-perigo`).
-  - Barra: `.aj-barra` fixa no topo (abas `.aj-abas` + estado + Voltar ao gravado / Salvar); a borda fica âmbar com mudanças pendentes.
-  - Grupo: `.aj-grupo` (número mono "01" + título fora do painel) > `.aj-painel` > linhas; rodapé `.aj-rodape` (nota à esquerda, ação à direita).
-  - Parâmetro: `.aj-param` (grade nome/descrição · régua · valor; barra âmbar de 2px à esquerda quando mudou) com `.aj-marca-mudou/-ok/-falhou` e `.aj-gravado` (volta ao valor gravado).
+- Painel de instrumento (`components/shared/painel.css`, prefixo `.pn-`), usado em Ajustes, Sensores, Partida e Testes: rótulos mono em caixa alta, painéis de 1px, cor só para estado.
+  - Página: `.pn` (máx. 860px, container de consulta) com `.pn-topo` (h1 + uma frase) e `.pn-pilha` entre os grupos.
+  - Leituras: `.pn-leituras` > `.pn-leitura` (`.rot` + `.pn-leitura-val` + `.pn-leitura-sub`), células separadas por 1px de linha; `.pn-leituras-embutida` dentro de um painel; tons `.pn-tom-alerta/-perigo/-ok`.
+  - Grupo: `.pn-grupo-topo` (número mono "01" + h2 fora do painel + `.pn-grupo-conta`; `.pn-espaco` empurra estado ou ação para a direita: `.pn-grupo-ok/-mudou/-perigo`, `.pn-vivo`, `.pn-link`) > `.pn-painel` > linhas; rodapé `.pn-rodape` (nota à esquerda, `.pn-rodape-acoes` à direita).
+  - Controles: `.pn-btn` (+`-primario`, `-perigo`), `.pn-link` (+`-perigo`), `.pn-campo` (+`-num`); `.pn-aviso` (+`-perigo`), `.pn-etiqueta` (motivo, nome do teste), `.pn-tabela`, `.pn-vazio`.
+- Ajustes (`components/ajustes/ajustes.css`, prefixo `.aj-`, só o que é dos Ajustes):
+  - Barra: `.aj-barra` fixa no topo a partir de 768px (abas `.aj-abas` + `.aj-gravacao` com estado e Voltar ao gravado / Salvar); a borda fica âmbar com mudanças pendentes. No celular a barra rola com a página e, só com pendência, Voltar / Salvar ficam presos acima das abas inferiores.
+  - Parâmetro: `.aj-param` (grade nome/descrição · régua · valor; barra âmbar de 2px à esquerda quando mudou) com `.aj-marca-mudou/-ok/-falhou` e `.aj-gravado` (volta ao valor gravado). Segurar − / + repete o passo (400 ms, depois acelera até 40 ms).
   - Régua: `.aj-regua`, um range com cursor retangular, marcas a cada 10% e entalhe âmbar no valor gravado. Os gradientes de cantos duros são só o preenchimento da faixa e as marcas, não decoração. Em tela de toque a régua só mostra; o valor muda por − / + ou tocando no número.
+- Sensores (`sensores.css`, `.sn-`): barras verticais por sensor com linhas a 25% (`.sn-barras`), desenho da barra, régua de erro −/+ com cursor de fader (`.sn-erro`), grade de 16 canais crus com os que variam em verde (`.sn-canais`).
+- Partida (`partida.css`, `.pt-`): número grande "Andou" (`.pt-andou`), grade de medidas com linhas de 1px (`.pt-medidas`), gráfico de erro e PWM desenhado na largura real, histórico em linhas com barra de duração relativa à mais longa (`.pt-tentativa`, a mais nova em azul).
+- Testes (`testes.css`, `.ts-`): lista em linhas com ícone · nome/descrição · estado (`.ts-teste`); a trava de segurança é uma linha com interruptor (`.ts-chave`), e o teste rodando ganha fundo de perigo e barra à esquerda (`.ts-rodando`); saída em `.ts-saida`.
 - Pílulas: `.selo` (28px, `.selo-ok`, `.selo-primario`); `.chip` (34px mono, `.chip-ativo`); `.interruptor` 46×28 (`aria-checked`).
 - Avisos: `.atencao` (âmbar), `.aviso-perigo`, `.nota` (campo, radius 14), `.toast-rl` (fundo texto, texto fundo, radius 14).
 - Estado: `.ponto` + `.ponto-ok` (pulso verde) / `.ponto-meio` (pisca âmbar) / `.ponto-erro` / `.ponto-vivo`.
@@ -94,7 +100,7 @@ Cartões padding 16 (18 nos de robô), gap 12 entre cartões e 8 entre blocos/bo
 
 - Textos exatos do design, em pt-BR; nada de gradientes, sombras de cartão ou cores fora dos tokens.
 - Sem alternador de tema e sem variantes `dark:` — os tokens já trocam com o sistema.
-- Fontes locais em `/assets/fonts/` (Archivo.woff2, JetBrainsMono.woff2); desenhos em `/assets/images/` (saturn.svg, dreamcast.svg, qx.svg, icone.svg).
+- Fontes locais em `/assets/fonts/` (Archivo.woff2, JetBrainsMono.woff2); fotos dos robôs e logo em WebP em `src/assets/images/` (saturn, dreamcast, qx, trifasicos; ~250 KB no total) e o ícone em SVG.
 
 ## Signature Detail
 

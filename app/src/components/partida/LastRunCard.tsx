@@ -1,12 +1,34 @@
 import {
-  Card,
-  CardTitle,
-  Hint,
-  MicroLabel,
-  Tile,
-} from "@/components/shared/primitives";
-import { RUN_KEYS, formatNumber, summaryValue } from "@/lib/robots";
+  RUN_KEYS,
+  formatDateTime,
+  formatNumber,
+  summaryValue,
+} from "@/lib/robots";
+import { cn } from "@/lib/utils";
 import type { RobotProfile, Run } from "@/types";
+import type { ReactNode } from "react";
+
+function Medida({
+  label,
+  value,
+  sub,
+  tone,
+}: {
+  label: string;
+  value: ReactNode;
+  sub?: ReactNode;
+  tone?: "ok" | "perigo";
+}) {
+  return (
+    <div className="pn-leitura">
+      <span className="rot">{label}</span>
+      <span className={cn("pn-leitura-val", tone && `pn-tom-${tone}`)}>
+        {value}
+      </span>
+      {sub && <span className="pn-leitura-sub">{sub}</span>}
+    </div>
+  );
+}
 
 interface LastRunCardProps {
   robot: RobotProfile;
@@ -18,7 +40,7 @@ interface LastRunCardProps {
   onReadLog: () => void;
 }
 
-/** Cartão "Última partida": resumo da partida mais nova e os botões de leitura. */
+/** "Última partida": quanto andou, as medidas do resumo e os botões de leitura. */
 export function LastRunCard({
   robot,
   run,
@@ -33,141 +55,122 @@ export function LastRunCard({
   const factor = run ? summaryValue(run.summary, RUN_KEYS.factor) : null;
 
   return (
-    <Card data-ocid="partida.last.card">
-      <div className="flex items-center justify-between gap-2.5">
-        <CardTitle>Última {word}</CardTitle>
+    <section aria-labelledby="pt-ultima" data-ocid="partida.last.card">
+      <div className="pn-grupo-topo">
+        <span className="pn-grupo-num">01</span>
+        <h2 id="pt-ultima">Última {word}</h2>
+        <span className="pn-espaco" />
         {run && (
-          <span
-            className="whitespace-nowrap rounded-full border border-borda bg-campo px-2.5 py-1 text-xs text-texto-2"
-            data-ocid="partida.last.end_reason"
-          >
+          <span className="pn-etiqueta" data-ocid="partida.last.end_reason">
             {run.endReason}
           </span>
         )}
       </div>
 
-      {run ? (
-        <>
-          <div className="mt-4 flex items-end justify-between gap-3 border-b border-linha pb-4">
-            <div>
-              <MicroLabel>Andou</MicroLabel>
-              <div className="mt-1.5 flex items-baseline gap-1.5">
-                <span className="num-grande" data-ocid="partida.last.duration">
-                  {formatNumber(run.durationSeconds, 1)}
-                </span>
-                <span className="text-[17px] text-fraco">s</span>
+      <div className="pn-painel">
+        {run ? (
+          <>
+            <div className="pt-andou">
+              <div>
+                <span className="rot">Andou</span>
+                <div className="pt-andou-num">
+                  <span data-ocid="partida.last.duration">
+                    {formatNumber(run.durationSeconds, 1)}
+                  </span>
+                  <small>s</small>
+                </div>
               </div>
+              {robot.id === "saturn" ? (
+                <div className="pt-andou-lado">
+                  <b>{get(RUN_KEYS.lap)}</b>
+                  <span>volta (partida à chegada)</span>
+                </div>
+              ) : (
+                <div className="pt-andou-lado">
+                  <b>{get(RUN_KEYS.starts)}</b>
+                  <span>linhas de partida · {get(RUN_KEYS.laps)}</span>
+                </div>
+              )}
             </div>
-            {robot.id === "saturn" ? (
-              <div className="text-right">
-                <div className="font-mono text-2xl leading-none font-semibold">
-                  {get(RUN_KEYS.lap)}
-                </div>
-                <div className="mt-[5px] text-xs leading-[1.35] text-fraco">
-                  volta
-                  <br />
-                  (partida à chegada)
-                </div>
-              </div>
-            ) : (
-              <div className="text-right">
-                <div className="font-mono text-2xl leading-none font-semibold">
-                  {get(RUN_KEYS.starts)}
-                </div>
-                <div className="mt-[5px] text-xs leading-[1.35] text-fraco">
-                  linhas de partida
-                  <br />
-                  {get(RUN_KEYS.laps)}
-                </div>
-              </div>
-            )}
-          </div>
-          <div className="mt-3.5 grid grid-cols-2 gap-2">
-            <Tile
-              label="Curva · reta"
-              value={`${get(RUN_KEYS.curve)} · ${get(RUN_KEYS.straight)}`}
-              sub={`${robot.words.fan} ${get(RUN_KEYS.fan)}`}
-            />
-            <Tile
-              label="Em reta"
-              value={get(RUN_KEYS.inStraight)}
-              sub="do tempo"
-            />
-            <Tile
-              label="Erro máximo"
-              value={get(RUN_KEYS.maxError)}
-              sub={`de ${robot.errorRange}`}
-            />
-            <Tile
-              label="Sem linha"
-              value={get(RUN_KEYS.noLine)}
-              sub="no total"
-            />
-            {robot.features.sideMarks && (
-              <Tile
-                label="Marcas E / D · cruz"
-                value={summaryValue(run.summary, RUN_KEYS.marks) ?? "—"}
-                className="col-span-2"
+            <div className="pt-medidas">
+              <Medida
+                label="Curva · reta"
+                value={`${get(RUN_KEYS.curve)} · ${get(RUN_KEYS.straight)}`}
+                sub={`${robot.words.fan} ${get(RUN_KEYS.fan)}`}
               />
-            )}
-            <Tile label="Ciclo máximo" value={get(RUN_KEYS.maxCycle)} />
-            <Tile label="Atrasados">
-              <div className="mt-[5px] flex items-baseline gap-1.5">
-                <span
-                  className={
-                    late === "0"
-                      ? "font-mono text-[17px] font-semibold text-ok-txt"
-                      : "font-mono text-[17px] font-semibold text-perigo-txt"
-                  }
-                >
-                  {late}
-                </span>
-                <span className="text-xs text-fraco">ciclos</span>
-              </div>
-            </Tile>
-            {robot.features.battery && battery && (
-              <div className="bloco col-span-2 flex items-center justify-between gap-2.5">
-                <MicroLabel>Bateria</MicroLabel>
-                <div className="font-mono text-sm font-semibold">
-                  {battery}
-                  {factor && (
-                    <span className="text-xs font-normal text-fraco">
-                      {" "}
-                      · fator {factor}
-                    </span>
-                  )}
-                </div>
-              </div>
-            )}
-          </div>
-        </>
-      ) : (
-        <Hint className="mt-2.5" data-ocid="partida.last.empty_state">
-          Toque em “Ler resumo” depois de uma {word}. Quando o app está conectado no fim da{" "}
-          {word}, o resumo que o robô escreve chega sozinho.
-        </Hint>
-      )}
+              <Medida
+                label="Em reta"
+                value={get(RUN_KEYS.inStraight)}
+                sub="do tempo"
+              />
+              <Medida
+                label="Erro máximo"
+                value={get(RUN_KEYS.maxError)}
+                sub={`de ${robot.errorRange}`}
+              />
+              <Medida
+                label="Sem linha"
+                value={get(RUN_KEYS.noLine)}
+                sub="no total"
+              />
+              {robot.features.sideMarks && (
+                <Medida
+                  label="Marcas E / D · cruz"
+                  value={summaryValue(run.summary, RUN_KEYS.marks) ?? "—"}
+                />
+              )}
+              <Medida label="Ciclo máximo" value={get(RUN_KEYS.maxCycle)} />
+              <Medida
+                label="Atrasados"
+                value={late}
+                sub="ciclos"
+                tone={late === "0" ? "ok" : late === "—" ? undefined : "perigo"}
+              />
+              {robot.features.battery && battery && (
+                <Medida
+                  label="Bateria"
+                  value={battery}
+                  sub={factor ? `fator ${factor}` : undefined}
+                />
+              )}
+            </div>
+          </>
+        ) : (
+          <p className="pn-painel-texto" data-ocid="partida.last.empty_state">
+            Toque em “Ler resumo” depois de uma {word}. Quando o app está
+            conectado no fim da {word}, o resumo que o robô escreve chega
+            sozinho.
+          </p>
+        )}
 
-      <div className="mt-3 grid grid-cols-2 gap-2">
-        <button
-          type="button"
-          className="btn btn-primario"
-          disabled={reading !== null}
-          onClick={onReadSummary}
-          data-ocid="partida.read_summary.primary_button"
-        >
-          {reading === "res" ? "Lendo…" : "Ler resumo"}
-        </button>
-        <button
-          type="button"
-          className="btn"
-          disabled={reading !== null}
-          onClick={onReadLog}
-          data-ocid="partida.read_log.secondary_button"
-        >
-          {reading === "log" ? "Lendo…" : "Ler registro"}
-        </button>
+        <div className="pn-rodape">
+          <span>
+            {run
+              ? `Lida em ${formatDateTime(run.timestamp)}.`
+              : `Nenhuma ${word} lida ainda.`}
+          </span>
+          <div className="pn-rodape-acoes">
+            <button
+              type="button"
+              className="pn-btn"
+              disabled={reading !== null}
+              onClick={onReadLog}
+              data-ocid="partida.read_log.secondary_button"
+            >
+              {reading === "log" ? "Lendo…" : "Ler registro"}
+            </button>
+            <button
+              type="button"
+              className="pn-btn pn-btn-primario"
+              disabled={reading !== null}
+              onClick={onReadSummary}
+              data-ocid="partida.read_summary.primary_button"
+            >
+              {reading === "res" ? "Lendo…" : "Ler resumo"}
+            </button>
+          </div>
+        </div>
       </div>
-    </Card>
+    </section>
   );
 }

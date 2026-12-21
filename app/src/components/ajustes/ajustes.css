@@ -1,130 +1,17 @@
 /*
- * Ajustes: painel de instrumento.
- * Faixa de leituras, barra presa no topo (abas + gravação) e os parâmetros
- * em réguas com a faixa do firmware. Superfícies: fundo → painel → campo,
- * com linhas de 1px. Cor só para estado: âmbar = não gravado, verde = no
- * robô, vermelho = recusado; azul = ação e valor na régua.
+ * Ajustes: o que é só desta tela. O vocabulário comum (página, leituras,
+ * grupos, painéis, botões) está em components/shared/painel.css.
+ *
+ * Barra presa no topo (abas + gravação) e os parâmetros em réguas com a
+ * faixa do firmware. Âmbar = não gravado, verde = no robô, vermelho =
+ * recusado; azul = ação e valor na régua.
  */
 .aj {
-  --aj-linha: oklch(var(--linha));
-  --aj-painel: oklch(var(--painel));
-  --aj-fraco: oklch(var(--fraco));
-  --aj-texto: oklch(var(--texto));
-  --aj-mono: var(--font-mono), ui-monospace, monospace;
   /* meia largura do cursor da régua: alinha preenchimento e marcas */
   --aj-cursor: 5px;
-  width: 100%;
-  max-width: 860px;
-  margin: 0 auto;
-  padding-bottom: 28px;
-  container-type: inline-size;
-}
-.aj h1,
-.aj h2,
-.aj p,
-.aj ul,
-.aj dl,
-.aj dd {
-  margin: 0;
-}
-.aj ul {
-  list-style: none;
-  padding: 0;
-}
-.aj .aj-tom-alerta {
-  color: oklch(var(--alerta-txt));
-}
-.aj .aj-tom-perigo {
-  color: oklch(var(--perigo-txt));
 }
 
-/* ---------- topo ---------- */
-.aj-topo {
-  padding: 4px 0 16px;
-}
-.aj-topo h1 {
-  font-size: 26px;
-  font-weight: 580;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
-}
-.aj-topo p {
-  margin-top: 6px;
-  font-size: 13.5px;
-  color: var(--aj-fraco);
-  text-wrap: pretty;
-}
-.aj-topo b {
-  color: oklch(var(--texto-2));
-  font-weight: 600;
-}
-
-/* ---------- leituras do robô ---------- */
-.aj-leituras {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: 1px;
-  background: var(--aj-linha);
-  border: 1px solid var(--aj-linha);
-  border-radius: 12px;
-  overflow: hidden;
-}
-.aj-leitura {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: 13px 16px 14px;
-  background: var(--aj-painel);
-}
-.aj-leitura-val {
-  margin: 7px 0 4px;
-  font: 500 20px/1.15 var(--aj-mono);
-  letter-spacing: -0.02em;
-  color: var(--aj-texto);
-  overflow-wrap: anywhere;
-}
-.aj-leitura-sub {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  line-height: 1.35;
-  color: var(--aj-fraco);
-}
-.aj-leitura-sub .ponto-robo {
-  width: 7px;
-  height: 7px;
-  border-radius: 2px;
-}
-
-.aj-aviso {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-top: 10px !important;
-  padding: 10px 12px;
-  border: 1px solid var(--alerta-borda);
-  border-radius: 10px;
-  background: var(--alerta-fundo);
-  font-size: 13px;
-  line-height: 1.45;
-  color: oklch(var(--texto-2));
-}
-.aj-aviso svg {
-  flex: none;
-  margin-top: 1px;
-  color: oklch(var(--alerta-txt));
-}
-.aj-aviso-perigo {
-  border-color: var(--perigo-borda);
-  background: var(--perigo-fundo);
-}
-.aj-aviso-perigo svg {
-  color: oklch(var(--perigo-txt));
-}
-
-/* ---------- barra: abas, estado, Ler/Salvar ---------- */
+/* ---------- barra: abas, estado, Voltar/Salvar ---------- */
 .aj-barra {
   position: sticky;
   top: 0;
@@ -136,7 +23,7 @@
   margin-top: 22px;
   padding: 10px 0;
   background: oklch(var(--fundo));
-  border-bottom: 1px solid var(--aj-linha);
+  border-bottom: 1px solid var(--pn-linha);
   transition: border-color 0.2s;
 }
 .aj-barra-pendente {
@@ -146,9 +33,9 @@
   display: inline-flex;
   gap: 2px;
   padding: 3px;
-  border: 1px solid var(--aj-linha);
+  border: 1px solid var(--pn-linha);
   border-radius: 9px;
-  background: var(--aj-painel);
+  background: var(--pn-painel);
 }
 .aj-abas button {
   display: inline-flex;
@@ -159,7 +46,7 @@
   border: 0;
   border-radius: 6px;
   background: none;
-  color: var(--aj-fraco);
+  color: var(--pn-fraco);
   font-size: 13.5px;
   font-weight: 500;
   cursor: pointer;
@@ -169,18 +56,18 @@
 }
 .aj-abas button[aria-pressed="true"] {
   background: oklch(var(--campo-hover));
-  color: var(--aj-texto);
+  color: var(--pn-texto);
   box-shadow: inset 0 0 0 1px oklch(var(--borda));
 }
 .aj-abas-conta {
-  font: 500 11px var(--aj-mono);
-  color: var(--aj-fraco);
+  font: 500 11px var(--pn-mono);
+  color: var(--pn-fraco);
 }
 .aj-estado {
   flex: 1;
   min-width: 0;
   font-size: 12.5px;
-  color: var(--aj-fraco);
+  color: var(--pn-fraco);
 }
 .aj-estado > span {
   display: flex;
@@ -202,195 +89,22 @@
   border-radius: 50%;
   background: oklch(var(--alerta));
 }
+.aj-gravacao {
+  display: flex;
+  flex: 1 1 320px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  min-width: 0;
+}
 .aj-acoes {
   display: flex;
   gap: 8px;
 }
-
-/* ---------- botões e campos ---------- */
-.aj-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 34px;
-  padding: 0 13px;
-  border: 1px solid oklch(var(--borda));
-  border-radius: 8px;
-  background: oklch(var(--campo));
-  color: var(--aj-texto);
-  font-size: 13px;
-  font-weight: 550;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color 0.15s,
-    border-color 0.15s;
-}
-.aj-btn:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-.aj-btn-primario {
-  background: oklch(var(--primario));
-  border-color: oklch(var(--primario));
-  color: oklch(var(--primario-txt));
-  font-weight: 650;
-}
-.aj-btn-perigo {
-  background: transparent;
-  border-color: var(--perigo-borda);
-  color: oklch(var(--perigo-txt));
-}
-.aj-link {
-  height: 30px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 6px;
-  background: none;
-  color: oklch(var(--primario-claro));
-  font-size: 13px;
-  font-weight: 550;
-  cursor: pointer;
-}
-.aj-link:disabled {
-  color: var(--aj-fraco);
-  opacity: 0.6;
-  cursor: default;
-}
-.aj-link-perigo {
-  color: oklch(var(--perigo-txt));
-}
-.aj-campo {
-  flex: 1;
-  min-width: 0;
-  height: 36px;
-  padding: 0 12px;
-  border: 1px solid oklch(var(--borda));
-  border-radius: 8px;
-  background: oklch(var(--fundo));
-  color: var(--aj-texto);
-  font-size: 14px;
-  transition: border-color 0.15s;
-}
-.aj-campo:focus {
-  outline: none;
-  border-color: oklch(var(--primario));
-}
-.aj-campo[aria-invalid="true"] {
-  border-color: oklch(var(--alerta));
-}
-.aj-campo-num {
-  flex: none;
-  width: 100%;
-  max-width: 220px;
-  font-family: var(--aj-mono);
-}
 @media (hover: hover) {
   .aj-abas button:not([aria-pressed="true"]):hover {
-    color: var(--aj-texto);
+    color: var(--pn-texto);
   }
-  .aj-btn:not(:disabled):hover {
-    background: oklch(var(--campo-hover));
-  }
-  .aj-btn-primario:not(:disabled):hover {
-    background: oklch(var(--primario-hover));
-    border-color: oklch(var(--primario-hover));
-  }
-  .aj-btn-perigo:not(:disabled):hover,
-  .aj-link-perigo:not(:disabled):hover {
-    background: var(--perigo-fundo);
-  }
-  .aj-link:not(:disabled):hover {
-    background: oklch(var(--campo));
-  }
-}
-
-/* ---------- grupos e painéis ---------- */
-.aj-parametros,
-.aj-pilha {
-  display: flex;
-  flex-direction: column;
-  gap: 26px;
-  padding-top: 18px;
-}
-.aj-grupo-topo {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  min-height: 30px;
-  margin-bottom: 8px;
-}
-.aj-grupo-topo h2 {
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  color: var(--aj-texto);
-}
-.aj-grupo-num,
-.aj-grupo-conta {
-  font: 500 11px var(--aj-mono);
-  color: var(--aj-fraco);
-}
-.aj-grupo-num {
-  width: 20px;
-}
-.aj-grupo-mudou,
-.aj-grupo-ok {
-  font: 500 11.5px var(--aj-mono);
-  color: oklch(var(--alerta-txt));
-}
-.aj-grupo-ok {
-  color: oklch(var(--ok-txt));
-}
-.aj-painel {
-  border: 1px solid var(--aj-linha);
-  border-radius: 12px;
-  background: var(--aj-painel);
-  overflow: hidden;
-}
-.aj-painel-perigo {
-  border-color: var(--perigo-borda);
-}
-.aj-painel-corpo {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 14px 16px 16px;
-}
-.aj-painel-texto {
-  padding: 14px 16px 16px;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: oklch(var(--texto-2));
-  text-wrap: pretty;
-}
-.aj-painel-nota {
-  font: 12px var(--aj-mono);
-  color: var(--aj-fraco);
-}
-.aj-rodape {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  padding: 10px 12px 10px 16px;
-  border-top: 1px solid var(--aj-linha);
-  background: oklch(var(--console));
-  font-size: 12.5px;
-  line-height: 1.4;
-  color: var(--aj-fraco);
-}
-.aj-rodape > button {
-  margin-left: auto;
-}
-.aj-vazio {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--aj-fraco);
-}
-.aj-vazio-painel {
-  padding: 16px;
 }
 
 /* ---------- busca ---------- */
@@ -404,12 +118,12 @@
   min-width: 0;
   height: 36px;
   padding: 0 12px 0 34px;
-  border: 1px solid var(--aj-linha);
+  border: 1px solid var(--pn-linha);
   border-radius: 8px;
-  background: var(--aj-painel)
+  background: var(--pn-painel)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238a94a6' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E")
     no-repeat 11px 50%;
-  color: var(--aj-texto);
+  color: var(--pn-texto);
   font-size: 13.5px;
 }
 .aj-busca input:focus {
@@ -420,8 +134,8 @@
   filter: grayscale(1);
 }
 .aj-busca-conta {
-  font: 500 11.5px var(--aj-mono);
-  color: var(--aj-fraco);
+  font: 500 11.5px var(--pn-mono);
+  color: var(--pn-fraco);
   white-space: nowrap;
 }
 
@@ -436,7 +150,7 @@
   padding: 14px 16px;
 }
 .aj-param + .aj-param {
-  border-top: 1px solid var(--aj-linha);
+  border-top: 1px solid var(--pn-linha);
 }
 .aj-param-mudou::before {
   content: "";
@@ -457,14 +171,14 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 8px;
-  font: 600 14px/1.3 var(--aj-mono);
-  color: var(--aj-texto);
+  font: 600 14px/1.3 var(--pn-mono);
+  color: var(--pn-texto);
 }
 .aj-param-desc {
   margin-top: 4px !important;
   font-size: 12.5px;
   line-height: 1.45;
-  color: var(--aj-fraco);
+  color: var(--pn-fraco);
   text-wrap: pretty;
 }
 .aj-marca,
@@ -475,7 +189,7 @@
   height: 19px;
   padding: 0 6px;
   border-radius: 4px;
-  font: 500 10.5px var(--aj-mono);
+  font: 500 10.5px var(--pn-mono);
 }
 .aj-marca-mudou {
   background: var(--alerta-fundo);
@@ -492,13 +206,13 @@
 .aj-gravado {
   border: 1px dashed oklch(var(--borda-forte));
   background: none;
-  color: var(--aj-fraco);
+  color: var(--pn-fraco);
   cursor: pointer;
 }
 @media (hover: hover) {
   .aj-gravado:hover {
     border-style: solid;
-    color: var(--aj-texto);
+    color: var(--pn-texto);
   }
 }
 
@@ -571,9 +285,9 @@
   margin-top: -6px;
   border: 0;
   border-radius: 3px;
-  background: var(--aj-texto);
+  background: var(--pn-texto);
   box-shadow:
-    0 0 0 2px var(--aj-painel),
+    0 0 0 2px var(--pn-painel),
     0 1px 3px oklch(0 0 0 / 0.5);
 }
 .aj-regua input::-moz-range-thumb {
@@ -581,9 +295,9 @@
   height: 16px;
   border: 0;
   border-radius: 3px;
-  background: var(--aj-texto);
+  background: var(--pn-texto);
   box-shadow:
-    0 0 0 2px var(--aj-painel),
+    0 0 0 2px var(--pn-painel),
     0 1px 3px oklch(0 0 0 / 0.5);
 }
 .aj-regua input:focus {
@@ -591,12 +305,12 @@
 }
 .aj-regua input:focus-visible::-webkit-slider-thumb {
   box-shadow:
-    0 0 0 2px var(--aj-painel),
+    0 0 0 2px var(--pn-painel),
     0 0 0 4px oklch(var(--primario));
 }
 .aj-regua input:focus-visible::-moz-range-thumb {
   box-shadow:
-    0 0 0 2px var(--aj-painel),
+    0 0 0 2px var(--pn-painel),
     0 0 0 4px oklch(var(--primario));
 }
 .aj-regua-gravado {
@@ -615,8 +329,8 @@
   display: flex;
   justify-content: space-between;
   padding: 0 1px;
-  font: 500 10px var(--aj-mono);
-  color: var(--aj-fraco);
+  font: 500 10px var(--pn-mono);
+  color: var(--pn-fraco);
   opacity: 0.75;
 }
 
@@ -640,6 +354,12 @@
   font-size: 17px;
   cursor: pointer;
 }
+.aj-valor > button:not(.aj-valor-num) {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
 .aj-valor > button:disabled {
   opacity: 0.3;
   cursor: default;
@@ -654,8 +374,8 @@
   border: 0;
   border-inline: 1px solid oklch(var(--borda));
   background: oklch(var(--fundo));
-  color: var(--aj-texto);
-  font: 500 13.5px var(--aj-mono);
+  color: var(--pn-texto);
+  font: 500 13.5px var(--pn-mono);
   text-align: center;
   cursor: text;
 }
@@ -675,7 +395,7 @@ input.aj-valor-num:focus {
 @media (hover: hover) {
   .aj-valor > button:not(:disabled):not(.aj-valor-num):hover {
     background: oklch(var(--campo-hover));
-    color: var(--aj-texto);
+    color: var(--pn-texto);
   }
   .aj-valor > button.aj-valor-num:hover {
     background: oklch(var(--console));
@@ -688,11 +408,7 @@ input.aj-valor-num:focus {
   flex-direction: column;
   gap: 8px;
   padding: 14px 16px 16px;
-  border-bottom: 1px solid var(--aj-linha);
-}
-.aj-campo-linha {
-  display: flex;
-  gap: 8px;
+  border-bottom: 1px solid var(--pn-linha);
 }
 .aj-perfil {
   display: flex;
@@ -701,7 +417,7 @@ input.aj-valor-num:focus {
   padding: 12px 12px 12px 16px;
 }
 .aj-perfil + .aj-perfil {
-  border-top: 1px solid var(--aj-linha);
+  border-top: 1px solid var(--pn-linha);
 }
 .aj-perfil-nome {
   display: flex;
@@ -710,11 +426,11 @@ input.aj-valor-num:focus {
   gap: 4px 10px;
   font-size: 14.5px;
   font-weight: 550;
-  color: var(--aj-texto);
+  color: var(--pn-texto);
 }
 .aj-perfil-dif,
 .aj-perfil-igual {
-  font: 500 11px var(--aj-mono);
+  font: 500 11px var(--pn-mono);
   color: oklch(var(--alerta-txt));
 }
 .aj-perfil-igual {
@@ -723,8 +439,8 @@ input.aj-valor-num:focus {
 .aj-perfil-resumo {
   margin-top: 3px;
   overflow: hidden;
-  font: 12px var(--aj-mono);
-  color: var(--aj-fraco);
+  font: 12px var(--pn-mono);
+  color: var(--pn-fraco);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -736,42 +452,6 @@ input.aj-valor-num:focus {
   align-items: start;
   gap: 26px 16px;
 }
-.aj-medidas {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-bottom: 1px solid var(--aj-linha);
-}
-.aj-medidas > div {
-  padding: 12px 16px;
-}
-.aj-medidas > div + div {
-  border-left: 1px solid var(--aj-linha);
-}
-.aj-medidas dd {
-  margin-top: 6px;
-  font: 500 18px var(--aj-mono);
-  color: var(--aj-texto);
-}
-.aj-medida-novo {
-  color: oklch(var(--primario-claro));
-}
-.aj-avisos li {
-  display: flex;
-  gap: 10px;
-  padding: 12px 16px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: oklch(var(--texto-2));
-  text-wrap: pretty;
-}
-.aj-avisos li + li {
-  border-top: 1px solid var(--aj-linha);
-}
-.aj-avisos svg {
-  flex: none;
-  margin-top: 2px;
-  color: oklch(var(--alerta-txt));
-}
 
 /* ---------- toque: botões maiores, régua só mostra ---------- */
 @media (pointer: coarse) {
@@ -781,9 +461,6 @@ input.aj-valor-num:focus {
   .aj-valor > button {
     width: 40px;
   }
-  .aj-btn {
-    height: 38px;
-  }
   /* rolar a página não pode mexer num parâmetro do robô */
   .aj-regua input {
     pointer-events: none;
@@ -792,13 +469,6 @@ input.aj-valor-num:focus {
 
 /* ---------- larguras ---------- */
 @container (max-width: 640px) {
-  .aj-leituras {
-    grid-auto-flow: row;
-    grid-template-columns: 1fr 1fr;
-  }
-  .aj-leitura:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
   .aj-abas {
     width: 100%;
   }
@@ -822,15 +492,6 @@ input.aj-valor-num:focus {
   }
 }
 @container (max-width: 400px) {
-  .aj-topo h1 {
-    font-size: 23px;
-  }
-  .aj-leitura {
-    padding: 11px 12px 12px;
-  }
-  .aj-leitura-val {
-    font-size: 18px;
-  }
   .aj-valor > .aj-valor-num {
     width: 66px;
     min-width: 66px;
@@ -842,22 +503,54 @@ input.aj-valor-num:focus {
     flex-basis: 100%;
   }
 }
-@media (max-width: 767px) {
-  .aj-barra {
-    top: var(--topo, 0px);
-  }
-}
 /* com o terminal aberto o miolo estreita: a dica sai antes dos botões */
 @container (max-width: 840px) {
   .aj-estado-dica {
     display: none;
   }
 }
-/* no desktop o <main> rola e tem 16px de padding (md:p-4): o sticky
-   respeita esse padding, então sobe 16px para não deixar uma fresta
-   por onde o conteúdo aparece acima da barra */
+
+/* desktop: o <main> rola e tem 16px de padding (md:p-4). O sticky respeita
+   esse padding, então a barra sobe 16px para não deixar uma fresta por
+   onde o conteúdo aparece acima dela. */
 @media (min-width: 768px) {
   .aj-barra {
     top: -16px;
+  }
+}
+
+/* celular: nada fica preso no topo. Com mudança não gravada, Voltar e
+   Salvar descem para uma barra fixa logo acima das abas de baixo (como o
+   PARAR dos Testes); o lugar deles na página fica guardado, sem pulo. */
+@media (max-width: 767px) {
+  .aj-barra {
+    position: static;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 0;
+    border-bottom: 0;
+  }
+  .aj-gravacao {
+    flex: none;
+    min-height: 38px;
+  }
+  .aj-barra-pendente .aj-acoes {
+    position: fixed;
+    z-index: 30;
+    inset: auto 0 calc(74px + env(safe-area-inset-bottom)) 0;
+    padding: 10px 16px;
+    border-top: 1px solid var(--alerta-borda);
+    background: oklch(var(--fundo));
+  }
+  .aj-barra-pendente .aj-acoes > button {
+    flex: 1;
+    height: 42px;
+  }
+  .aj-barra-pendente .aj-acoes > .pn-btn-primario {
+    flex: 1.4;
+  }
+  .aj-com-pendencia {
+    padding-bottom: 92px;
   }
 }

@@ -1,3 +1,4 @@
+import "@/components/shared/painel.css";
 import "@/components/ajustes/ajustes.css";
 import { ParamGroups } from "@/components/ajustes/ParamGroups";
 import { ProfilesCard } from "@/components/ajustes/ProfilesCard";
@@ -18,7 +19,11 @@ import { useState } from "react";
 const SECTIONS = ["Parâmetros", "Perfis", "Sistema"] as const;
 type Section = (typeof SECTIONS)[number];
 
-/** Abas + estado da gravação + Ler/Salvar. Fica presa no topo ao rolar. */
+/**
+ * Abas + estado da gravação + Ler/Salvar. No desktop fica presa no topo; no
+ * celular, com mudança não gravada, só Voltar/Salvar descem para uma barra
+ * fixa acima das abas de baixo.
+ */
 function Barra({
   section,
   setSection,
@@ -61,56 +66,60 @@ function Barra({
           </button>
         ))}
       </nav>
-      <div role="status" className="aj-estado">
-        {count ? (
-          <span data-ocid="ajustes.pending.panel">
-            <span className="aj-estado-ponto" aria-hidden="true" />
-            <span>
-              <b>
-                {count === 1
-                  ? "1 mudança não gravada"
-                  : count + " mudanças não gravadas"}
-              </b>
-              <span className="aj-estado-dica">. Salve antes de desligar.</span>
+      <div className="aj-gravacao">
+        <div role="status" className="aj-estado">
+          {count ? (
+            <span data-ocid="ajustes.pending.panel">
+              <span className="aj-estado-ponto" aria-hidden="true" />
+              <span>
+                <b>
+                  {count === 1
+                    ? "1 mudança não gravada"
+                    : count + " mudanças não gravadas"}
+                </b>
+                <span className="aj-estado-dica">
+                  . Salve antes de desligar.
+                </span>
+              </span>
             </span>
-          </span>
-        ) : (
-          <span data-ocid="ajustes.pending.success_state">
-            <IconCheck size={13} /> Tudo gravado no robô
-          </span>
-        )}
-      </div>
-      <div className="aj-acoes">
-        {count ? (
+          ) : (
+            <span data-ocid="ajustes.pending.success_state">
+              <IconCheck size={13} /> Tudo gravado no robô
+            </span>
+          )}
+        </div>
+        <div className="aj-acoes">
+          {count ? (
+            <button
+              type="button"
+              className="pn-btn"
+              onClick={undo}
+              title="Manda de volta ao robô os valores gravados"
+              data-ocid="ajustes.undo_button"
+            >
+              Voltar ao gravado
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="pn-btn"
+              onClick={() => void ajustes.revert()}
+              title="Lê de novo os parâmetros (p)"
+              data-ocid="ajustes.read_button"
+            >
+              Ler do robô
+            </button>
+          )}
           <button
             type="button"
-            className="aj-btn"
-            onClick={undo}
-            title="Manda de volta ao robô os valores gravados"
-            data-ocid="ajustes.undo_button"
+            className={cn("pn-btn", count > 0 && "pn-btn-primario")}
+            onClick={() => void ajustes.save()}
+            disabled={ajustes.saving}
+            data-ocid="ajustes.save_button"
           >
-            Voltar ao gravado
+            {ajustes.saving ? "Salvando…" : "Salvar no robô"}
           </button>
-        ) : (
-          <button
-            type="button"
-            className="aj-btn"
-            onClick={() => void ajustes.revert()}
-            title="Lê de novo os parâmetros (p)"
-            data-ocid="ajustes.read_button"
-          >
-            Ler do robô
-          </button>
-        )}
-        <button
-          type="button"
-          className={cn("aj-btn", count > 0 && "aj-btn-primario")}
-          onClick={() => void ajustes.save()}
-          disabled={ajustes.saving}
-          data-ocid="ajustes.save_button"
-        >
-          {ajustes.saving ? "Salvando…" : "Salvar no robô"}
-        </button>
+        </div>
       </div>
     </div>
   );
@@ -123,18 +132,20 @@ function AjustesDoRobo({ robot }: { robot: RobotProfile }) {
   const { arena, battery } = robot.features;
 
   return (
-    <div className="aj" data-ocid="ajustes.page">
-      <header className="aj-topo">
+    <div
+      className={cn("pn aj", ajustes.pending.length > 0 && "aj-com-pendencia")}
+      data-ocid="ajustes.page"
+    >
+      <header className="pn-topo">
         <h1>Ajustes</h1>
         <p>
-          Cada mudança vai ao robô na hora. <b>Salvar</b> grava na memória
-          dele.
+          Cada mudança vai ao robô na hora. <b>Salvar</b> grava na memória dele.
         </p>
       </header>
 
       <StatusCard robot={robot} ajustes={ajustes} />
       {!simulated && robot.id === "qx" && (
-        <p className="aj-aviso" role="note">
+        <p className="pn-aviso" role="note">
           <IconWarning size={16} />
           <span>{robot.warnings[0]}</span>
         </p>
@@ -154,7 +165,7 @@ function AjustesDoRobo({ robot }: { robot: RobotProfile }) {
         <ProfilesCard robot={robot} ajustes={ajustes} />
       </div>
       <div hidden={section !== "Sistema"}>
-        <div className="aj-pilha">
+        <div className="pn-pilha">
           {(arena || battery) && (
             <div className="aj-sistema">
               {arena && <ArenaCard ajustes={ajustes} />}

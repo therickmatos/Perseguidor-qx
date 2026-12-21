@@ -5,7 +5,11 @@ import type { ParamDef, ParamGroup, RobotProfile } from "@/types";
 import {
   type CSSProperties,
   type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
+  useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import type { Ajustes } from "./useAjustes";
@@ -62,6 +66,53 @@ function Regua({
   );
 }
 
+/**
+ * Segurar − ou + repete o passo: um no toque, outro depois de 400 ms e daí
+ * cada vez mais rápido (de 8 a 25 por segundo). Para ao soltar, ao sair do
+ * botão, quando a página rola (pointercancel) ou no limite da faixa.
+ * Teclado (Enter/Espaço) continua dando um passo por clique.
+ */
+function useSegurar(acao: () => void, ativo: boolean) {
+  const timer = useRef<number | undefined>(undefined);
+  const vivo = useRef(ativo);
+  const ultima = useRef(acao);
+  vivo.current = ativo;
+  ultima.current = acao;
+
+  const parar = () => {
+    window.clearTimeout(timer.current);
+    timer.current = undefined;
+  };
+  useEffect(() => parar, []);
+
+  return {
+    onPointerDown(e: PointerEvent<HTMLButtonElement>) {
+      if (e.button !== 0 || !vivo.current) return;
+      parar();
+      ultima.current();
+      let espera = 120;
+      const tique = () => {
+        if (!vivo.current) return parar();
+        ultima.current();
+        espera = Math.max(40, espera * 0.88);
+        timer.current = window.setTimeout(tique, espera);
+      };
+      timer.current = window.setTimeout(tique, 400);
+      // soltar fora do botão também para
+      window.addEventListener("pointerup", parar, { once: true });
+      window.addEventListener("pointercancel", parar, { once: true });
+    },
+    onPointerLeave: parar,
+    onClick(e: MouseEvent<HTMLButtonElement>) {
+      // o clique de ponteiro já deu o passo no pointerdown
+      if (e.detail === 0) ultima.current();
+    },
+    onContextMenu(e: MouseEvent<HTMLButtonElement>) {
+      e.preventDefault();
+    },
+  };
+}
+
 /** − valor +, com o valor editável ao clicar (Enter grava, Esc desiste). */
 function Valor({
   def,
@@ -76,6 +127,8 @@ function Valor({
 }) {
   const [text, setText] = useState<string | null>(null);
   const mark = ajustes.marks[def.name];
+  const menos = useSegurar(() => ajustes.step(def.name, -1), value > def.min);
+  const mais = useSegurar(() => ajustes.step(def.name, 1), value < def.max);
 
   const commit = () => {
     if (text === null) return;
@@ -98,7 +151,7 @@ function Valor({
       <button
         type="button"
         aria-label={`diminuir ${def.name}`}
-        onClick={() => ajustes.step(def.name, -1)}
+        {...menos}
         disabled={value <= def.min}
         data-ocid={`ajustes.param.dec_button.${index}`}
       >
@@ -131,7 +184,7 @@ function Valor({
       <button
         type="button"
         aria-label={`aumentar ${def.name}`}
-        onClick={() => ajustes.step(def.name, 1)}
+        {...mais}
         disabled={value >= def.max}
         data-ocid={`ajustes.param.inc_button.${index}`}
       >
@@ -243,29 +296,29 @@ export function ParamGroups({
     return (
       <section
         key={group.title}
-        className="aj-grupo"
-        aria-labelledby={`aj-grupo-${position}`}
+        className="pn-grupo"
+        aria-labelledby={`pn-grupo-${position}`}
         data-ocid={`ajustes.group.item.${position}`}
       >
-        <header className="aj-grupo-topo">
-          <span className="aj-grupo-num">
+        <header className="pn-grupo-topo">
+          <span className="pn-grupo-num">
             {String(position).padStart(2, "0")}
           </span>
-          <h2 id={`aj-grupo-${position}`}>{group.title}</h2>
+          <h2 id={`pn-grupo-${position}`}>{group.title}</h2>
           <span
-            className="aj-grupo-conta"
+            className="pn-grupo-conta"
             title={n === 1 ? "1 parâmetro" : `${n} parâmetros`}
           >
             {n}
           </span>
           <span className="flex-1" />
           {changed > 0 && (
-            <span className="aj-grupo-mudou">
+            <span className="pn-grupo-mudou">
               {changed === 1 ? "1 não gravada" : `${changed} não gravadas`}
             </span>
           )}
         </header>
-        <ul className="aj-painel aj-params">
+        <ul className="pn-painel aj-params">
           {rows.map(({ def, index }) => (
             <ParamRow key={def.name} def={def} index={index} ajustes={ajustes} />
           ))}
@@ -275,7 +328,7 @@ export function ParamGroups({
   });
 
   return (
-    <div className="aj-parametros">
+    <div className="pn-pilha">
       <div className="aj-busca">
         <input
           type="search"
@@ -291,7 +344,7 @@ export function ParamGroups({
       </div>
       {sections}
       {q !== "" && shown === 0 && (
-        <p className="aj-vazio">Nenhum parâmetro com “{query.trim()}”.</p>
+        <p className="pn-vazio">Nenhum parâmetro com “{query.trim()}”.</p>
       )}
     </div>
   );

@@ -33,21 +33,21 @@ export function ArenaCard({ ajustes }: { ajustes: Ajustes }) {
   };
 
   return (
-    <section className="aj-grupo" data-ocid="ajustes.arena.panel">
-      <header className="aj-grupo-topo">
+    <section className="pn-grupo" data-ocid="ajustes.arena.panel">
+      <header className="pn-grupo-topo">
         <h2>Módulo de início</h2>
         <span className="flex-1" />
         {saved !== null && (
           <span
-            className="aj-grupo-ok"
+            className="pn-grupo-ok"
             data-ocid="ajustes.arena.success_state"
           >
             arena {saved} gravada
           </span>
         )}
       </header>
-      <form className="aj-painel" onSubmit={(e) => void submit(e)}>
-        <div className="aj-painel-corpo">
+      <form className="pn-painel" onSubmit={(e) => void submit(e)}>
+        <div className="pn-painel-corpo">
           <label htmlFor="aj-arena" className="rot">
             Número da arena
           </label>
@@ -61,25 +61,25 @@ export function ArenaCard({ ajustes }: { ajustes: Ajustes }) {
             value={text}
             onChange={(e) => setText(e.target.value)}
             aria-invalid={!valid}
-            className="aj-campo aj-campo-num"
+            className="pn-campo pn-campo-num"
             data-ocid="ajustes.arena.input"
           />
           {valid && n !== null && (
-            <p className="aj-painel-nota">
+            <p className="pn-painel-nota">
               partida = cmd {n + 1} · parada = cmd {n}
             </p>
           )}
           {!valid && (
-            <p className="aj-painel-nota aj-tom-alerta">
+            <p className="pn-painel-nota pn-tom-alerta">
               Use um número par, de 0 a 126.
             </p>
           )}
         </div>
-        <footer className="aj-rodape">
+        <footer className="pn-rodape">
           <span>Grava na hora, sem precisar de Salvar.</span>
           <button
             type="submit"
-            className="aj-btn"
+            className="pn-btn"
             disabled={isPending || !valid}
             data-ocid="ajustes.arena.submit_button"
           >
@@ -121,12 +121,12 @@ export function BatteryCard({ ajustes }: { ajustes: Ajustes }) {
   };
 
   return (
-    <section className="aj-grupo" data-ocid="ajustes.batcal.panel">
-      <header className="aj-grupo-topo">
+    <section className="pn-grupo" data-ocid="ajustes.batcal.panel">
+      <header className="pn-grupo-topo">
         <h2>Leitura da bateria</h2>
       </header>
-      <form className="aj-painel" onSubmit={submit}>
-        <dl className="aj-medidas">
+      <form className="pn-painel" onSubmit={submit}>
+        <dl className="pn-medidas">
           <div>
             <dt className="rot">Lido pelo robô</dt>
             <dd>{lido === null ? "—" : `${lido} mV`}</dd>
@@ -136,12 +136,12 @@ export function BatteryCard({ ajustes }: { ajustes: Ajustes }) {
             <dd>
               {batcal}
               {novo !== null && novo !== batcal && (
-                <span className="aj-medida-novo"> → {novo}</span>
+                <span className="pn-medida-novo"> → {novo}</span>
               )}
             </dd>
           </div>
         </dl>
-        <div className="aj-painel-corpo">
+        <div className="pn-painel-corpo">
           <label htmlFor="ajustes-batcal-medido" className="rot">
             Medido no multímetro (mV)
           </label>
@@ -152,15 +152,15 @@ export function BatteryCard({ ajustes }: { ajustes: Ajustes }) {
             placeholder="ex.: 7900"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            className="aj-campo aj-campo-num"
+            className="pn-campo pn-campo-num"
             data-ocid="ajustes.batcal.input"
           />
         </div>
-        <footer className="aj-rodape">
+        <footer className="pn-rodape">
           <span>batcal × medido ÷ lido (300–900). Salvar grava.</span>
           <button
             type="submit"
-            className="aj-btn"
+            className="pn-btn"
             disabled={novo === null}
             data-ocid="ajustes.batcal.submit_button"
           >
@@ -175,12 +175,12 @@ export function BatteryCard({ ajustes }: { ajustes: Ajustes }) {
 /** Avisos fixos do robô (cuidados do firmware e da placa). */
 export function WarningsCard({ warnings }: { warnings: string[] }) {
   return (
-    <section className="aj-grupo" data-ocid="ajustes.warnings.card">
-      <header className="aj-grupo-topo">
+    <section className="pn-grupo" data-ocid="ajustes.warnings.card">
+      <header className="pn-grupo-topo">
         <h2>Avisos deste robô</h2>
-        <span className="aj-grupo-conta">{warnings.length}</span>
+        <span className="pn-grupo-conta">{warnings.length}</span>
       </header>
-      <ul className="aj-painel aj-avisos">
+      <ul className="pn-painel pn-avisos">
         {warnings.map((warning) => (
           <li key={warning}>
             <IconWarning size={15} />

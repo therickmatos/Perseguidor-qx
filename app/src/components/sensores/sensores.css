@@ -1,0 +1,201 @@
+/*
+ * Sensores: barras de cada sensor, o desenho da barra, a escala do erro
+ * (com o mesmo cursor de fader da régua dos Ajustes) e as leituras.
+ * O vocabulário comum está em components/shared/painel.css.
+ */
+
+/* ---------- barras dos sensores ---------- */
+.sn-barras {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 6px;
+  padding: 16px 16px 12px;
+}
+.sn-barra {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.sn-barra-val,
+.sn-barra-nome {
+  font: 500 10.5px/1 var(--pn-mono);
+  color: var(--pn-fraco);
+  font-variant-numeric: tabular-nums;
+}
+.sn-barra-on .sn-barra-val {
+  color: var(--pn-texto);
+}
+.sn-barra-tubo {
+  position: relative;
+  width: 100%;
+  height: 128px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: oklch(var(--campo));
+  /* marcas a cada 25% da escala (0–255) */
+  background-image: linear-gradient(
+    to top,
+    oklch(var(--borda)) 1px,
+    transparent 1px
+  );
+  background-size: 100% 25%;
+}
+.sn-barra-nivel {
+  position: absolute;
+  inset: auto 0 0;
+  border-radius: 3px 3px 0 0;
+  background: oklch(var(--barra-off));
+  transition: height 0.08s linear;
+}
+.sn-barra-on .sn-barra-nivel {
+  background: oklch(var(--barra-on));
+}
+
+/* ---------- desenho da barra ---------- */
+.sn-desenho {
+  padding: 4px 16px 12px;
+}
+.sn-desenho svg {
+  max-width: 500px;
+  margin-inline: auto;
+}
+.sn-desenho p {
+  margin-top: 6px !important;
+  text-align: center;
+}
+
+/* ---------- escala do erro ---------- */
+.sn-erro {
+  --sn-cursor: 5px;
+  --sn-x: calc(var(--sn-cursor) + (100% - 2 * var(--sn-cursor)) * var(--p));
+  padding: 14px 16px 14px;
+  border-top: 1px solid var(--pn-linha);
+}
+.sn-erro-trilho {
+  position: relative;
+  height: 22px;
+}
+/* trilho, marcas a cada 10% e o zero mais alto, no meio */
+.sn-erro-trilho::before {
+  content: "";
+  position: absolute;
+  left: var(--sn-cursor);
+  right: var(--sn-cursor);
+  top: 9px;
+  height: 4px;
+  border-radius: 2px;
+  background: oklch(var(--borda));
+}
+.sn-erro-trilho::after {
+  content: "";
+  position: absolute;
+  left: var(--sn-cursor);
+  right: var(--sn-cursor);
+  top: 16px;
+  height: 4px;
+  background: linear-gradient(
+      90deg,
+      oklch(var(--borda-forte)) 1px,
+      transparent 1px
+    )
+    0 0 / 10% 100%;
+  border-right: 1px solid oklch(var(--borda-forte));
+  opacity: 0.7;
+}
+.sn-erro-zero {
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  width: 1px;
+  height: 17px;
+  background: oklch(var(--borda-forte));
+}
+/* do zero até o cursor, na cor do erro */
+.sn-erro-preenche {
+  position: absolute;
+  z-index: 1;
+  top: 9px;
+  height: 4px;
+  left: min(50%, var(--sn-x));
+  width: max(var(--sn-x) - 50%, 50% - var(--sn-x));
+  background: oklch(var(--c-erro));
+  opacity: 0.55;
+}
+.sn-erro-cursor {
+  position: absolute;
+  z-index: 2;
+  top: 3px;
+  left: var(--sn-x);
+  width: calc(2 * var(--sn-cursor));
+  height: 16px;
+  margin-left: calc(-1 * var(--sn-cursor));
+  border-radius: 3px;
+  background: oklch(var(--c-erro));
+  box-shadow:
+    0 0 0 2px var(--pn-painel),
+    0 1px 3px oklch(0 0 0 / 0.5);
+  transition: left 0.08s linear;
+}
+.sn-erro-faixa {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font: 500 10px var(--pn-mono);
+  color: var(--pn-fraco);
+}
+
+/* ---------- leitura crua: os 16 canais ---------- */
+.sn-canais {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 1px;
+  border-top: 1px solid var(--pn-linha);
+  background: var(--pn-linha);
+}
+.sn-canais > div {
+  padding: 9px 12px 10px;
+  background: var(--pn-painel);
+}
+.sn-canais dt {
+  font: 500 10.5px var(--pn-mono);
+  color: var(--pn-fraco);
+}
+.sn-canais dd {
+  margin-top: 3px;
+  font: 500 15px var(--pn-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--pn-texto);
+}
+.sn-canais .sn-varia :is(dt, dd) {
+  color: oklch(var(--ok-txt));
+}
+.sn-extras {
+  padding: 10px 16px;
+  border-top: 1px solid var(--pn-linha);
+}
+.sn-tabela {
+  border-top: 1px solid var(--pn-linha);
+}
+
+@container (max-width: 640px) {
+  .sn-canais {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sn-barras {
+    gap: 4px;
+  }
+  .sn-barra-tubo {
+    height: 110px;
+  }
+}
+@container (max-width: 400px) {
+  .sn-barras {
+    padding-inline: 12px;
+  }
+  .sn-barra-val,
+  .sn-barra-nome {
+    font-size: 9.5px;
+  }
+}

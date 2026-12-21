@@ -1,6 +1,6 @@
-import imgDreamcast from "@/assets/images/dreamcast.png";
-import imgQx from "@/assets/images/qx.png";
-import imgSaturn from "@/assets/images/saturn.png";
+import imgDreamcast from "@/assets/images/dreamcast.webp";
+import imgQx from "@/assets/images/qx.webp";
+import imgSaturn from "@/assets/images/saturn.webp";
 import type {
   ConnectionLayout,
   ParamDef,

@@ -1,3 +1,5 @@
+import "@/components/shared/painel.css";
+import "@/components/sensores/sensores.css";
 import { BarraAoVivo } from "@/components/sensores/BarraAoVivo";
 import { Calibracao } from "@/components/sensores/Calibracao";
 import { LeituraCrua } from "@/components/sensores/LeituraCrua";
@@ -27,7 +29,13 @@ const vazia = (n: number): Leitura => ({
   markRight: false,
 });
 
-function Sensores({ robot, sessao }: { robot: RobotProfile; sessao: Sessao | null }) {
+function Sensores({
+  robot,
+  sessao,
+}: {
+  robot: RobotProfile;
+  sessao: Sessao | null;
+}) {
   const n = robot.sensorCount;
   const avisar = useToast();
   const { retrato } = useConexao();
@@ -119,28 +127,47 @@ function Sensores({ robot, sessao }: { robot: RobotProfile; sessao: Sessao | nul
 
   const cal = retrato.calibracao;
   return (
-    <div className="flex flex-col gap-3" data-ocid="sensores.page">
-      <BarraAoVivo
-        robot={robot}
-        reading={leitura}
-        live={modo === "vivo"}
-        hasData={temDados}
-        lineColor={retrato.robo.corLinha}
-        onToggle={() => void comecar(modo === "vivo" ? "parado" : "vivo")}
-      />
-      <LeituraCrua
-        robot={robot}
-        reading={crua}
-        varies={varia}
-        running={modo === "cru"}
-        onToggle={() => void comecar(modo === "cru" ? "parado" : "cru")}
-      />
-      <Calibracao linhas={cal?.linhas ?? null} quando={cal?.quando ?? null} aceita={cal?.aceita ?? null} />
+    <div className="pn" data-ocid="sensores.page">
+      <header className="pn-topo">
+        <h1>Sensores</h1>
+        <p>
+          O que a barra do robô enxerga agora. A leitura para sozinha quando
+          você sai desta tela.
+        </p>
+      </header>
+      <div className="pn-pilha">
+        <BarraAoVivo
+          robot={robot}
+          reading={leitura}
+          live={modo === "vivo"}
+          hasData={temDados}
+          lineColor={retrato.robo.corLinha}
+          onToggle={() => void comecar(modo === "vivo" ? "parado" : "vivo")}
+        />
+        <LeituraCrua
+          robot={robot}
+          reading={crua}
+          varies={varia}
+          running={modo === "cru"}
+          onToggle={() => void comecar(modo === "cru" ? "parado" : "cru")}
+        />
+        <Calibracao
+          linhas={cal?.linhas ?? null}
+          quando={cal?.quando ?? null}
+          aceita={cal?.aceita ?? null}
+        />
+      </div>
     </div>
   );
 }
 
 export default function SensoresPage() {
   const { robot, sessao } = useConexao();
-  return <Sensores key={`${robot.id}-${sessao ? "s" : "x"}`} robot={robot} sessao={sessao} />;
+  return (
+    <Sensores
+      key={`${robot.id}-${sessao ? "s" : "x"}`}
+      robot={robot}
+      sessao={sessao}
+    />
+  );
 }

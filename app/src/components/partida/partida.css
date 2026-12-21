@@ -1,0 +1,151 @@
+/*
+ * Partida: o tempo que o robô andou em destaque, as medidas do resumo em
+ * células com linhas de 1px, o gráfico do registro e o histórico em linhas
+ * com uma barra do tempo de cada partida.
+ * O vocabulário comum está em components/shared/painel.css.
+ */
+
+/* ---------- última partida ---------- */
+.pt-andou {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px 16px 18px;
+}
+.pt-andou-num {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 8px;
+  font: 500 46px/1 var(--pn-mono);
+  letter-spacing: -0.04em;
+  color: var(--pn-texto);
+}
+.pt-andou-num small {
+  font-size: 18px;
+  letter-spacing: 0;
+  color: var(--pn-fraco);
+}
+.pt-andou-lado {
+  text-align: right;
+}
+.pt-andou-lado b {
+  display: block;
+  font: 500 22px/1 var(--pn-mono);
+  color: var(--pn-texto);
+}
+.pt-andou-lado span {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--pn-fraco);
+}
+
+/* cada célula desenha a linha da direita e a de baixo; a grade passa 1px
+   das bordas do painel, que as corta. Uma última fileira incompleta fica
+   só com o fundo do painel, sem blocos de linha à mostra. */
+.pt-medidas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  margin: 0 -1px -1px 0;
+  border-top: 1px solid var(--pn-linha);
+}
+.pt-medidas > .pn-leitura {
+  border-right: 1px solid var(--pn-linha);
+  border-bottom: 1px solid var(--pn-linha);
+}
+
+/* ---------- gráfico do registro ---------- */
+.pt-grafico {
+  padding: 12px 8px 4px 4px;
+}
+.pt-grafico svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pt-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 4px 16px 14px;
+  font-size: 12px;
+  color: var(--pn-fraco);
+}
+.pt-legenda span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pt-legenda i {
+  display: block;
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- histórico ---------- */
+.pt-tentativa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(72px, 26cqw, 220px) 64px;
+  align-items: center;
+  gap: 16px;
+  padding: 11px 16px;
+}
+.pt-tentativa + .pt-tentativa {
+  border-top: 1px solid var(--pn-linha);
+}
+.pt-motivo {
+  display: block;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--pn-texto);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pt-quando {
+  display: block;
+  margin-top: 3px;
+  font: 11.5px var(--pn-mono);
+  color: var(--pn-fraco);
+}
+.pt-trilho {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: oklch(var(--campo));
+}
+.pt-trilho span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: oklch(var(--borda-forte));
+}
+.pt-tentativa:first-child .pt-trilho span {
+  background: oklch(var(--primario));
+}
+.pt-dur {
+  font: 500 15px var(--pn-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--pn-texto);
+}
+
+@container (max-width: 400px) {
+  .pt-andou-num {
+    font-size: 38px;
+  }
+  .pt-medidas {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pt-tentativa {
+    grid-template-columns: minmax(0, 1fr) 56px;
+  }
+  .pt-trilho {
+    display: none;
+  }
+}

@@ -18,12 +18,12 @@ function Leitura({
   ocid: string;
 }) {
   return (
-    <div className="aj-leitura" data-ocid={ocid}>
+    <div className="pn-leitura" data-ocid={ocid}>
       <span className="rot">{label}</span>
-      <span className={cn("aj-leitura-val", tone && `aj-tom-${tone}`)}>
+      <span className={cn("pn-leitura-val", tone && `pn-tom-${tone}`)}>
         {value}
       </span>
-      <span className="aj-leitura-sub">{sub}</span>
+      <span className="pn-leitura-sub">{sub}</span>
     </div>
   );
 }
@@ -48,7 +48,7 @@ export function StatusCard({
   return (
     <>
       <section
-        className="aj-leituras"
+        className="pn-leituras"
         aria-label="Estado do robô"
         data-ocid="ajustes.status.card"
       >
@@ -113,7 +113,7 @@ export function StatusCard({
         />
       </section>
       {robo.firmware && robo.firmware !== robot.firmware && (
-        <p className="aj-aviso aj-aviso-perigo" role="alert">
+        <p className="pn-aviso pn-aviso-perigo" role="alert">
           <IconWarning size={16} />
           <span>
             O firmware “{robo.firmware}” não corresponde ao {robot.shortName}.
