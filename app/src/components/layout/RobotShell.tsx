@@ -30,7 +30,7 @@ import {
   useLocation,
   useNavigate,
 } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const SIDE_TABS: TabId[] = ["ajustes", "sensores", "partida", "testes"];
 
@@ -40,7 +40,21 @@ export default function RobotShell() {
   const isDesktop = useIsDesktop();
   const navigate = useNavigate();
   const switcher = useRef<HTMLDivElement>(null);
+  const shell = useRef<HTMLDivElement>(null);
+  const topo = useRef<HTMLElement>(null);
   const [terminal, setTerminal] = useState(true);
+
+  // Altura do topo (preso no celular): o que gruda abaixo dele usa --topo.
+  useLayoutEffect(() => {
+    const header = topo.current;
+    if (!header) return;
+    const medir = () =>
+      shell.current?.style.setProperty("--topo", `${header.offsetHeight}px`);
+    medir();
+    const obs = new ResizeObserver(medir);
+    obs.observe(header);
+    return () => obs.disconnect();
+  }, []);
 
   const lastSegment = useLocation({
     select: (l) => l.pathname.split("/").filter(Boolean).pop() ?? "",
@@ -86,8 +100,13 @@ export default function RobotShell() {
   };
 
   return (
-    <div className="workbench flex min-h-dvh flex-col md:h-dvh md:overflow-hidden">
-      <header className="sticky top-0 z-30 flex flex-none items-center gap-2.5 border-b border-linha bg-fundo px-4 pt-4 pb-3 md:static md:gap-3 md:bg-barra-nav md:px-5 md:py-3.5">
+    <div
+      ref={shell}
+      className="workbench flex min-h-dvh flex-col md:h-dvh md:overflow-hidden"
+    >
+      <header
+        ref={topo}
+        className="sticky top-0 z-30 flex flex-none items-center gap-2.5 border-b border-linha bg-fundo px-4 pt-4 pb-3 md:static md:gap-3 md:bg-barra-nav md:px-5 md:py-3.5">
         <button
           popoverTarget="robot-switcher"
           aria-label="Trocar de robô"

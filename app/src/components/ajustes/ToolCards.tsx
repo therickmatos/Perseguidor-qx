@@ -1,32 +1,22 @@
+import { IconWarning } from "@/components/shared/Icons";
 import { useToast } from "@/components/shared/Toast";
-import {
-  Card,
-  CardTitle,
-  Hint,
-  MicroLabel,
-} from "@/components/shared/primitives";
 import { clamp, parseNumber } from "@/lib/robots";
-import type { RobotProfile } from "@/types";
 import { type FormEvent, useState } from "react";
 import type { Ajustes } from "./useAjustes";
 
-interface ToolCardProps {
-  robot: RobotProfile;
-  ajustes: Ajustes;
-  desktop: boolean;
-}
-
 /** Módulo de início: número da arena, gravado na hora. */
-export function ArenaCard({ ajustes }: Omit<ToolCardProps, "desktop" | "robot">) {
+export function ArenaCard({ ajustes }: { ajustes: Ajustes }) {
   const avisar = useToast();
   const [isPending, setPending] = useState(false);
   const saved = ajustes.robo.arenaGravada ? ajustes.robo.arena : null;
   const [text, setText] = useState(String(ajustes.robo.arena ?? 0));
+  const n = parseNumber(text);
+  const valid =
+    n !== null && Number.isInteger(n) && n >= 0 && n <= 126 && n % 2 === 0;
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    const n = parseNumber(text);
-    if (n === null || !Number.isInteger(n) || n < 0 || n > 126 || n % 2 !== 0) {
+    if (!valid || n === null) {
       avisar("A arena é um número par, de 0 a 126.");
       return;
     }
@@ -43,15 +33,26 @@ export function ArenaCard({ ajustes }: Omit<ToolCardProps, "desktop" | "robot">)
   };
 
   return (
-    <Card data-ocid="ajustes.arena.panel">
-      <CardTitle>Módulo de início</CardTitle>
-      <Hint className="mt-1.5">
-        Número da arena: par, de 0 a 126. Grava na hora.
-      </Hint>
-      <form className="mt-3 flex gap-2" onSubmit={(e) => void submit(e)}>
-        <label className="min-w-0 flex-1">
-          <span className="sr-only">arena</span>
+    <section className="aj-grupo" data-ocid="ajustes.arena.panel">
+      <header className="aj-grupo-topo">
+        <h2>Módulo de início</h2>
+        <span className="flex-1" />
+        {saved !== null && (
+          <span
+            className="aj-grupo-ok"
+            data-ocid="ajustes.arena.success_state"
+          >
+            arena {saved} gravada
+          </span>
+        )}
+      </header>
+      <form className="aj-painel" onSubmit={(e) => void submit(e)}>
+        <div className="aj-painel-corpo">
+          <label htmlFor="aj-arena" className="rot">
+            Número da arena
+          </label>
           <input
+            id="aj-arena"
             type="number"
             inputMode="numeric"
             min={0}
@@ -59,54 +60,59 @@ export function ArenaCard({ ajustes }: Omit<ToolCardProps, "desktop" | "robot">)
             step={2}
             value={text}
             onChange={(e) => setText(e.target.value)}
-            className="campo-input campo-mono w-full"
+            aria-invalid={!valid}
+            className="aj-campo aj-campo-num"
             data-ocid="ajustes.arena.input"
           />
-        </label>
-        <button
-          type="submit"
-          className="btn px-4"
-          disabled={isPending}
-          data-ocid="ajustes.arena.submit_button"
-        >
-          Gravar
-        </button>
+          {valid && n !== null && (
+            <p className="aj-painel-nota">
+              partida = cmd {n + 1} · parada = cmd {n}
+            </p>
+          )}
+          {!valid && (
+            <p className="aj-painel-nota aj-tom-alerta">
+              Use um número par, de 0 a 126.
+            </p>
+          )}
+        </div>
+        <footer className="aj-rodape">
+          <span>Grava na hora, sem precisar de Salvar.</span>
+          <button
+            type="submit"
+            className="aj-btn"
+            disabled={isPending || !valid}
+            data-ocid="ajustes.arena.submit_button"
+          >
+            {isPending ? "Gravando…" : "Gravar arena"}
+          </button>
+        </footer>
       </form>
-      {saved !== null && (
-        <p
-          className="m-0 mt-2.5 font-mono text-[11.5px] text-ok-txt"
-          data-ocid="ajustes.arena.success_state"
-        >
-          arena {saved} gravada
-        </p>
-      )}
-    </Card>
+    </section>
   );
 }
 
 /** Calibra batcal a partir da tensão medida no multímetro. */
-export function BatteryCard({
-  ajustes,
-  desktop,
-}: Omit<ToolCardProps, "robot">) {
+export function BatteryCard({ ajustes }: { ajustes: Ajustes }) {
   const avisar = useToast();
   const [text, setText] = useState("");
   const batcal = ajustes.working.batcal;
   const lido = ajustes.robo.bateriaMv;
-  const LIDO_MV = lido ?? "—";
+  const medido = parseNumber(text);
+  const novo =
+    medido !== null && medido > 0 && lido
+      ? clamp(Math.round((batcal * medido) / lido), 300, 900)
+      : null;
 
-  const submit = async (e: FormEvent) => {
+  const submit = (e: FormEvent) => {
     e.preventDefault();
-    const medido = parseNumber(text);
     if (medido === null || medido <= 0) {
       avisar("Digite os mV medidos no multímetro.");
       return;
     }
-    if (!lido || !ajustes.sessao) {
+    if (!lido || !ajustes.sessao || novo === null) {
       avisar("O robô ainda não mandou a leitura da bateria.");
       return;
     }
-    const novo = clamp(Math.round((batcal * medido) / lido), 300, 900);
     setText("");
     ajustes.setParam("batcal", novo);
     avisar(`batcal ${novo} no robô. Salvar grava.`);
@@ -114,51 +120,74 @@ export function BatteryCard({
     setTimeout(() => void ajustes.sessao?.lerEstado().catch(() => {}), 1200);
   };
 
-  const input = (
-    <input
-      id="ajustes-batcal-medido"
-      type="number"
-      inputMode="numeric"
-      placeholder={desktop ? "mV medidos" : "ex.: 7900"}
-      value={text}
-      onChange={(e) => setText(e.target.value)}
-      className="campo-input campo-mono w-full"
-      data-ocid="ajustes.batcal.input"
-    />
-  );
-
   return (
-    <Card data-ocid="ajustes.batcal.panel">
-      <CardTitle>Calibrar a leitura da bateria</CardTitle>
-      <Hint className="mt-1.5">
-        {desktop
-          ? `mV medidos no multímetro. Lido: ${LIDO_MV} mV · batcal ${batcal}.`
-          : "Meça a bateria com um multímetro e digite o valor. O app calcula batcal × medido ÷ lido (faixa 300–900)."}
-      </Hint>
-      <form className="mt-3 flex items-end gap-2" onSubmit={(e) => void submit(e)}>
-        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <label htmlFor="ajustes-batcal-medido">
-            {desktop ? (
-              <span className="sr-only">mV medidos</span>
-            ) : (
-              <MicroLabel>mV medidos</MicroLabel>
-            )}
+    <section className="aj-grupo" data-ocid="ajustes.batcal.panel">
+      <header className="aj-grupo-topo">
+        <h2>Leitura da bateria</h2>
+      </header>
+      <form className="aj-painel" onSubmit={submit}>
+        <dl className="aj-medidas">
+          <div>
+            <dt className="rot">Lido pelo robô</dt>
+            <dd>{lido === null ? "—" : `${lido} mV`}</dd>
+          </div>
+          <div>
+            <dt className="rot">batcal</dt>
+            <dd>
+              {batcal}
+              {novo !== null && novo !== batcal && (
+                <span className="aj-medida-novo"> → {novo}</span>
+              )}
+            </dd>
+          </div>
+        </dl>
+        <div className="aj-painel-corpo">
+          <label htmlFor="ajustes-batcal-medido" className="rot">
+            Medido no multímetro (mV)
           </label>
-          {input}
+          <input
+            id="ajustes-batcal-medido"
+            type="number"
+            inputMode="numeric"
+            placeholder="ex.: 7900"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            className="aj-campo aj-campo-num"
+            data-ocid="ajustes.batcal.input"
+          />
         </div>
-        <button
-          type="submit"
-          className="btn px-4"
-          data-ocid="ajustes.batcal.submit_button"
-        >
-          Enviar
-        </button>
+        <footer className="aj-rodape">
+          <span>batcal × medido ÷ lido (300–900). Salvar grava.</span>
+          <button
+            type="submit"
+            className="aj-btn"
+            disabled={novo === null}
+            data-ocid="ajustes.batcal.submit_button"
+          >
+            Corrigir batcal
+          </button>
+        </footer>
       </form>
-      {!desktop && (
-        <p className="m-0 mt-2.5 font-mono text-[11.5px] text-fraco">
-          lido {LIDO_MV} mV · batcal {batcal}
-        </p>
-      )}
-    </Card>
+    </section>
+  );
+}
+
+/** Avisos fixos do robô (cuidados do firmware e da placa). */
+export function WarningsCard({ warnings }: { warnings: string[] }) {
+  return (
+    <section className="aj-grupo" data-ocid="ajustes.warnings.card">
+      <header className="aj-grupo-topo">
+        <h2>Avisos deste robô</h2>
+        <span className="aj-grupo-conta">{warnings.length}</span>
+      </header>
+      <ul className="aj-painel aj-avisos">
+        {warnings.map((warning) => (
+          <li key={warning}>
+            <IconWarning size={15} />
+            <span>{warning}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

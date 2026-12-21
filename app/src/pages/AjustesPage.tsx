@@ -1,72 +1,168 @@
-import { useState } from "react";
+import "@/components/ajustes/ajustes.css";
 import { ParamGroups } from "@/components/ajustes/ParamGroups";
 import { ProfilesCard } from "@/components/ajustes/ProfilesCard";
 import { StatusCard } from "@/components/ajustes/StatusCard";
-import { ArenaCard, BatteryCard } from "@/components/ajustes/ToolCards";
-import { useAjustes } from "@/components/ajustes/useAjustes";
-import { Card, CardTitle } from "@/components/shared/primitives";
+import {
+  ArenaCard,
+  BatteryCard,
+  WarningsCard,
+} from "@/components/ajustes/ToolCards";
+import { type Ajustes, useAjustes } from "@/components/ajustes/useAjustes";
+import { IconCheck, IconWarning } from "@/components/shared/Icons";
+import { useToast } from "@/components/shared/Toast";
 import { useConexao } from "@/hooks/useConexao";
-import { useIsDesktop } from "@/hooks/useIsDesktop";
+import { cn } from "@/lib/utils";
 import type { RobotProfile } from "@/types";
+import { useState } from "react";
+
+const SECTIONS = ["Parâmetros", "Perfis", "Sistema"] as const;
+type Section = (typeof SECTIONS)[number];
+
+/** Abas + estado da gravação + Ler/Salvar. Fica presa no topo ao rolar. */
+function Barra({
+  section,
+  setSection,
+  counts,
+  ajustes,
+}: {
+  section: Section;
+  setSection: (s: Section) => void;
+  counts: Partial<Record<Section, number>>;
+  ajustes: Ajustes;
+}) {
+  const avisar = useToast();
+  const count = ajustes.pending.length;
+  const undo = () => {
+    ajustes.apply(
+      Object.fromEntries(ajustes.pending.map((n) => [n, ajustes.saved[n]])),
+    );
+    avisar(
+      count === 1
+        ? "1 parâmetro de volta ao valor gravado."
+        : `${count} parâmetros de volta aos valores gravados.`,
+    );
+  };
+  return (
+    <div className={cn("aj-barra", count > 0 && "aj-barra-pendente")}>
+      <nav aria-label="Ajustes" className="aj-abas">
+        {SECTIONS.map((label) => (
+          <button
+            key={label}
+            type="button"
+            aria-pressed={section === label}
+            onClick={() => setSection(label)}
+          >
+            {label}
+            {counts[label] !== undefined && (
+              <span className="aj-abas-conta" aria-hidden="true">
+                {counts[label]}
+              </span>
+            )}
+          </button>
+        ))}
+      </nav>
+      <div role="status" className="aj-estado">
+        {count ? (
+          <span data-ocid="ajustes.pending.panel">
+            <span className="aj-estado-ponto" aria-hidden="true" />
+            <b>
+              {count === 1
+                ? "1 mudança não gravada"
+                : count + " mudanças não gravadas"}
+            </b>
+            <span className="aj-estado-dica">. Salve antes de desligar.</span>
+          </span>
+        ) : (
+          <span data-ocid="ajustes.pending.success_state">
+            <IconCheck size={13} /> Tudo gravado no robô
+          </span>
+        )}
+      </div>
+      <div className="aj-acoes">
+        {count ? (
+          <button
+            type="button"
+            className="aj-btn"
+            onClick={undo}
+            title="Manda de volta ao robô os valores gravados"
+            data-ocid="ajustes.undo_button"
+          >
+            Voltar ao gravado
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="aj-btn"
+            onClick={() => void ajustes.revert()}
+            title="Lê de novo os parâmetros (p)"
+            data-ocid="ajustes.read_button"
+          >
+            Ler do robô
+          </button>
+        )}
+        <button
+          type="button"
+          className={cn("aj-btn", count > 0 && "aj-btn-primario")}
+          onClick={() => void ajustes.save()}
+          disabled={ajustes.saving}
+          data-ocid="ajustes.save_button"
+        >
+          {ajustes.saving ? "Salvando…" : "Salvar no robô"}
+        </button>
+      </div>
+    </div>
+  );
+}
 
 function AjustesDoRobo({ robot }: { robot: RobotProfile }) {
-  const [section, setSection] = useState("Parâmetros");
-  const desktop = useIsDesktop();
+  const [section, setSection] = useState<Section>("Parâmetros");
   const ajustes = useAjustes(robot);
   const { simulated } = useConexao();
   const { arena, battery } = robot.features;
 
   return (
-    <div className="settings" data-ocid="ajustes.page">
+    <div className="aj" data-ocid="ajustes.page">
+      <header className="aj-topo">
+        <h1>Ajustes</h1>
+        <p>
+          Cada mudança vai ao robô na hora. <b>Salvar</b> grava na memória
+          dele.
+        </p>
+      </header>
+
       <StatusCard robot={robot} ajustes={ajustes} />
       {!simulated && robot.id === "qx" && (
-        <p className="mt-3 text-[13px] text-alerta-txt" role="note">
-          {robot.warnings[0]}
+        <p className="aj-aviso" role="note">
+          <IconWarning size={16} />
+          <span>{robot.warnings[0]}</span>
         </p>
       )}
-      <nav aria-label="Ajustes" className="settings-tabs">
-        {["Parâmetros", "Perfis", "Sistema"].map((label) => (
-          <button
-            key={label}
-            aria-pressed={section === label}
-            onClick={() => setSection(label)}
-          >
-            {label}
-          </button>
-        ))}
-      </nav>
+
+      <Barra
+        section={section}
+        setSection={setSection}
+        counts={{ Perfis: ajustes.local.profiles.length }}
+        ajustes={ajustes}
+      />
+
       <div hidden={section !== "Parâmetros"}>
         <ParamGroups robot={robot} ajustes={ajustes} />
       </div>
       <div hidden={section !== "Perfis"}>
-        <ProfilesCard robot={robot} ajustes={ajustes} desktop={desktop} />
+        <ProfilesCard robot={robot} ajustes={ajustes} />
       </div>
       <div hidden={section !== "Sistema"}>
-        {(arena || battery) && (
-          <div
-            className="grid gap-3"
-            style={{
-              gridTemplateColumns:
-                "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
-            }}
-          >
-            {arena && <ArenaCard ajustes={ajustes} />}
-            {battery && <BatteryCard ajustes={ajustes} desktop={desktop} />}
-          </div>
-        )}
-
-        {robot.warnings.length > 0 && (
-          <Card data-ocid="ajustes.warnings.card">
-            <CardTitle>Avisos deste robô</CardTitle>
-            <ul className="m-0 mt-2 list-disc pl-[18px] text-[13px] leading-[1.45] text-texto-2">
-              {robot.warnings.map((warning) => (
-                <li key={warning} className="my-1.5">
-                  {warning}
-                </li>
-              ))}
-            </ul>
-          </Card>
-        )}
+        <div className="aj-pilha">
+          {(arena || battery) && (
+            <div className="aj-sistema">
+              {arena && <ArenaCard ajustes={ajustes} />}
+              {battery && <BatteryCard ajustes={ajustes} />}
+            </div>
+          )}
+          {robot.warnings.length > 0 && (
+            <WarningsCard warnings={robot.warnings} />
+          )}
+        </div>
       </div>
     </div>
   );

@@ -73,7 +73,12 @@ Cartões padding 16 (18 nos de robô), gap 12 entre cartões e 8 entre blocos/bo
 - Bloco: `.bloco` > `.rot` + `.bloco-val` + `.bloco-sub`; variante `.bloco-ok`. Grades de 2 ou 3 colunas, gap 8.
 - Botões: `.btn` (44px, radius 12, campo + borda) · `.btn-primario` · `.btn-perigo` (contorno) · `.btn-texto` / `.btn-texto-perigo` (38px) · `.btn-indisponivel` (tracejado) · `.btn-pequeno` · `.btn-largo` · `.btn-pendente` · `.btn-parar` (56px, 800, tracking 0.14em).
 - Campos: `.campo-input` (+`.campo-mono`, `.campo-select`), `.prompt` (terminal, "›" em primario-claro).
-- Parâmetro: `.param` > nome `.param-nome` + `.param-desc` + `.passo` (− valor +; `.passo-mudou/-ok/-falhou`).
+- Ajustes (`components/ajustes/ajustes.css`, tudo com prefixo `.aj-`), no estilo de instrumento: rótulos mono em caixa alta, painéis de 1px, cor só para estado.
+  - Leituras: `.aj-leituras` (faixa de células separadas por 1px de linha; `.aj-tom-alerta/-perigo`).
+  - Barra: `.aj-barra` fixa no topo (abas `.aj-abas` + estado + Voltar ao gravado / Salvar); a borda fica âmbar com mudanças pendentes.
+  - Grupo: `.aj-grupo` (número mono "01" + título fora do painel) > `.aj-painel` > linhas; rodapé `.aj-rodape` (nota à esquerda, ação à direita).
+  - Parâmetro: `.aj-param` (grade nome/descrição · régua · valor; barra âmbar de 2px à esquerda quando mudou) com `.aj-marca-mudou/-ok/-falhou` e `.aj-gravado` (volta ao valor gravado).
+  - Régua: `.aj-regua`, um range com cursor retangular, marcas a cada 10% e entalhe âmbar no valor gravado. Os gradientes de cantos duros são só o preenchimento da faixa e as marcas, não decoração. Em tela de toque a régua só mostra; o valor muda por − / + ou tocando no número.
 - Pílulas: `.selo` (28px, `.selo-ok`, `.selo-primario`); `.chip` (34px mono, `.chip-ativo`); `.interruptor` 46×28 (`aria-checked`).
 - Avisos: `.atencao` (âmbar), `.aviso-perigo`, `.nota` (campo, radius 14), `.toast-rl` (fundo texto, texto fundo, radius 14).
 - Estado: `.ponto` + `.ponto-ok` (pulso verde) / `.ponto-meio` (pisca âmbar) / `.ponto-erro` / `.ponto-vivo`.
@@ -94,3 +99,5 @@ Cartões padding 16 (18 nos de robô), gap 12 entre cartões e 8 entre blocos/bo
 ## Signature Detail
 
 A cor do robô (âmbar Saturn, azul Dreamcast, violeta qx) aparece só como faixa fina sob o desenho e ponto ao lado do tipo, identificando a área de cada um.
+
+Nos Ajustes, a assinatura é a régua: cursor de fader e um entalhe âmbar marcando onde está o valor gravado.

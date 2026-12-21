@@ -16,7 +16,6 @@
 }
 .workbench .btn,
 .workbench .chip,
-.workbench .passo,
 .workbench .prompt,
 .workbench .lateral-item {
   border-radius: 8px;
@@ -87,13 +86,11 @@
   font-weight: 400;
   font-size: 12px;
 }
-#robot-switcher summary svg,
-.telemetry svg {
+#robot-switcher summary svg {
   margin-left: auto;
   flex: none;
 }
-#robot-switcher details[open] summary svg,
-.telemetry[open] svg {
+#robot-switcher details[open] summary svg {
   transform: rotate(180deg);
 }
 #robot-switcher p {
@@ -129,172 +126,6 @@
 }
 .workbench .dica summary {
   font-size: 12px;
-}
-.settings {
-  width: 100%;
-  max-width: 800px;
-  margin: 0 auto;
-  padding-bottom: 20px;
-  container-type: inline-size;
-}
-.settings-heading,
-.telemetry summary,
-.save-state span,
-.settings-tabs {
-  display: flex;
-  align-items: center;
-}
-.settings-heading {
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.settings h1 {
-  font-size: 27px;
-  letter-spacing: -0.04em;
-  font-weight: 570;
-  margin-right: auto;
-}
-.settings-heading .btn {
-  height: 36px;
-  min-height: 36px;
-  font-size: 13px;
-  font-weight: 550;
-  padding: 0 13px;
-}
-.save-state {
-  font-size: 12px;
-  color: var(--quiet);
-  margin: 4px 0 22px;
-}
-.save-state span {
-  gap: 6px;
-}
-.save-state svg {
-  color: oklch(var(--ok));
-}
-.telemetry {
-  border: 1px solid var(--edge);
-  border-radius: 10px;
-  background: oklch(var(--painel));
-  padding: 0 16px;
-  color: var(--quiet);
-  font-size: 13px;
-}
-.telemetry summary {
-  gap: clamp(12px, 4cqw, 36px);
-  padding: 14px 0;
-}
-.telemetry summary span {
-  flex: 1;
-}
-.telemetry b {
-  display: block;
-  color: var(--ink);
-  font-weight: 550;
-  margin-top: 4px;
-  font-size: 14px;
-}
-.telemetry .text-alerta-txt {
-  color: oklch(var(--alerta-txt));
-}
-.telemetry .text-perigo-txt {
-  color: oklch(var(--perigo-txt));
-}
-.telemetry > div {
-  padding: 12px 0;
-  line-height: 1.7;
-  border-top: 1px solid var(--edge);
-}
-.settings-tabs {
-  gap: 24px;
-  margin: 18px 0 5px;
-  border-bottom: 1px solid var(--edge);
-}
-.settings-tabs button {
-  font-weight: 500;
-  font-size: 14px;
-  color: var(--quiet);
-  padding: 12px 0;
-  border-bottom: 2px solid transparent;
-}
-.settings-tabs button[aria-pressed="true"] {
-  color: var(--ink);
-  border-color: var(--blue);
-}
-.settings .cartao {
-  margin-top: 12px;
-}
-.setting-group {
-  border-bottom: 1px solid var(--edge);
-}
-.setting-group > button:hover .tit-secao {
-  color: var(--blue);
-}
-.setting-group .tit-secao {
-  font-size: 15px;
-  font-weight: 570;
-  letter-spacing: -0.015em;
-}
-.setting-group .param {
-  border: none;
-  padding: 10px 0 15px;
-  gap: 12px;
-}
-.param .param-nome {
-  font-weight: 500;
-  flex-wrap: wrap;
-}
-.param .param-desc {
-  font-size: 13px;
-}
-.param .passo {
-  height: 38px;
-  background: var(--surface);
-}
-.param .passo button {
-  width: 35px;
-  font-size: 17px;
-}
-.param .passo button:hover {
-  background: oklch(var(--campo-hover));
-}
-.param .passo span {
-  width: 63px;
-  min-width: 63px;
-  font-size: 13px;
-}
-@container (max-width:370px) {
-  .settings h1 {
-    width: 100%;
-    font-size: 23px;
-  }
-  .settings-heading .btn {
-    flex: 1;
-    padding: 0 4px;
-  }
-  .telemetry {
-    padding: 0 10px;
-    font-size: 11px;
-  }
-  .telemetry b {
-    font-size: 12px;
-  }
-  .telemetry summary {
-    gap: 9px;
-  }
-  .setting-group .param {
-    gap: 7px;
-  }
-  .param .param-desc {
-    font-size: 12px;
-  }
-  .param .passo button {
-    width: 31px;
-  }
-  .param .passo span {
-    width: 58px;
-    min-width: 58px;
-  }
 }
 @media (min-width: 768px) {
   .workbench {
@@ -332,10 +163,6 @@
   }
   .workspace main {
     padding-bottom: 16px;
-  }
-  .workspace .settings {
-    padding-top: 8px;
-    width: min(100% - clamp(4px, 2vw, 42px), 800px);
   }
   .workspace > aside {
     border-left: 1px solid var(--edge);
@@ -392,9 +219,6 @@
   .workbench {
     --nav: 132px;
     --terminal: 246px;
-  }
-  .workspace .settings {
-    width: 100%;
   }
   .workspace > nav {
     padding-inline: 6px;

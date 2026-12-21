@@ -1,7 +1,34 @@
-import { IconChevron, IconCheck } from "@/components/shared/Icons";
+import { IconWarning } from "@/components/shared/Icons";
+import { cn } from "@/lib/utils";
 import type { RobotProfile } from "@/types";
+import type { ReactNode } from "react";
 import type { Ajustes } from "./useAjustes";
 
+function Leitura({
+  label,
+  value,
+  sub,
+  tone,
+  ocid,
+}: {
+  label: string;
+  value: ReactNode;
+  sub: ReactNode;
+  tone?: "alerta" | "perigo";
+  ocid: string;
+}) {
+  return (
+    <div className="aj-leitura" data-ocid={ocid}>
+      <span className="rot">{label}</span>
+      <span className={cn("aj-leitura-val", tone && `aj-tom-${tone}`)}>
+        {value}
+      </span>
+      <span className="aj-leitura-sub">{sub}</span>
+    </div>
+  );
+}
+
+/** Faixa de leituras do robô: calibração, nível, bateria, arena e firmware. */
 export function StatusCard({
   robot,
   ajustes,
@@ -9,112 +36,91 @@ export function StatusCard({
   robot: RobotProfile;
   ajustes: Ajustes;
 }) {
-  const { working, pending, robo } = ajustes;
-  const { battery, arena: hasArena } = robot.features;
+  const { working, robo } = ajustes;
+  const { battery, arena: hasArena, edf } = robot.features;
   const nivel = robo.nivel ?? working.nivel ?? 0;
   const curva = robo.curva ?? working.vel ?? 0;
   const reta = robo.reta ?? curva + (working.reta ?? 0);
   const vent = robo.vent ?? working.vent ?? 0;
   const arena = robo.arena;
-  const count = pending.length;
   const cal = robo.calibracao;
+
   return (
-    <section className="overview" data-ocid="ajustes.status.card">
-      <div className="settings-heading">
-        <h1>Ajustes</h1>
-        <button
-          className="btn"
-          onClick={() => void ajustes.revert()}
-          data-ocid="ajustes.read_button"
-        >
-          Ler do robô
-        </button>
-        <button
-          className="btn btn-primario"
-          onClick={() => void ajustes.save()}
-          disabled={ajustes.saving}
-          data-ocid="ajustes.save_button"
-        >
-          {ajustes.saving ? "Salvando…" : "Salvar no robô"}
-        </button>
-      </div>
-      <div role="status" className="save-state">
-        {count ? (
-          <span data-ocid="ajustes.pending.panel" className="text-alerta-txt">
-            {count === 1
-              ? "1 mudança não gravada"
-              : count + " mudanças não gravadas"}
-            . Salve antes de desligar.
-          </span>
-        ) : (
-          <span data-ocid="ajustes.pending.success_state">
-            <IconCheck /> Tudo gravado
-          </span>
-        )}
-      </div>
-      <details className="telemetry">
-        <summary>
-          <span data-ocid="ajustes.calibracao.card">
-            Calibração{" "}
-            <b className={cal === "ok" ? "" : "text-alerta-txt"}>
-              {cal === "falta" ? "pendente" : (cal ?? "—")}
-            </b>
-          </span>
-          <span data-ocid="ajustes.nivel.card">
-            Nível <b>{nivel}</b>
-          </span>
-          {battery && (
-            <span data-ocid="ajustes.bateria.card">
-              Bateria{" "}
-              <b className={robo.bateriaBaixa ? "text-perigo-txt" : ""}>
-                {robo.bateriaMv === null ? "—" : robo.bateriaMv + " mV"}
-                {robo.bateriaBaixa && " · baixa"}
-              </b>
-            </span>
-          )}
-          {hasArena && (
-            <span data-ocid="ajustes.arena.card">
-              Arena <b>{arena ?? "—"}</b>
-            </span>
-          )}
-          <IconChevron size={16} />
-        </summary>
-        <div>
-          <p>
-            {cal === "ok"
-              ? "Calibração em uso" +
-                (robo.corLinha ? " · linha " + robo.corLinha.toLowerCase() : "")
+    <>
+      <section
+        className="aj-leituras"
+        aria-label="Estado do robô"
+        data-ocid="ajustes.status.card"
+      >
+        <Leitura
+          ocid="ajustes.calibracao.card"
+          label="Calibração"
+          value={cal === "falta" ? "pendente" : (cal ?? "—")}
+          tone={cal === "ok" || cal === null ? undefined : "alerta"}
+          sub={
+            cal === "ok"
+              ? robo.corLinha
+                ? `em uso · linha ${robo.corLinha.toLowerCase()}`
+                : "em uso"
               : cal === "gravada"
-                ? "Aperte o botão 2 para usar a calibração gravada."
-                : "Aperte o botão 1 para calibrar."}
-          </p>
-          <p>
-            Curva {curva} · Reta {reta} ·{" "}
-            {robot.features.edf ? "EDF" : "Ventoinha"} {vent}
-          </p>
-          {battery && robo.fatorPwm !== null && (
-            <p>Fator do PWM {robo.fatorPwm.toFixed(2).replace(".", ",")}</p>
-          )}
-          {hasArena && arena !== null && (
-            <p>
-              Arena · partida cmd {arena + 1} · parada {arena}
-              {!robo.arenaGravada && " · padrão"}
-            </p>
-          )}
-          <p>
-            Firmware{" "}
-            {robo.firmware
-              ? `${robo.firmware} ${robo.versao ?? ""}`
-              : robot.banner}
-          </p>
-        </div>
-      </details>
+                ? "botão 2 usa a gravada"
+                : "botão 1 calibra"
+          }
+        />
+        <Leitura
+          ocid="ajustes.nivel.card"
+          label="Nível"
+          value={nivel}
+          sub={`curva ${curva} · reta ${reta} · ${edf ? "EDF" : "vent."} ${vent}`}
+        />
+        {battery && (
+          <Leitura
+            ocid="ajustes.bateria.card"
+            label="Bateria"
+            value={robo.bateriaMv === null ? "—" : `${robo.bateriaMv} mV`}
+            tone={robo.bateriaBaixa ? "perigo" : undefined}
+            sub={
+              robo.bateriaBaixa
+                ? "baixa: troque antes de correr"
+                : robo.fatorPwm !== null
+                  ? `fator do PWM ${robo.fatorPwm.toFixed(2).replace(".", ",")}`
+                  : "sem leitura"
+            }
+          />
+        )}
+        {hasArena && (
+          <Leitura
+            ocid="ajustes.arena.card"
+            label="Arena"
+            value={arena ?? "—"}
+            sub={
+              arena === null
+                ? "sem leitura"
+                : `partida cmd ${arena + 1} · parada ${arena}${robo.arenaGravada ? "" : " · padrão"}`
+            }
+          />
+        )}
+        <Leitura
+          ocid="ajustes.firmware.card"
+          label="Firmware"
+          value={robo.versao ?? "—"}
+          sub={
+            <>
+              <span className={cn("ponto-robo", robot.colorClass)} />
+              {robo.firmware ?? robot.firmware}
+            </>
+          }
+        />
+      </section>
       {robo.firmware && robo.firmware !== robot.firmware && (
-        <p className="text-perigo-txt text-sm" role="alert">
-          O firmware “{robo.firmware}” não corresponde ao {robot.shortName}.
-          Confira o modelo escolhido.
+        <p className="aj-aviso aj-aviso-perigo" role="alert">
+          <IconWarning size={16} />
+          <span>
+            O firmware “{robo.firmware}” não corresponde ao {robot.shortName}.
+            Confira o modelo escolhido.
+          </span>
         </p>
       )}
-    </section>
+    </>
   );
 }
