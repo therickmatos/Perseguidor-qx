@@ -16,7 +16,9 @@ O layout também se adapta ao celular. No Chrome do Android, o qx conecta pelo B
 
 ## Abrir
 
-Quando o GitHub Pages estiver ligado ([Publicar](#publicar)), o site fica em `https://therickmatos.github.io/Perseguidor-qx/`. As rotas usam `#` (por exemplo, `…/#/robo/qx/ajustes?via=usb`), então o site funciona em qualquer pasta e até abrindo o `dist/index.html` direto.
+Quando o GitHub Pages estiver ligado ([Publicar](#publicar)), o site fica em `https://therickmatos.github.io/Perseguidor-qx/`. As rotas usam `#` (por exemplo, `…/#/robo/qx/ajustes?via=usb`), então o site funciona em qualquer pasta.
+
+**Sem internet:** `npm run build:arquivo` gera `dist-arquivo/robos-de-linha.html`, o site inteiro num arquivo só (cerca de 640 kB, com as fontes e as imagens dentro). Para usar, copie esse arquivo para o PC e abra com dois cliques no Chrome ou no Edge. A USB, o HC-05, o Bluetooth LE e o Simulado funcionam como no site. Os perfis e as partidas ficam guardados à parte dos do site publicado. O `dist/index.html` do build normal **não** abre direto do disco: o Chrome bloqueia os scripts separados fora de um servidor. Cada execução do workflow também deixa esse arquivo para baixar, em Actions → app → Artifacts → `robos-de-linha-html`.
 
 ## Usar
 
@@ -58,6 +60,7 @@ O site abre em `http://localhost:5173/`. O Web Serial e o Web Bluetooth funciona
 |---|---|
 | `npm run dev` | servidor de desenvolvimento |
 | `npm run build` | gera o site em `dist/` |
+| `npm run build:arquivo` | gera o site num arquivo só, `dist-arquivo/robos-de-linha.html` |
 | `npm run preview` | serve o `dist/` |
 | `npm run typecheck` | TypeScript |
 | `npm test` | testes do protocolo e da sessão (Vitest, com o robô simulado) |

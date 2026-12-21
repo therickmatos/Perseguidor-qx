@@ -40,6 +40,11 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
       - run: npm run build
+      - run: npm run build:arquivo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: robos-de-linha-html
+          path: app/dist-arquivo/robos-de-linha.html
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
