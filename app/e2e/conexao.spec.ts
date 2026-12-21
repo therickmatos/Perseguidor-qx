@@ -166,3 +166,21 @@ test("Janela de 958 px mantém a lateral e troca de robô no console", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator('[data-ocid="abas.ajustes.tab"]')).toBeVisible();
 });
+
+test("Botão do sol troca para o tema claro e a escolha fica salva", async ({
+  page,
+}) => {
+  await page.goto("./");
+  const html = page.locator("html");
+  const logo = page.locator("header .brand img");
+  await expect(html).not.toHaveAttribute("data-tema", "claro");
+  await page.getByRole("button", { name: "Usar tema claro" }).click();
+  await expect(html).toHaveAttribute("data-tema", "claro");
+  await expect(logo).toHaveAttribute("src", /trifasicos-claro/);
+
+  await page.goto("./#/robo/qx/ajustes?via=sim");
+  await page.reload();
+  await expect(html).toHaveAttribute("data-tema", "claro");
+  await page.getByRole("button", { name: "Usar tema escuro" }).first().click();
+  await expect(html).not.toHaveAttribute("data-tema", "claro");
+});

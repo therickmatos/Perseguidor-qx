@@ -245,3 +245,10 @@
     display: none;
   }
 }
+.workbench header > .tema-botao {
+  width: 36px;
+  padding: 0;
+}
+:root[data-tema="claro"] #robot-switcher {
+  box-shadow: 0 18px 44px #10182826;
+}

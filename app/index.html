@@ -6,11 +6,21 @@
     <title>Trifásicos · Robôs de linha</title>
     <link rel="icon" href="./src/assets/images/icone.svg" type="image/svg+xml" />
     <meta name="description" content="Ajuste do Saturn, do Dreamcast e do Perseguidor-qx pelo computador ou pelo celular" />
-    <meta name="color-scheme" content="only dark" />
+    <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0d1015" />
     <meta property="og:title" content="Robôs de linha" />
     <meta property="og:description" content="Ajuste do Saturn, do Dreamcast e do Perseguidor-qx pelo computador ou pelo celular" />
     <meta property="og:type" content="website" />
+    <script>
+      // tema salvo (botão do sol): aplica antes da primeira pintura
+      try {
+        if (localStorage.getItem("tema") === "claro") {
+          document.documentElement.dataset.tema = "claro";
+          document.querySelector('meta[name="color-scheme"]').content = "light";
+          document.querySelector('meta[name="theme-color"]').content = "#f5f6f8";
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

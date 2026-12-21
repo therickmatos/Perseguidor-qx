@@ -2,6 +2,7 @@ import "./console.css";
 import { ConnectionButtons, RenderRobot } from "@/components/escolha/RobotCard";
 import { ConexaoAviso, textoDoEstado } from "@/components/layout/ConexaoAviso";
 import { SimulatedStrip } from "@/components/layout/SimulatedStrip";
+import { TemaBotao } from "@/components/shared/TemaBotao";
 import {
   IconChevron,
   IconTerminal,
@@ -159,6 +160,7 @@ export default function RobotShell() {
             <IconTerminal size={16} /> Terminal
           </button>
         )}
+        <TemaBotao className="btn size-[42px] flex-none p-0 text-texto-2" />
         <button
           type="button"
           onClick={sair}

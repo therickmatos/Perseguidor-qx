@@ -5,16 +5,26 @@ import {
   RobotCard,
 } from "@/components/escolha/RobotCard";
 import { IconX, Svg } from "@/components/shared/Icons";
+import { TemaBotao } from "@/components/shared/TemaBotao";
 import logo from "@/assets/images/trifasicos.webp";
+import logoClaro from "@/assets/images/trifasicos-claro.webp";
 import { ROBOT_LIST } from "@/lib/robots";
 import { recursosDoNavegador } from "@/robo/transporte";
+import { useTema } from "@/lib/tema";
 import type { RobotProfile } from "@/types";
 import "./escolha.css";
 
+/** No tema claro o logo é a versão em azul-marinho, sem o contorno azul. */
 function Brand() {
+  const { tema } = useTema();
+  const claro = tema === "claro";
   return (
     <span className="brand">
-      <img src={logo} alt="Trifásicos · Grupo de Robótica" />
+      <img
+        src={claro ? logoClaro : logo}
+        className={claro ? "claro" : undefined}
+        alt="Trifásicos · Grupo de Robótica"
+      />
     </span>
   );
 }
@@ -116,6 +126,7 @@ export default function EscolhaPage() {
           </Svg>
           Guia de conexão
         </button>
+        <TemaBotao />
       </header>
       <main>
         <div className="headline">

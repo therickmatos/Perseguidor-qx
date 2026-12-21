@@ -2,15 +2,63 @@
   --line: #ffffff19;
   --muted: #a1aab8;
   --blue: #6cb5ff;
-
+  --ink: #f5f7fb;
   --panel: #14181e;
+  --backdrop:
+    radial-gradient(ellipse at 50% 10%, #101f35, transparent 62%), #090c11;
+  --wave: #429aff;
+  --wave-opacity: 0.48;
+  --button-bg: #ffffff06;
+  --card-bg:
+    radial-gradient(ellipse at 50% 36%, #34373c, transparent 73%),
+    linear-gradient(#1c2128, var(--panel));
+  --card-edge: #ffffff21;
+  --card-shadow: inset 0 1px #ffffff08, 0 12px 24px #0002;
+  --category: #c8d4e4;
+  --action: #1673db;
+  --action-edge: #509cffaa;
+  --dot: #818692;
+  --dot-on: #52d79d;
+  --veil: #050911a6;
+  --intro-bg: #06132bb5;
+  --spinner: #fff;
+  --photo: #303030;
+
   --inset: max(5vw, (100vw - 1220px)/2);
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background:
-    radial-gradient(ellipse at 50% 10%, #101f35, transparent 62%), #090c11;
-  color: #f5f7fb;
+  background: var(--backdrop);
+  color: var(--ink);
+}
+/*
+ * Tema claro: papel branco sobre cinza-frio, com um véu azul bem leve no
+ * topo. As fotos dos robôs são renders sobre fundo cinza-escuro de estúdio,
+ * então viram um quadro escuro com cantos arredondados em vez de se
+ * dissolverem no cartão.
+ */
+:root[data-tema="claro"] .garage {
+  --line: #dfe2e8;
+  --muted: #5d6472;
+  --blue: #1f6fd6;
+  --ink: #121a2b;
+  --panel: #ffffff;
+  --backdrop:
+    radial-gradient(ellipse at 50% 0%, #e2ebf9, transparent 60%), #f5f6f8;
+  --wave: #2f7de1;
+  --wave-opacity: 0.3;
+  --button-bg: #ffffff;
+  --card-bg: #ffffff;
+  --card-edge: #e1e4ea;
+  --card-shadow: 0 1px 2px #1018280a, 0 16px 30px -20px #10182838;
+  --category: #3b4353;
+  --action: #1f6fd6;
+  --action-edge: #1f6fd680;
+  --dot: #a3a9b5;
+  --dot-on: #17a566;
+  --veil: #0f172a52;
+  --intro-bg: #f5f6f8e0;
+  --spinner: #16244b;
 }
 .brand {
   width: 116px;
@@ -22,6 +70,9 @@
   transform: translateY(-22%);
   filter: url(#logo-alpha);
 }
+.brand img.claro {
+  filter: none;
+}
 .garage header,
 .garage footer,
 .garage footer div,
@@ -30,7 +81,8 @@
 .category,
 .machine-meta,
 .go,
-.close {
+.close,
+.garage .tema-botao {
   display: flex;
   align-items: center;
 }
@@ -51,16 +103,23 @@
   color: var(--blue);
 }
 .close,
-.go {
+.go,
+.garage .tema-botao {
   justify-content: center;
   width: 40px;
   height: 40px;
   border-radius: 50%;
   border: 1px solid var(--line);
-  background: #ffffff06;
+  background: var(--button-bg);
 }
-.close:hover {
+.garage .tema-botao {
+  flex: none;
+  color: oklch(var(--texto-2));
+}
+.close:hover,
+.garage .tema-botao:hover {
   background: var(--line);
+  color: var(--ink);
 }
 .garage main {
   margin: auto 0;
@@ -89,9 +148,9 @@
   transform: translateY(-50%);
   width: 100%;
   height: clamp(155px, 18vw, 285px);
-  stroke: #429aff;
+  stroke: var(--wave);
   stroke-width: 0.85;
-  opacity: 0.48;
+  opacity: var(--wave-opacity);
   mask-image: linear-gradient(
     90deg,
     #000,
@@ -110,14 +169,10 @@
 .machine {
   --pad: clamp(18px, 1.85vw, 28px);
   position: relative;
-  background:
-    radial-gradient(ellipse at 50% 36%, #34373c, transparent 73%),
-    linear-gradient(#1c2128, var(--panel));
-  border: 1px solid #ffffff21;
+  background: var(--card-bg);
+  border: 1px solid var(--card-edge);
   border-radius: 22px;
-  box-shadow:
-    inset 0 1px #ffffff08,
-    0 12px 24px #0002;
+  box-shadow: var(--card-shadow);
   text-align: left;
   padding: var(--pad) 0 0;
   transition:
@@ -127,7 +182,7 @@
 .category {
   gap: 8px;
   font-size: 14px;
-  color: #c8d4e4;
+  color: var(--category);
   font-weight: 500;
   margin-left: var(--pad);
 }
@@ -189,16 +244,16 @@
     color 0.22s;
 }
 .machine:focus-visible .go {
-  background: #1673db;
+  background: var(--action);
   color: white;
 }
 @media (hover: hover) {
   .machine:hover {
     transform: translateY(-5px);
-    border-color: #509cffaa;
+    border-color: var(--action-edge);
   }
   .machine:hover .go {
-    background: #1673db;
+    background: var(--action);
     color: white;
   }
   .machine:hover .render-robot {
@@ -226,10 +281,10 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #818692;
+  background: var(--dot);
 }
 .garage footer .supported {
-  background: #52d79d;
+  background: var(--dot-on);
 }
 .garage dialog {
   background: oklch(var(--cartao));
@@ -241,7 +296,7 @@
   max-height: 90dvh;
 }
 .garage dialog::backdrop {
-  background: #050911a6;
+  background: var(--veil);
   backdrop-filter: blur(14px);
 }
 .garage section {
@@ -257,7 +312,7 @@
   width: 68%;
   margin: 0 auto 18px;
   mask-image: radial-gradient(ellipse 53% 50%, black 72%, transparent 100%);
-  background: #303030;
+  background: var(--photo);
 }
 .garage h2 {
   font-size: 24px;
@@ -287,7 +342,7 @@
 }
 .robot-thumb {
   width: 64px;
-  background: #303030;
+  background: var(--photo);
   border-radius: 10px;
   overflow: hidden;
   flex: none;
@@ -295,7 +350,7 @@
 .intro {
   position: fixed;
   inset: 0;
-  background: #06132bb5;
+  background: var(--intro-bg);
   backdrop-filter: blur(26px);
   display: grid;
   justify-items: center;
@@ -321,7 +376,7 @@
   width: 4px;
   border-radius: 4px;
   transform-origin: 2px 14px;
-  background: #fff;
+  background: var(--spinner);
 }
 @keyframes spin {
   to {
@@ -333,6 +388,19 @@
     opacity: 0;
     visibility: hidden;
   }
+}
+:root[data-tema="claro"] .machine .render-robot,
+:root[data-tema="claro"] .garage dialog .render-robot {
+  mask-image: none;
+  border-radius: 14px;
+  background: var(--photo);
+}
+:root[data-tema="claro"] .machine .render-robot {
+  margin: 18px var(--pad) var(--pad);
+}
+:root[data-tema="claro"] .machine-meta {
+  border-top: 0;
+  padding-top: 0;
 }
 @media (max-width: 950px) {
   .garage {
@@ -407,6 +475,12 @@
     top: 50%;
     translate: 0 -50%;
     margin: 0;
+  }
+  :root[data-tema="claro"] .machine .render-robot {
+    left: 10px;
+    width: calc(44% - 16px);
+    margin: 0;
+    border-radius: 11px;
   }
   .machine-meta,
   .category {

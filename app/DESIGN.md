@@ -99,7 +99,8 @@ Cartões padding 16 (18 nos de robô), gap 12 entre cartões e 8 entre blocos/bo
 ## Constraints
 
 - Textos exatos do design, em pt-BR; nada de gradientes, sombras de cartão ou cores fora dos tokens.
-- Sem alternador de tema e sem variantes `dark:` — os tokens já trocam com o sistema.
+- Dois temas, escuro (padrão) e claro, trocados pelo botão do sol/lua no canto superior direito (`components/shared/TemaBotao.tsx`, `lib/tema.ts`). A escolha fica em `localStorage["tema"]` e vira `<html data-tema="claro">`; um script no `index.html` aplica antes da primeira pintura. Os tokens claros ficam em `:root[data-tema="claro"]` no `index.css`; nada de variantes `dark:`.
+- Tema claro: painéis brancos sobre fundo cinza-frio (`--fundo` 0.972), linhas finas, tinta azul-marinho e tons `-txt` mais escuros para ler no branco. As fotos dos robôs são renders em fundo de estúdio escuro, então no claro viram um quadro escuro arredondado (sem a máscara radial). O logo usa `trifasicos-claro.webp`: letras em azul-marinho, as três ondas mantidas e sem o contorno azul do escudo.
 - Fontes locais em `/assets/fonts/` (Archivo.woff2, JetBrainsMono.woff2); fotos dos robôs e logo em WebP em `src/assets/images/` (saturn, dreamcast, qx, trifasicos; ~250 KB no total) e o ícone em SVG.
 
 ## Signature Detail
