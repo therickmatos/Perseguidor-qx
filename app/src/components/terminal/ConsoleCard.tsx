@@ -6,9 +6,21 @@ import { type FormEvent, type KeyboardEvent, useRef, useState } from "react";
 
 const ATALHOS = [
   { cmd: "?", rotulo: "Enviar ?: ajuda", ocid: "terminal.ajuda_button" },
-  { cmd: "p", rotulo: "Enviar p: listar parâmetros", ocid: "terminal.listar_button" },
-  { cmd: "res", rotulo: "Enviar res: resumo da partida", ocid: "terminal.resumo_button" },
-  { cmd: "salvar", rotulo: "Enviar salvar: salvar no robô", ocid: "terminal.salvar_button" },
+  {
+    cmd: "p",
+    rotulo: "Enviar p: listar parâmetros",
+    ocid: "terminal.listar_button",
+  },
+  {
+    cmd: "res",
+    rotulo: "Enviar res: resumo da partida",
+    ocid: "terminal.resumo_button",
+  },
+  {
+    cmd: "salvar",
+    rotulo: "Enviar salvar: salvar no robô",
+    ocid: "terminal.salvar_button",
+  },
 ] as const;
 
 /** Linhas mostradas (o resto continua na sessão). */
@@ -54,7 +66,10 @@ export function ConsoleCard({ desktop }: { desktop: boolean }) {
     if (enviados.length === 0) return;
     e.preventDefault();
     const atual = cursor ?? enviados.length;
-    const novo = e.key === "ArrowUp" ? Math.max(0, atual - 1) : Math.min(enviados.length, atual + 1);
+    const novo =
+      e.key === "ArrowUp"
+        ? Math.max(0, atual - 1)
+        : Math.min(enviados.length, atual + 1);
     setCursor(novo === enviados.length ? null : novo);
     setTexto(enviados[novo] ?? "");
   }
@@ -85,12 +100,14 @@ export function ConsoleCard({ desktop }: { desktop: boolean }) {
         ref={caixa}
         role="log"
         aria-label="Saída do terminal"
-        className="saida-console mt-2.5 flex h-[390px] flex-col-reverse [scrollbar-width:none] [tab-size:4] lg:h-[470px]"
+        className="saida-console mt-2.5 flex h-[390px] flex-col-reverse [scrollbar-width:none] [tab-size:4] md:h-[470px]"
         data-ocid="terminal.console.panel"
       >
         <div>
           {linhas.length === 0 && (
-            <div className="text-fraco">O que o robô escrever aparece aqui.</div>
+            <div className="text-fraco">
+              O que o robô escrever aparece aqui.
+            </div>
           )}
           {linhas.map((l) =>
             l.tipo === "eu" ? (
@@ -98,7 +115,10 @@ export function ConsoleCard({ desktop }: { desktop: boolean }) {
                 › {l.texto}
               </div>
             ) : (
-              <div key={l.id} className={cn(l.tipo === "info" && "text-fraco italic")}>
+              <div
+                key={l.id}
+                className={cn(l.tipo === "info" && "text-fraco italic")}
+              >
                 {l.tipo === "info" ? `— ${l.texto}` : l.texto || " "}
               </div>
             ),
@@ -119,20 +139,25 @@ export function ConsoleCard({ desktop }: { desktop: boolean }) {
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
-            placeholder="comando (? para ajuda)"
+            placeholder="Comando"
             aria-label="Comando"
             data-ocid="terminal.input"
           />
         </label>
-        <button type="submit" className="btn btn-primario px-4" data-ocid="terminal.submit_button">
+        <button
+          type="submit"
+          className="btn btn-primario px-4"
+          data-ocid="terminal.submit_button"
+        >
           Enviar
         </button>
       </form>
-      <p className="dica mt-2 mb-0 text-[12.5px]">
-        As setas trazem os comandos anteriores. <code>s</code>, <code>r</code> e <code>ir</code>{" "}
-        ficam em Sensores e Testes; digitados aqui, param com Enter vazio. A leitura ao vivo das
-        abas não aparece aqui.
-      </p>
+      <details className="dica mt-2 mb-0 text-[12.5px]">
+        <summary>Ajuda do terminal</summary>
+        As setas trazem os comandos anteriores. <code>s</code>, <code>r</code> e{" "}
+        <code>ir</code> ficam em Sensores e Testes; digitados aqui, param com
+        Enter vazio. A leitura ao vivo das abas não aparece aqui.
+      </details>
     </Card>
   );
 }

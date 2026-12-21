@@ -7,12 +7,12 @@ interface StopBarProps {
 export function StopBar({ text, onStop }: StopBarProps) {
   return (
     <>
-      <div aria-hidden="true" className="h-[69px] flex-none lg:hidden" />
-      <div className="fixed inset-x-0 bottom-[calc(74px+env(safe-area-inset-bottom))] z-30 border-t border-linha bg-fundo px-4 pt-2.5 pb-3 lg:sticky lg:inset-x-auto lg:bottom-0 lg:-mx-4 lg:mt-auto lg:-mb-4">
+      <div aria-hidden="true" className="h-[69px] flex-none md:hidden" />
+      <div className="fixed inset-x-0 bottom-[calc(74px+env(safe-area-inset-bottom))] z-30 border-t border-linha bg-fundo px-4 pt-2.5 pb-3 md:sticky md:inset-x-auto md:bottom-0 md:-mx-4 md:mt-auto md:-mb-4">
         <button
           type="button"
           onClick={onStop}
-          className="mx-auto flex h-[58px] w-full max-w-[688px] cursor-pointer items-center justify-center gap-3 rounded-[14px] border-0 bg-parar text-parar-txt shadow-parar transition-colors duration-150 hover:bg-parar-hover active:scale-[0.99] lg:max-w-none"
+          className="mx-auto flex h-[58px] w-full max-w-[688px] cursor-pointer items-center justify-center gap-3 rounded-[14px] border-0 bg-parar text-parar-txt shadow-parar transition-colors duration-150 hover:bg-parar-hover active:scale-[0.99] md:max-w-none"
           data-ocid="testes.stop_button"
         >
           <span className="h-3.5 w-3.5 flex-none rounded-[3px] bg-parar-txt" />

@@ -1,3 +1,7 @@
+> **Console** — A partir de 768 px, a navegação fica à esquerda e o terminal pode ser recolhido. Clique no nome do robô para escolher outro modelo e a conexão. Ajustes reúne Parâmetros, Perfis e Sistema.
+
+> **Atualização visual Trifásicos** — O site usa exclusivamente o tema escuro. A tela inicial usa as renderizações dos três robôs. Selecione um modelo para abrir a ficha e escolher a conexão ou o modo simulado. As notas abaixo registram o design anterior.
+
 # Design Brief
 
 ## Direction

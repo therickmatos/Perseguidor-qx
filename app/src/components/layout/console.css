@@ -1,0 +1,423 @@
+.workbench {
+  --edge: oklch(var(--linha));
+  --quiet: oklch(var(--fraco));
+  --surface: oklch(var(--cartao));
+  --ink: oklch(var(--texto));
+  --blue: oklch(var(--primario-claro));
+}
+.workbench summary {
+  cursor: pointer;
+}
+.workbench summary:not(.dica summary) {
+  list-style: none;
+}
+.workbench header {
+  padding-block: 12px;
+}
+.workbench .btn,
+.workbench .chip,
+.workbench .passo,
+.workbench .prompt,
+.workbench .lateral-item {
+  border-radius: 8px;
+}
+.workbench .cartao {
+  border-radius: 12px;
+}
+.workbench .tit-app {
+  font-size: 16px;
+  font-weight: 590;
+}
+.workbench header > .btn {
+  gap: 8px;
+  font-weight: 500;
+  font-size: 13px;
+  min-height: 36px;
+  height: 36px;
+  padding: 0 12px;
+  background: none;
+}
+.workbench .switch-trigger {
+  text-align: left;
+}
+.switch-trigger:is(:hover, :focus-visible) .tit-app,
+.workbench .terminal-toggle[aria-pressed="true"] {
+  color: var(--blue);
+}
+#robot-switcher {
+  position: fixed;
+  inset: 68px auto auto 14px;
+  margin: 0;
+  width: min(344px, 100vw - 28px);
+  max-height: calc(100dvh - 84px);
+  overflow: auto;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 14px;
+  border: 1px solid oklch(var(--borda));
+  border-radius: 16px;
+  box-shadow: 0 18px 52px #0005;
+}
+#robot-switcher h2 {
+  font-size: 14px;
+  font-weight: 570;
+  margin-bottom: 12px;
+}
+#robot-switcher details {
+  border: 1px solid var(--edge);
+  border-radius: 11px;
+  padding: 10px;
+  margin-bottom: 8px;
+  background: oklch(var(--painel));
+}
+#robot-switcher details:hover,
+#robot-switcher details[open] {
+  border-color: oklch(var(--borda-forte));
+}
+#robot-switcher summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 550;
+  font-size: 14px;
+}
+#robot-switcher small {
+  display: block;
+  color: var(--quiet);
+  font-weight: 400;
+  font-size: 12px;
+}
+#robot-switcher summary svg,
+.telemetry svg {
+  margin-left: auto;
+  flex: none;
+}
+#robot-switcher details[open] summary svg,
+.telemetry[open] svg {
+  transform: rotate(180deg);
+}
+#robot-switcher p {
+  font-size: 12px;
+  color: var(--quiet);
+  padding: 2px;
+}
+#robot-switcher .grid {
+  margin-top: 12px;
+}
+.workbench .faixa-simulado {
+  background: none;
+  border-color: var(--edge);
+  font-size: 12px;
+}
+.workbench .faixa-simulado > span {
+  font: 500 13px var(--font-body);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--quiet);
+}
+.faixa-simulado details {
+  color: var(--quiet);
+}
+.faixa-simulado summary {
+  color: var(--blue);
+}
+.faixa-simulado .btn {
+  font-weight: 500;
+  font-size: 12px;
+  min-height: 32px;
+  padding: 0 9px;
+}
+.workbench .dica summary {
+  font-size: 12px;
+}
+.settings {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-bottom: 20px;
+  container-type: inline-size;
+}
+.settings-heading,
+.telemetry summary,
+.save-state span,
+.settings-tabs {
+  display: flex;
+  align-items: center;
+}
+.settings-heading {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.settings h1 {
+  font-size: 27px;
+  letter-spacing: -0.04em;
+  font-weight: 570;
+  margin-right: auto;
+}
+.settings-heading .btn {
+  height: 36px;
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 550;
+  padding: 0 13px;
+}
+.save-state {
+  font-size: 12px;
+  color: var(--quiet);
+  margin: 4px 0 22px;
+}
+.save-state span {
+  gap: 6px;
+}
+.save-state svg {
+  color: oklch(var(--ok));
+}
+.telemetry {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: oklch(var(--painel));
+  padding: 0 16px;
+  color: var(--quiet);
+  font-size: 13px;
+}
+.telemetry summary {
+  gap: clamp(12px, 4cqw, 36px);
+  padding: 14px 0;
+}
+.telemetry summary span {
+  flex: 1;
+}
+.telemetry b {
+  display: block;
+  color: var(--ink);
+  font-weight: 550;
+  margin-top: 4px;
+  font-size: 14px;
+}
+.telemetry .text-alerta-txt {
+  color: oklch(var(--alerta-txt));
+}
+.telemetry .text-perigo-txt {
+  color: oklch(var(--perigo-txt));
+}
+.telemetry > div {
+  padding: 12px 0;
+  line-height: 1.7;
+  border-top: 1px solid var(--edge);
+}
+.settings-tabs {
+  gap: 24px;
+  margin: 18px 0 5px;
+  border-bottom: 1px solid var(--edge);
+}
+.settings-tabs button {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--quiet);
+  padding: 12px 0;
+  border-bottom: 2px solid transparent;
+}
+.settings-tabs button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--blue);
+}
+.settings .cartao {
+  margin-top: 12px;
+}
+.setting-group {
+  border-bottom: 1px solid var(--edge);
+}
+.setting-group > button:hover .tit-secao {
+  color: var(--blue);
+}
+.setting-group .tit-secao {
+  font-size: 15px;
+  font-weight: 570;
+  letter-spacing: -0.015em;
+}
+.setting-group .param {
+  border: none;
+  padding: 10px 0 15px;
+  gap: 12px;
+}
+.param .param-nome {
+  font-weight: 500;
+  flex-wrap: wrap;
+}
+.param .param-desc {
+  font-size: 13px;
+}
+.param .passo {
+  height: 38px;
+  background: var(--surface);
+}
+.param .passo button {
+  width: 35px;
+  font-size: 17px;
+}
+.param .passo button:hover {
+  background: oklch(var(--campo-hover));
+}
+.param .passo span {
+  width: 63px;
+  min-width: 63px;
+  font-size: 13px;
+}
+@container (max-width:370px) {
+  .settings h1 {
+    width: 100%;
+    font-size: 23px;
+  }
+  .settings-heading .btn {
+    flex: 1;
+    padding: 0 4px;
+  }
+  .telemetry {
+    padding: 0 10px;
+    font-size: 11px;
+  }
+  .telemetry b {
+    font-size: 12px;
+  }
+  .telemetry summary {
+    gap: 9px;
+  }
+  .setting-group .param {
+    gap: 7px;
+  }
+  .param .param-desc {
+    font-size: 12px;
+  }
+  .param .passo button {
+    width: 31px;
+  }
+  .param .passo span {
+    width: 58px;
+    min-width: 58px;
+  }
+}
+@media (min-width: 768px) {
+  .workbench {
+    --nav: clamp(154px, 16vw, 224px);
+    --terminal: clamp(265px, 29vw, 386px);
+  }
+  .workspace {
+    grid-template-columns: var(--nav) minmax(0, 1fr);
+  }
+  .workspace.terminal-open {
+    grid-template-columns: var(--nav) minmax(0, 1fr) var(--terminal);
+  }
+  .workspace > nav,
+  .workspace > aside {
+    background: oklch(var(--barra-nav));
+  }
+  .workspace > nav {
+    border-right: 1px solid var(--edge);
+    padding: 20px 10px;
+  }
+  .workspace .lateral-item {
+    font-weight: 500;
+    font-size: 14px;
+    flex: none;
+    height: 40px;
+  }
+  .workspace .lateral-item svg {
+    width: 17px;
+  }
+  .workspace main,
+  .workspace aside,
+  .workspace > nav {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(var(--borda)) transparent;
+  }
+  .workspace main {
+    padding-bottom: 16px;
+  }
+  .workspace .settings {
+    padding-top: 8px;
+    width: min(100% - clamp(4px, 2vw, 42px), 800px);
+  }
+  .workspace > aside {
+    border-left: 1px solid var(--edge);
+    gap: 0;
+  }
+  .workspace > aside .cartao {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 1px solid var(--edge);
+    padding: 20px 14px;
+  }
+  .workspace > aside .chip {
+    padding: 0 10px;
+    font-size: 12px;
+    height: 30px;
+    min-height: 30px;
+    font-weight: 500;
+  }
+  .workspace > aside .saida-console {
+    height: clamp(200px, 100dvh - 326px, 680px);
+    font-size: 11.5px;
+    border-radius: 8px;
+    color: oklch(var(--texto-2));
+  }
+  .workspace > aside .btn,
+  .workspace > aside .prompt {
+    min-height: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+  .workspace > aside .btn {
+    background: oklch(var(--campo));
+    border-color: var(--edge);
+    color: var(--ink);
+    font-weight: 500;
+    padding: 0 10px;
+  }
+  .workspace .faixa-simulado {
+    margin-top: auto;
+    padding: 16px 3px 0;
+    border-top: 1px solid var(--edge);
+    border-bottom: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .faixa-simulado .btn {
+    flex: auto;
+    min-width: 44%;
+    padding: 0 3px;
+  }
+}
+@media (min-width: 768px) and (max-width: 899px) {
+  .workbench {
+    --nav: 132px;
+    --terminal: 246px;
+  }
+  .workspace .settings {
+    width: 100%;
+  }
+  .workspace > nav {
+    padding-inline: 6px;
+  }
+  .workspace .lateral-item {
+    padding-inline: 8px;
+    gap: 7px;
+  }
+  .workspace > aside .cartao {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 767px) {
+  .workbench header {
+    gap: 4px;
+  }
+  .workbench header > .btn {
+    padding: 0;
+  }
+  .workbench .faixa-simulado {
+    gap: 8px;
+  }
+  .workbench .faixa-simulado > span {
+    display: none;
+  }
+}

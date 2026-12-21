@@ -1,6 +1,6 @@
-import imgDreamcast from "@/assets/images/dreamcast.svg";
-import imgQx from "@/assets/images/qx.svg";
-import imgSaturn from "@/assets/images/saturn.svg";
+import imgDreamcast from "@/assets/images/dreamcast.png";
+import imgQx from "@/assets/images/qx.png";
+import imgSaturn from "@/assets/images/saturn.png";
 import type {
   ConnectionLayout,
   ParamDef,
@@ -272,7 +272,7 @@ const saturn = build({
   accent: "#f0a830",
   colorClass: "robo-saturn",
   image: imgSaturn,
-  imageAlt: "Desenho do RUSH - Saturn visto de cima",
+  imageAlt: "Modelo 3D do RUSH - Saturn",
   mobileDescription: "ATmega328P · barra V1, 12 sensores · marcas A5/A6",
   specs: [
     { label: "Placa", value: "ATmega328P" },
@@ -362,7 +362,7 @@ const dreamcast = build({
   accent: "#3d8ff0",
   colorClass: "robo-dreamcast",
   image: imgDreamcast,
-  imageAlt: "Desenho do RUSH - Dreamcast visto de cima",
+  imageAlt: "Modelo 3D do RUSH - Dreamcast",
   mobileDescription: "ATmega328P · barra V1, 12 sensores · módulo de início IR",
   specs: [
     { label: "Placa", value: "ATmega328P" },
@@ -442,7 +442,7 @@ const qx = build({
   accent: "#a98bff",
   colorClass: "robo-qx",
   image: imgQx,
-  imageAlt: "Desenho do Perseguidor-qx visto de cima",
+  imageAlt: "Modelo 3D do Perseguidor-qx",
   mobileDescription: "ESP32-C3 · QRE-8D, 8 sensores · EDF",
   specs: [
     { label: "Placa", value: "ESP32-C3" },

@@ -1,3 +1,5 @@
+import { Svg } from "@/components/shared/Icons";
+import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { useLocal } from "@/hooks/useConexao";
 import { TAB_ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
@@ -6,25 +8,86 @@ import { recursosDoNavegador } from "@/robo/transporte";
 import type { RobotProfile, Via } from "@/types";
 import { useNavigate } from "@tanstack/react-router";
 
-interface RobotCardProps {
-  robot: RobotProfile;
-  desktop: boolean;
+type Props = { robot: RobotProfile };
+
+export function RenderRobot({ robot }: Props) {
+  return (
+    <span className="render-robot">
+      <img
+        className={robot.id === "qx" ? "" : "montage"}
+        src={robot.image}
+        alt={robot.imageAlt}
+      />
+    </span>
+  );
 }
 
-/** Grade de botões de ligação; cada um abre a área do próprio robô em Ajustes. */
-function ConnectionButtons({ robot, desktop }: RobotCardProps) {
+export function RobotCard({ robot, choose }: Props & { choose: () => void }) {
+  return (
+    <button
+      className="machine"
+      onClick={choose}
+      data-ocid={`escolha.${robot.id}.card`}
+      aria-haspopup="dialog"
+    >
+      <span className="category">
+        <Svg size={19}>
+          {robot.features.sideMarks ? (
+            <>
+              <circle cx="5" cy="18" r="2.3" />
+              <circle cx="19" cy="6" r="2.3" />
+              <path d="M7.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7.5" />
+            </>
+          ) : (
+            <>
+              <circle cx="12" cy="12" r="8" />
+              <circle cx="12" cy="12" r="2.5" />
+              <path d="M12 1v5m0 12v5M1 12h5m12 0h5" />
+            </>
+          )}
+        </Svg>
+        {robot.type}
+      </span>
+      <RenderRobot robot={robot} />
+      <span className="machine-meta">
+        <span>
+          <strong>
+            {robot.id === "qx" ? "Perseguidor QX" : robot.shortName}
+          </strong>
+          <span className="spec">
+            {robot.specs[0].value} <b>·</b> {robot.sensorCount} sensores
+          </span>
+        </span>
+        <span className="go">
+          <Svg>
+            <path d="M4 12h16m-7-7 7 7-7 7" />
+          </Svg>
+        </span>
+      </span>
+    </button>
+  );
+}
+
+export function ConnectionButtons({
+  robot,
+  onChoose,
+}: Props & { onChoose?: () => void }) {
+  const desktop = useIsDesktop();
   const layout = desktop ? robot.connections.desktop : robot.connections.mobile;
   const noteId = `ble-${robot.id}`;
   const navigate = useNavigate();
   const { lastTab } = useLocal(robot.id);
   const recursos = recursosDoNavegador();
   const falta = (via: Via) =>
-    (via === "ble" && !recursos.bluetooth) || (via === "usb" && !recursos.serial);
+    (via === "ble" && !recursos.bluetooth) ||
+    (via === "usb" && !recursos.serial);
   const faltando = layout.buttons.filter((b) => falta(b.via));
+  const primary = layout.buttons.find((b) => !falta(b.via));
 
   // A janela de escolha do navegador só abre dentro do clique: pede o
   // aparelho aqui e já entra na área do robô, que mostra o andamento.
   const abrir = (via: Via) => {
+    onChoose?.();
     conectar(robot, via, escolherAparelho(robot, via));
     void navigate({
       to: TAB_ROUTES[lastTab && lastTab !== "terminal" ? lastTab : "ajustes"],
@@ -35,10 +98,7 @@ function ConnectionButtons({ robot, desktop }: RobotCardProps) {
 
   return (
     <>
-      <div
-        className={cn("grid gap-2", desktop ? "mt-4" : "mt-3")}
-        style={{ gridTemplateColumns: layout.columns }}
-      >
+      <div className="grid gap-2 mt-5">
         {layout.buttons.map((b) =>
           falta(b.via) ? (
             <button
@@ -58,7 +118,7 @@ function ConnectionButtons({ robot, desktop }: RobotCardProps) {
               type="button"
               onClick={() => abrir(b.via)}
               aria-label={`${b.label} — ${robot.name}`}
-              className={cn("btn px-1", b.primary && "btn-primario")}
+              className={cn("btn px-1", primary === b && "btn-primario")}
               data-ocid={`escolha.${robot.id}.${b.via}_button`}
             >
               {b.label}
@@ -69,77 +129,11 @@ function ConnectionButtons({ robot, desktop }: RobotCardProps) {
       {faltando.length > 0 && (
         <p id={noteId} className="mt-2 text-[12.5px] leading-[1.4] text-fraco">
           {faltando.map((b) => b.label).join(" e ")}{" "}
-          {faltando.length > 1 ? "não existem" : "não existe"} neste navegador. Use o
-          Chrome ou o Edge{faltando.some((b) => b.via === "usb") ? " no computador" : ""}.
+          {faltando.length > 1 ? "indisponíveis" : "indisponível"} neste
+          navegador. Experimente o Chrome ou o Edge
+          {faltando.some((b) => b.via === "usb") ? " no computador" : ""}.
         </p>
       )}
     </>
-  );
-}
-
-function RobotType({ robot, desktop }: RobotCardProps) {
-  return (
-    <div
-      className={cn(
-        "flex items-center gap-1.5 font-semibold text-texto-2",
-        desktop ? "mt-[5px] text-[13px]" : "mt-1 text-[12.5px]",
-      )}
-    >
-      <span className="ponto-robo" />
-      {robot.type}
-    </div>
-  );
-}
-
-/** Cartão de um robô na tela de escolha (celular: compacto; computador: com ficha). */
-export function RobotCard({ robot, desktop }: RobotCardProps) {
-  if (desktop) {
-    return (
-      <article
-        className={cn("cartao cartao-robo", robot.colorClass)}
-        data-ocid={`escolha.${robot.id}.card`}
-      >
-        <div className="foto-robo">
-          <img src={robot.image} alt={robot.imageAlt} />
-        </div>
-        <h3 className="tit-robo mt-4 mb-0">{robot.name}</h3>
-        <RobotType robot={robot} desktop />
-        <dl className="mt-3.5 mb-0 grid grid-cols-[auto_1fr] gap-x-3.5 gap-y-1.5 border-t border-linha pt-3.5 text-[13px] leading-[1.4]">
-          {robot.specs.map((s) => (
-            <div key={s.label} className="contents">
-              <dt className="text-fraco">{s.label}</dt>
-              <dd className="m-0">{s.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="flex-1" />
-        <ConnectionButtons robot={robot} desktop />
-      </article>
-    );
-  }
-
-  return (
-    <article
-      className={cn("cartao cartao-compacto", robot.colorClass)}
-      data-ocid={`escolha.${robot.id}.card`}
-    >
-      <div className="flex items-center gap-3">
-        <div className="flex h-[76px] w-[76px] flex-none items-center justify-center rounded-[14px] bg-painel p-1.5 shadow-[inset_0_-3px_0_oklch(var(--robo-cor))]">
-          <img
-            src={robot.image}
-            alt={robot.imageAlt}
-            className="block h-full w-full object-contain"
-          />
-        </div>
-        <div className="min-w-0 flex-1">
-          <h2 className="tit-secao m-0 text-base">{robot.name}</h2>
-          <RobotType robot={robot} desktop={false} />
-          <p className="mt-1 mb-0 text-pretty text-[12.5px] leading-[1.4] text-fraco">
-            {robot.mobileDescription}
-          </p>
-        </div>
-      </div>
-      <ConnectionButtons robot={robot} desktop={false} />
-    </article>
   );
 }

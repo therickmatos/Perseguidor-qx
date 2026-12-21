@@ -46,47 +46,12 @@
 
 @layer base {
   :root {
-    color-scheme: light;
 
     --font-display: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto;
     --font-body: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto;
     --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas;
     --radius: 0.75rem;
 
-    /* ---- tokens do design (claro) — trincas OKLCH "L C H" ---- */
-    --fundo: 0.966 0.005 255;
-    --cartao: 1 0 0;
-    --linha: 0.933 0.009 258;
-    --campo: 0.969 0.005 255;
-    --borda: 0.893 0.012 258;
-    --campo-hover: 0.945 0.008 255;
-    --borda-forte: 0.793 0.019 258;
-    --fraco: 0.514 0.029 258;
-    --texto: 0.241 0.025 258;
-    --texto-2: 0.387 0.028 258;
-    --painel: 0.979 0.003 255;
-    --barra-nav: 1 0 0;
-    --console: 0.976 0.003 255;
-
-    --primario: 0.533 0.169 255;
-    --primario-txt: 1 0 0;
-    --primario-hover: 0.49 0.153 255;
-    --primario-claro: 0.533 0.169 255;
-
-    --ok: 0.559 0.136 153;
-    --ok-txt: 0.502 0.123 152;
-    --alerta: 0.63 0.141 65;
-    --alerta-txt: 0.492 0.11 66;
-    --perigo: 0.568 0.2 26;
-    --perigo-txt: 0.539 0.194 27;
-
-    --c-erro: 0.538 0.232 294;
-    --c-esq: 0.574 0.096 195;
-    --c-dir: 0.621 0.177 44;
-    --barra-on: 0.533 0.169 255;
-    --barra-off: 0.857 0.049 251;
-
-    /* iguais nos dois temas */
     --robo-saturn: 0.782 0.151 75;
     --robo-dreamcast: 0.647 0.166 255;
     --robo-qx: 0.713 0.166 294;
@@ -94,16 +59,6 @@
     --parar-hover: 0.66 0.181 22;
     --parar-txt: 1 0 0;
 
-    /* cores completas com transparência (usar sem modificador de opacidade) */
-    --pilula: oklch(0.533 0.169 255 / 0.11);
-    --ok-fundo: oklch(0.559 0.136 153 / 0.1);
-    --ok-borda: oklch(0.559 0.136 153 / 0.5);
-    --alerta-fundo: oklch(0.782 0.151 75 / 0.12);
-    --alerta-borda: oklch(0.63 0.141 65 / 0.32);
-    --perigo-fundo: oklch(0.568 0.2 26 / 0.06);
-    --perigo-borda: oklch(0.568 0.2 26 / 0.38);
-    --c-erro-anel: oklch(0.538 0.232 294 / 0.16);
-    --c-sem: oklch(0.568 0.2 26 / 0.16);
 
     --sombra-parar: 0 10px 24px -10px oklch(0.578 0.207 25 / 0.7);
     --sombra-pendente: 0 0 0 3px oklch(0.782 0.151 75 / 0.55);
@@ -148,55 +103,49 @@
     --sidebar-accent-foreground: var(--texto);
     --sidebar-border: var(--linha);
     --sidebar-ring: var(--primario);
-  }
+    color-scheme: only dark;
 
-  /* Tema escuro segue o sistema; não há alternador no app. */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme: dark;
+    --fundo: 0.155 0.016 260;
+    --cartao: 0.216 0.017 258;
+    --linha: 0.308 0.02 258;
+    --campo: 0.246 0.02 260;
+    --borda: 0.311 0.02 258;
+    --campo-hover: 0.28 0.023 260;
+    --borda-forte: 0.38 0.024 258;
+    --fraco: 0.72 0.028 262;
+    --texto: 0.942 0.009 258;
+    --texto-2: 0.837 0.018 260;
+    --painel: 0.194 0.012 258;
+    --barra-nav: 0.194 0.012 258;
+    --console: 0.158 0.01 258;
 
-      --fundo: 0.172 0.012 260;
-      --cartao: 0.216 0.017 258;
-      --linha: 0.266 0.02 258;
-      --campo: 0.246 0.02 260;
-      --borda: 0.311 0.02 258;
-      --campo-hover: 0.28 0.023 260;
-      --borda-forte: 0.38 0.024 258;
-      --fraco: 0.664 0.028 262;
-      --texto: 0.942 0.009 258;
-      --texto-2: 0.837 0.018 260;
-      --painel: 0.194 0.012 258;
-      --barra-nav: 0.194 0.012 258;
-      --console: 0.158 0.01 258;
+    --primario: 0.647 0.166 255;
+    --primario-txt: 0.178 0.033 250;
+    --primario-hover: 0.694 0.142 254;
+    --primario-claro: 0.763 0.111 253;
 
-      --primario: 0.647 0.166 255;
-      --primario-txt: 0.178 0.033 250;
-      --primario-hover: 0.694 0.142 254;
-      --primario-claro: 0.763 0.111 253;
+    --ok: 0.73 0.146 155;
+    --ok-txt: 0.73 0.146 155;
+    --alerta: 0.782 0.151 75;
+    --alerta-txt: 0.831 0.131 79;
+    --perigo: 0.654 0.193 25;
+    --perigo-txt: 0.734 0.163 23;
 
-      --ok: 0.73 0.146 155;
-      --ok-txt: 0.73 0.146 155;
-      --alerta: 0.782 0.151 75;
-      --alerta-txt: 0.831 0.131 79;
-      --perigo: 0.654 0.193 25;
-      --perigo-txt: 0.734 0.163 23;
+    --c-erro: 0.713 0.166 294;
+    --c-esq: 0.761 0.116 195;
+    --c-dir: 0.778 0.151 55;
+    --barra-on: 0.647 0.166 255;
+    --barra-off: 0.382 0.077 254;
 
-      --c-erro: 0.713 0.166 294;
-      --c-esq: 0.761 0.116 195;
-      --c-dir: 0.778 0.151 55;
-      --barra-on: 0.647 0.166 255;
-      --barra-off: 0.382 0.077 254;
-
-      --pilula: oklch(0.647 0.166 255 / 0.16);
-      --ok-fundo: oklch(0.73 0.146 155 / 0.14);
-      --ok-borda: oklch(0.73 0.146 155 / 0.5);
-      --alerta-fundo: oklch(0.782 0.151 75 / 0.08);
-      --alerta-borda: oklch(0.782 0.151 75 / 0.3);
-      --perigo-fundo: oklch(0.654 0.193 25 / 0.08);
-      --perigo-borda: oklch(0.654 0.193 25 / 0.4);
-      --c-erro-anel: oklch(0.713 0.166 294 / 0.2);
-      --c-sem: oklch(0.654 0.193 25 / 0.18);
-    }
+    --pilula: oklch(0.647 0.166 255 / 0.16);
+    --ok-fundo: oklch(0.73 0.146 155 / 0.14);
+    --ok-borda: oklch(0.73 0.146 155 / 0.5);
+    --alerta-fundo: oklch(0.782 0.151 75 / 0.08);
+    --alerta-borda: oklch(0.782 0.151 75 / 0.3);
+    --perigo-fundo: oklch(0.654 0.193 25 / 0.08);
+    --perigo-borda: oklch(0.654 0.193 25 / 0.4);
+    --c-erro-anel: oklch(0.713 0.166 294 / 0.2);
+    --c-sem: oklch(0.654 0.193 25 / 0.18);
   }
 
   * {
@@ -250,20 +199,15 @@
     font-weight: 700;
     font-size: 18px;
     line-height: 1.1;
-    font-stretch: 118%;
+    letter-spacing: -0.025em;
     letter-spacing: -0.01em;
   }
   .tit-secao {
     font-weight: 650;
     font-size: 15px;
-    font-stretch: 112%;
+    letter-spacing: -0.025em;
   }
-  .tit-robo {
-    font-weight: 650;
-    font-size: 18px;
-    font-stretch: 112%;
-  }
-  @media (min-width: 1024px) {
+  @media (min-width: 768px) {
     .tit-app {
       font-size: 19px;
       line-height: 1.15;
@@ -279,28 +223,6 @@
   }
   .cartao-compacto {
     padding: 14px;
-  }
-  .cartao-robo {
-    border-radius: 20px;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-  }
-  .foto-robo {
-    height: 170px;
-    border-radius: 14px;
-    padding: 14px;
-    background: oklch(var(--painel));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: inset 0 -4px 0 oklch(var(--robo-cor, var(--borda-forte)));
-  }
-  .foto-robo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
   }
   .robo-saturn {
     --robo-cor: var(--robo-saturn);
@@ -461,7 +383,9 @@
     font-weight: 600;
     font-size: 13px;
     cursor: pointer;
-    transition: background-color 0.15s, border-color 0.15s;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s;
   }
   .chip-ativo {
     background: var(--pilula);
@@ -486,7 +410,9 @@
     font-weight: 600;
     font-size: 14.5px;
     text-decoration: none;
-    transition: background-color 0.15s, border-color 0.15s;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s;
   }
   .btn-primario {
     background: oklch(var(--primario));
@@ -704,7 +630,7 @@
     outline: none;
     background: oklch(var(--campo-hover));
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 768px) {
     .param {
       gap: 16px;
     }
@@ -808,7 +734,7 @@
     pointer-events: none;
     animation: toast-entra 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 768px) {
     .toast-rl {
       bottom: 16px;
     }
@@ -907,17 +833,18 @@
 
 @layer utilities {
   .transition-smooth {
-    transition-property: color, background-color, border-color,
-      text-decoration-color, fill, stroke, outline-color, opacity, box-shadow,
-      transform, filter, backdrop-filter;
+    transition-property:
+      color, background-color, border-color, text-decoration-color, fill,
+      stroke, outline-color, opacity, box-shadow, transform, filter,
+      backdrop-filter;
     transition-duration: 0.3s;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
   .stretch-112 {
-    font-stretch: 112%;
+    letter-spacing: -0.025em;
   }
   .stretch-118 {
-    font-stretch: 118%;
+    letter-spacing: -0.025em;
   }
   .stretch-120 {
     font-stretch: 120%;

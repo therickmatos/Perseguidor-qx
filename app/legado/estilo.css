@@ -13,40 +13,12 @@
   font-display: swap;
 }
 
-/* ------------------------------------------------------------- cores (claro = padrão) */
+/* ------------------------------------------------------------- cores */
 :root {
   --fonte: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
 
-  --fundo: #f2f4f7; --cartao: #ffffff; --linha: #e5e9ef; --campo: #f3f5f8; --borda: #d7dce4;
-  --campo-hover: #e9edf2; --borda-forte: #b4bcc8; --fraco: #5d6878; --texto: #18202b; --texto-2: #3a4554;
-  --painel: #f7f8fa; --barra-nav: #ffffff; --console: #f6f7f9;
-  --primario: #0b6bcb; --primario-txt: #ffffff; --primario-hover: #0a5fb4; --primario-claro: #0b6bcb;
-  --pilula: rgba(11, 107, 203, .11);
-  --ok: #1b8a4b; --ok-borda: rgba(27, 138, 75, .5);
-  --alerta: #c27400; --alerta-txt: #8a5200;
-  --perigo: #d32f2f; --perigo-txt: #c62828;
-  --c-erro: #7b3fe4; --c-erro-anel: rgba(123, 63, 228, .16); --c-esq: #0b8a8a; --c-dir: #d9590b;
   --c-sem: rgba(239, 83, 80, .18);
-  --barra-on-a: #4d9af0; --barra-on-b: #0b6bcb; --barra-off-a: #a6c8ef; --barra-off-b: #76a9e3;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --fundo: #0d1015; --cartao: #151a22; --linha: #1f2630; --campo: #1b212b; --borda: #2a313c;
-    --campo-hover: #222935; --borda-forte: #3a4350; --fraco: #8a94a6; --texto: #e8ecf2; --texto-2: #c3cad6;
-    --painel: #11151b; --barra-nav: #11151b; --console: #0a0d11;
-    --primario: #3d8ff0; --primario-txt: #06121f; --primario-hover: #5a9ff2; --primario-claro: #7db6f7;
-    --pilula: rgba(61, 143, 240, .16);
-    --ok: #4cc27e; --ok-borda: rgba(76, 194, 126, .5);
-    --alerta: #f0a830; --alerta-txt: #f5bd5c;
-    --perigo: #ef5350; --perigo-txt: #ff7a77;
-    --c-erro: #a98bff; --c-erro-anel: rgba(169, 139, 255, .2); --c-esq: #3cc8c8; --c-dir: #ff9a4d;
-    --barra-on-a: #8cc0fa; --barra-on-b: #3d8ff0; --barra-off-a: #3d8ff0; --barra-off-b: #2a64a8;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
   --fundo: #0d1015; --cartao: #151a22; --linha: #1f2630; --campo: #1b212b; --borda: #2a313c;
   --campo-hover: #222935; --borda-forte: #3a4350; --fraco: #8a94a6; --texto: #e8ecf2; --texto-2: #c3cad6;
   --painel: #11151b; --barra-nav: #11151b; --console: #0a0d11;
@@ -57,7 +29,7 @@
   --perigo: #ef5350; --perigo-txt: #ff7a77;
   --c-erro: #a98bff; --c-erro-anel: rgba(169, 139, 255, .2); --c-esq: #3cc8c8; --c-dir: #ff9a4d;
   --barra-on-a: #8cc0fa; --barra-on-b: #3d8ff0; --barra-off-a: #3d8ff0; --barra-off-b: #2a64a8;
-  color-scheme: dark;
+  color-scheme: only dark;
 }
 
 @keyframes pqxPulse { 0% { box-shadow: 0 0 0 0 rgba(76, 194, 126, .6); } 70% { box-shadow: 0 0 0 7px rgba(76, 194, 126, 0); } 100% { box-shadow: 0 0 0 0 rgba(76, 194, 126, 0); } }

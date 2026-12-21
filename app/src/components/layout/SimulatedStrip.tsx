@@ -1,7 +1,7 @@
 import { useConexao } from "@/hooks/useConexao";
 import { TransporteSimulado } from "@/robo/transporte";
 
-const BTN = "btn btn-pequeno border-alerta-borda bg-cartao hover:bg-campo-hover";
+const BTN = "btn btn-pequeno";
 
 /** Faixa âmbar com os botões físicos do robô simulado. */
 export function SimulatedStrip() {
@@ -12,11 +12,11 @@ export function SimulatedStrip() {
 
   return (
     <div
-      className="faixa-simulado flex flex-none flex-wrap items-center gap-x-3.5 gap-y-2.5 px-4 py-2.5 lg:px-5"
+      className="faixa-simulado flex flex-none flex-wrap items-center gap-x-3.5 gap-y-2.5 px-4 py-2.5 md:px-5"
       data-ocid="simulado.panel"
     >
       <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-alerta-txt">
-        Robô simulado
+        Simulador
       </span>
       <div className="flex flex-wrap gap-1.5">
         <button
@@ -52,10 +52,12 @@ export function SimulatedStrip() {
           </button>
         )}
       </div>
-      <span className="text-[12.5px] text-texto-2">
-        Botão 1 calibra e, em “pronto”, larga · Botão 2 usa a calibração gravada ou sobe o nível
+      <details>
+        <summary>Como usar</summary>
+        Botão 1 calibra e, em “pronto”, larga · Botão 2 usa a calibração gravada
+        ou sobe o nível
         {arena && " · Partida IR larga (ou aparece no teste Controle IR)"}
-      </span>
+      </details>
     </div>
   );
 }

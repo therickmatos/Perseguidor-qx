@@ -4,7 +4,7 @@ interface IconProps extends Omit<SVGProps<SVGSVGElement>, "children"> {
   size?: number;
 }
 
-function Svg({
+export function Svg({
   size = 20,
   strokeWidth = 1.8,
   children,
