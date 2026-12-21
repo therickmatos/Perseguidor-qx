@@ -202,9 +202,6 @@
   border-radius: 50%;
   background: oklch(var(--alerta));
 }
-.aj-estado-dica {
-  margin-left: -7px;
-}
 .aj-acoes {
   display: flex;
   gap: 8px;
@@ -809,7 +806,6 @@ input.aj-valor-num:focus {
     flex: 1;
     justify-content: center;
   }
-  .aj-estado-dica,
   .aj-busca-conta {
     display: none;
   }
@@ -849,6 +845,12 @@ input.aj-valor-num:focus {
 @media (max-width: 767px) {
   .aj-barra {
     top: var(--topo, 0px);
+  }
+}
+/* com o terminal aberto o miolo estreita: a dica sai antes dos botões */
+@container (max-width: 840px) {
+  .aj-estado-dica {
+    display: none;
   }
 }
 /* no desktop o <main> rola e tem 16px de padding (md:p-4): o sticky

@@ -65,12 +65,14 @@ function Barra({
         {count ? (
           <span data-ocid="ajustes.pending.panel">
             <span className="aj-estado-ponto" aria-hidden="true" />
-            <b>
-              {count === 1
-                ? "1 mudança não gravada"
-                : count + " mudanças não gravadas"}
-            </b>
-            <span className="aj-estado-dica">. Salve antes de desligar.</span>
+            <span>
+              <b>
+                {count === 1
+                  ? "1 mudança não gravada"
+                  : count + " mudanças não gravadas"}
+              </b>
+              <span className="aj-estado-dica">. Salve antes de desligar.</span>
+            </span>
           </span>
         ) : (
           <span data-ocid="ajustes.pending.success_state">
